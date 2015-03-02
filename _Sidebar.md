@@ -1,1 +1,1 @@
-Benchmark reports
+[Benchmark reports](reports/index.md)
