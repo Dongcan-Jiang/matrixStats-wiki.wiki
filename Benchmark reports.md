@@ -32,9 +32,7 @@ List of benchmark reports for matrixStats functions:
 * [indexByRow()](indexByRow)
 * [logSumExp()](logSumExp)
 * [madDiff()](madDiff)
-* [meanOver()](meanOver)
 * [product()](product)
-* [sumOver()](sumOver)
 * [varDiff()](varDiff)
 * [weightedMean()](weightedMean)
 * [weightedMedian()](weightedMedian)
@@ -51,7 +49,3 @@ _Note: Each of the above reports takes up to several minutes to complete._
 
 [RSP]: http://cran.r-project.org/package=R.rsp
 [matrixStats]: http://cran.r-project.org/package=matrixStats
-
-[StackOverflow:colMins?]: http://stackoverflow.com/questions/13676878 "Stack Overflow: fastest way to get Min from every column in a matrix?"
-[StackOverflow:colSds?]: http://stackoverflow.com/questions/17549762 "Stack Overflow: Is there such 'colsd' in R?"
-[StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
