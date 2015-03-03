@@ -49,9 +49,9 @@ as below
 
 ```r
 > gc()
-         used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 641909 34.3    1168576  62.5  1168576  62.5
-Vcells 940043  7.2   16344836 124.8 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   643982 34.4    1168576  62.5  1168576  62.5
+Vcells 12055808 92.0   35610798 271.7 68120027 519.8
 > stats <- microbenchmark(binCounts = binCounts(x, bx = bx), hist = binCounts_hist(x, bx = bx), unit = "ms")
 ```
 
@@ -59,16 +59,16 @@ _Table: Benchmarking of binCounts() and hist() on integer+unsorted data. The top
 
 
 
-|expr      |       min|        lq|      mean|    median|       uq|       max| neval|cld |
-|:---------|---------:|---------:|---------:|---------:|--------:|---------:|-----:|:---|
-|binCounts |  7.010396|  7.839971|  8.922323|  8.400464|  9.08087|  22.41817|   100|a   |
-|hist      | 14.193250| 15.328285| 18.362515| 16.778407| 18.11246| 143.18474|   100| b  |
+|expr      |    min|     lq|   mean| median|     uq|   max|
+|:---------|------:|------:|------:|------:|------:|-----:|
+|binCounts |  6.917|  7.722|  8.341|  7.874|  8.148| 34.01|
+|hist      | 14.301| 15.212| 16.446| 15.949| 17.026| 32.60|
 
 
-|expr      |    min|       lq|     mean|   median|       uq|      max| neval|cld |
-|:---------|------:|--------:|--------:|--------:|--------:|--------:|-----:|:---|
-|binCounts | 1.0000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|   100|a   |
-|hist      | 2.0246| 1.955146| 2.058042| 1.997319| 1.994574| 6.386994|   100| b  |
+|expr      |   min|   lq|  mean| median|   uq|    max|
+|:---------|-----:|----:|-----:|------:|----:|------:|
+|binCounts | 1.000| 1.00| 1.000|  1.000| 1.00| 1.0000|
+|hist      | 2.068| 1.97| 1.972|  2.026| 2.09| 0.9587|
 _Figure: Benchmarking of binCounts() and hist() on integer+unsorted data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/binCounts,integer,unsorted,benchmark.png)
 
@@ -80,9 +80,9 @@ _Figure: Benchmarking of binCounts() and hist() on integer+unsorted data.  Outli
 ```
 ```r
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 642218 34.3    1168576 62.5  1168576  62.5
-Vcells 939627  7.2    8368555 63.9 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   644516 34.5    1168576  62.5  1168576  62.5
+Vcells 12055838 92.0   35610798 271.7 68120027 519.8
 > stats <- microbenchmark(binCounts = binCounts(x, bx = bx), hist = binCounts_hist(x, bx = bx), unit = "ms")
 ```
 
@@ -90,16 +90,16 @@ _Table: Benchmarking of binCounts() and hist() on integer+sorted data. The top p
 
 
 
-|expr      |      min|      lq|     mean|   median|       uq|      max| neval|cld |
-|:---------|--------:|-------:|--------:|--------:|--------:|--------:|-----:|:---|
-|binCounts | 3.327542| 3.99024| 4.678568| 4.205622| 4.886605| 13.69704|   100|a   |
-|hist      | 6.712441| 7.56011| 9.115462| 8.057855| 9.802851| 20.53036|   100| b  |
+|expr      |   min|    lq|  mean| median|    uq|   max|
+|:---------|-----:|-----:|-----:|------:|-----:|-----:|
+|binCounts | 3.333| 3.355| 3.917|  3.683| 4.146| 16.74|
+|hist      | 6.722| 6.802| 7.780|  7.439| 8.177| 19.44|
 
 
-|expr      |      min|      lq|     mean|   median|       uq|     max| neval|cld |
-|:---------|--------:|-------:|--------:|--------:|--------:|-------:|-----:|:---|
-|binCounts | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000| 1.00000|   100|a   |
-|hist      | 2.017237| 1.89465| 1.948344| 1.915972| 2.006066| 1.49889|   100| b  |
+|expr      |   min|    lq|  mean| median|    uq|   max|
+|:---------|-----:|-----:|-----:|------:|-----:|-----:|
+|binCounts | 1.000| 1.000| 1.000|   1.00| 1.000| 1.000|
+|hist      | 2.017| 2.027| 1.986|   2.02| 1.972| 1.162|
 _Figure: Benchmarking of binCounts() and hist() on integer+sorted data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/binCounts,integer,sorted,benchmark.png)
 
@@ -127,9 +127,9 @@ _Figure: Benchmarking of binCounts() and hist() on integer+sorted data.  Outlier
 
 ```r
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 642230 34.3    1168576 62.5  1168576  62.5
-Vcells 989635  7.6    5355875 40.9 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   644528 34.5    1168576  62.5  1168576  62.5
+Vcells 12106102 92.4   35610798 271.7 68120027 519.8
 > stats <- microbenchmark(binCounts = binCounts(x, bx = bx), hist = binCounts_hist(x, bx = bx), unit = "ms")
 ```
 
@@ -137,16 +137,16 @@ _Table: Benchmarking of binCounts() and hist() on double+unsorted data. The top 
 
 
 
-|expr      |      min|       lq|     mean|   median|       uq|      max| neval|cld |
-|:---------|--------:|--------:|--------:|--------:|--------:|--------:|-----:|:---|
-|binCounts | 10.46074| 10.65244| 12.02784| 11.67604| 12.45614| 17.19396|   100|a   |
-|hist      | 14.24329| 14.79782| 16.86580| 16.38787| 18.29724| 26.35818|   100| b  |
+|expr      |   min|    lq|  mean| median|    uq|   max|
+|:---------|-----:|-----:|-----:|------:|-----:|-----:|
+|binCounts | 10.38| 10.60| 11.50|  11.25| 11.72| 32.57|
+|hist      | 14.17| 14.38| 15.83|  15.28| 16.39| 32.34|
 
 
-|expr      |      min|       lq|    mean|   median|       uq|     max| neval|cld |
-|:---------|--------:|--------:|-------:|--------:|--------:|-------:|-----:|:---|
-|binCounts | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000| 1.00000|   100|a   |
-|hist      | 1.361596| 1.389148| 1.40223| 1.403547| 1.468933| 1.53299|   100| b  |
+|expr      |   min|    lq|  mean| median|    uq|    max|
+|:---------|-----:|-----:|-----:|------:|-----:|------:|
+|binCounts | 1.000| 1.000| 1.000|  1.000| 1.000| 1.0000|
+|hist      | 1.365| 1.357| 1.376|  1.358| 1.399| 0.9931|
 _Figure: Benchmarking of binCounts() and hist() on double+unsorted data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/binCounts,double,unsorted,benchmark.png)
 
@@ -158,9 +158,9 @@ _Figure: Benchmarking of binCounts() and hist() on double+unsorted data.  Outlie
 ```
 ```r
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 642245 34.3    1168576 62.5  1168576  62.5
-Vcells 990157  7.6    3427760 26.2 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   644543 34.5    1168576  62.5  1168576  62.5
+Vcells 12106624 92.4   35610798 271.7 68120027 519.8
 > stats <- microbenchmark(binCounts = binCounts(x, bx = bx), hist = binCounts_hist(x, bx = bx), unit = "ms")
 ```
 
@@ -168,16 +168,16 @@ _Table: Benchmarking of binCounts() and hist() on double+sorted data. The top pa
 
 
 
-|expr      |      min|       lq|     mean|   median|        uq|       max| neval|cld |
-|:---------|--------:|--------:|--------:|--------:|---------:|---------:|-----:|:---|
-|binCounts | 3.805270| 4.024308| 6.661269| 5.195723|  6.613123| 105.06700|   100|a   |
-|hist      | 7.037727| 7.660390| 9.615351| 9.773402| 10.318304|  16.64964|   100| b  |
+|expr      |   min|    lq|  mean| median|    uq|   max|
+|:---------|-----:|-----:|-----:|------:|-----:|-----:|
+|binCounts | 3.833| 3.925| 4.960|  4.583| 5.124| 19.51|
+|hist      | 6.980| 7.196| 8.582|  7.955| 9.526| 20.70|
 
 
-|expr      |      min|      lq|     mean|   median|       uq|       max| neval|cld |
-|:---------|--------:|-------:|--------:|--------:|--------:|---------:|-----:|:---|
-|binCounts | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000| 1.0000000|   100|a   |
-|hist      | 1.849468| 1.90353| 1.443471| 1.881047| 1.560277| 0.1584669|   100| b  |
+|expr      |   min|    lq| mean| median|    uq|   max|
+|:---------|-----:|-----:|----:|------:|-----:|-----:|
+|binCounts | 1.000| 1.000| 1.00|  1.000| 1.000| 1.000|
+|hist      | 1.821| 1.833| 1.73|  1.736| 1.859| 1.061|
 _Figure: Benchmarking of binCounts() and hist() on double+sorted data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/binCounts,double,sorted,benchmark.png)
 
@@ -204,9 +204,9 @@ attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
-[1] markdown_0.7.7       microbenchmark_1.4-2 matrixStats_0.14.0  
-[4] ggplot2_1.0.0        knitr_1.9.3          R.devices_2.13.0    
-[7] R.utils_2.0.0        R.oo_1.19.0          R.methodsS3_1.7.0   
+[1] markdown_0.7.7          microbenchmark_1.4-2    matrixStats_0.14.0-9000
+[4] ggplot2_1.0.0           knitr_1.9.3             R.devices_2.13.0       
+[7] R.utils_2.0.0           R.oo_1.19.0             R.methodsS3_1.7.0      
 
 loaded via a namespace (and not attached):
  [1] Rcpp_0.11.4         splines_3.2.0       MASS_7.3-39        
@@ -220,7 +220,7 @@ loaded via a namespace (and not attached):
 [25] scales_0.2.4        mvtnorm_1.0-2       zoo_1.7-12         
 [28] Cairo_1.5-6         proto_0.3-10       
 ```
-Total processing time was 12.5 secs.
+Total processing time was 11.68 secs.
 
 
 ### Reproducibility
@@ -237,7 +237,7 @@ html <- matrixStats:::benchmark('binCounts')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2015-03-02 15:05:07 (-0800 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2015-03-02 16:55:02 (-0800 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');
