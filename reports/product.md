@@ -78,9 +78,9 @@ where
 ```r
 > x <- data[["n=1000"]]
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1753404 93.7    2637877 140.9  2637877 140.9
-Vcells 2777452 21.2   22445926 171.3 42431529 323.8
+           used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  1755685  93.8    2637877 140.9  2637877 140.9
+Vcells 13893768 106.1   39569060 301.9 68120027 519.8
 > stats <- microbenchmark(product = product(x, na.rm = FALSE), product_R = product_R(x, na.rm = FALSE), 
 +     prod = prod(x, na.rm = FALSE), unit = "ms")
 ```
@@ -89,18 +89,18 @@ _Table: Benchmarking of product(), product_R() and prod() on n=1000 data. The to
 
 
 
-|   |expr      |      min|       lq|      mean|    median|        uq|      max| neval|cld |
-|:--|:---------|--------:|--------:|---------:|---------:|---------:|--------:|-----:|:---|
-|3  |prod      | 0.001925| 0.002311| 0.0026148| 0.0025030| 0.0026960| 0.004621|   100|a   |
-|1  |product   | 0.047350| 0.049660| 0.0528282| 0.0519700| 0.0544720| 0.095854|   100| b  |
-|2  |product_R | 0.075067| 0.080842| 0.1041964| 0.0844985| 0.0887335| 0.824957|   100|  c |
+|   |expr      |    min|     lq|   mean| median|     uq|    max|
+|:--|:---------|------:|------:|------:|------:|------:|------:|
+|3  |prod      | 0.0019| 0.0023| 0.0026| 0.0027| 0.0027| 0.0035|
+|1  |product   | 0.0458| 0.0512| 0.0535| 0.0524| 0.0539| 0.1124|
+|2  |product_R | 0.0843| 0.0862| 0.0891| 0.0878| 0.0889| 0.1447|
 
 
-|   |expr      |      min|       lq|     mean|   median|       uq|       max| neval|cld |
-|:--|:---------|--------:|--------:|--------:|--------:|--------:|---------:|-----:|:---|
-|3  |prod      |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|   1.00000|   100|a   |
-|1  |product   | 24.59740| 21.48853| 20.20351| 20.76308| 20.20475|  20.74313|   100| b  |
-|2  |product_R | 38.99584| 34.98139| 39.84871| 33.75889| 32.91302| 178.52348|   100|  c |
+|   |expr      |   min|    lq|  mean| median|    uq|   max|
+|:--|:---------|-----:|-----:|-----:|------:|-----:|-----:|
+|3  |prod      |  1.00|  1.00|  1.00|   1.00|  1.00|  1.00|
+|1  |product   | 23.80| 22.15| 20.77|  19.43| 19.99| 32.44|
+|2  |product_R | 43.79| 37.31| 34.60|  32.57| 32.98| 41.77|
 _Figure: Benchmarking of product(), product_R() and prod() on n=1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/product,n=1000,benchmark.png)
 
@@ -109,9 +109,9 @@ _Figure: Benchmarking of product(), product_R() and prod() on n=1000 data.  Outl
 ```r
 > x <- data[["n=10000"]]
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1753426 93.7    2637877 140.9  2637877 140.9
-Vcells 2777825 21.2   11492313  87.7 42431529 323.8
+           used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  1755707  93.8    2637877 140.9  2637877 140.9
+Vcells 13894141 106.1   39569060 301.9 68120027 519.8
 > stats <- microbenchmark(product = product(x, na.rm = FALSE), product_R = product_R(x, na.rm = FALSE), 
 +     prod = prod(x, na.rm = FALSE), unit = "ms")
 ```
@@ -120,18 +120,18 @@ _Table: Benchmarking of product(), product_R() and prod() on n=10000 data. The t
 
 
 
-|expr      |      min|        lq|      mean|    median|        uq|      max| neval|cld |
-|:---------|--------:|---------:|---------:|---------:|---------:|--------:|-----:|:---|
-|product   | 0.348384| 0.3564685| 0.4110008| 0.3732135| 0.4733015| 0.515454|   100|a   |
-|product_R | 0.483888| 0.4921645| 0.5776281| 0.5035205| 0.6940730| 0.779147|   100| b  |
-|prod      | 0.610538| 0.6128475| 0.6400175| 0.6157345| 0.6399870| 0.742962|   100|  c |
+|   |expr      |    min|     lq|   mean| median|     uq|    max|
+|:--|:---------|------:|------:|------:|------:|------:|------:|
+|1  |product   | 0.3492| 0.3763| 0.4537| 0.4608| 0.4812| 1.4112|
+|3  |prod      | 0.6121| 0.6150| 0.6663| 0.6381| 0.6952| 1.5683|
+|2  |product_R | 0.4874| 0.5195| 0.6644| 0.7127| 0.7485| 0.8542|
 
 
-|expr      |      min|       lq|     mean|   median|       uq|      max| neval|cld |
-|:---------|--------:|--------:|--------:|--------:|--------:|--------:|-----:|:---|
-|product   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|   100|a   |
-|product_R | 1.388950| 1.380668| 1.405418| 1.349149| 1.466450| 1.511574|   100| b  |
-|prod      | 1.752486| 1.719219| 1.557217| 1.649818| 1.352176| 1.441374|   100|  c |
+|   |expr      |   min|    lq|  mean| median|    uq|    max|
+|:--|:---------|-----:|-----:|-----:|------:|-----:|------:|
+|1  |product   | 1.000| 1.000| 1.000|  1.000| 1.000| 1.0000|
+|3  |prod      | 1.753| 1.634| 1.469|  1.385| 1.445| 1.1113|
+|2  |product_R | 1.396| 1.381| 1.464|  1.547| 1.556| 0.6053|
 _Figure: Benchmarking of product(), product_R() and prod() on n=10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/product,n=10000,benchmark.png)
 
@@ -140,9 +140,9 @@ _Figure: Benchmarking of product(), product_R() and prod() on n=10000 data.  Out
 ```r
 > x <- data[["n=100000"]]
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1753438 93.7    2637877 140.9  2637877 140.9
-Vcells 2778345 21.2    9193850  70.2 42431529 323.8
+           used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  1755719  93.8    2637877 140.9  2637877 140.9
+Vcells 13894661 106.1   39569060 301.9 68120027 519.8
 > stats <- microbenchmark(product = product(x, na.rm = FALSE), product_R = product_R(x, na.rm = FALSE), 
 +     prod = prod(x, na.rm = FALSE), unit = "ms")
 ```
@@ -151,18 +151,18 @@ _Table: Benchmarking of product(), product_R() and prod() on n=100000 data. The 
 
 
 
-|expr      |      min|       lq|     mean|   median|       uq|      max| neval|cld |
-|:---------|--------:|--------:|--------:|--------:|--------:|--------:|-----:|:---|
-|product   | 3.524638| 3.558321| 3.974857| 3.616450| 4.431398| 4.893149|   100|a   |
-|product_R | 4.914321| 4.944348| 5.867960| 5.265784| 6.773072| 8.673782|   100| b  |
-|prod      | 8.152938| 8.591594| 8.775832| 8.759241| 8.880116| 9.781294|   100|  c |
+|expr      |   min|    lq|  mean| median|    uq|   max|
+|:---------|-----:|-----:|-----:|------:|-----:|-----:|
+|product   | 3.525| 3.554| 3.842|  3.565| 4.111| 4.930|
+|product_R | 4.934| 5.061| 5.995|  5.460| 6.966| 7.949|
+|prod      | 8.124| 8.541| 8.645|  8.573| 8.780| 9.549|
 
 
-|expr      |      min|       lq|     mean|   median|       uq|      max| neval|cld |
-|:---------|--------:|--------:|--------:|--------:|--------:|--------:|-----:|:---|
-|product   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|   100|a   |
-|product_R | 1.394277| 1.389517| 1.476269| 1.456065| 1.528428| 1.772638|   100| b  |
-|prod      | 2.313128| 2.414507| 2.207836| 2.422055| 2.003909| 1.998977|   100|  c |
+|expr      |   min|    lq| mean| median|    uq|   max|
+|:---------|-----:|-----:|----:|------:|-----:|-----:|
+|product   | 1.000| 1.000| 1.00|  1.000| 1.000| 1.000|
+|product_R | 1.400| 1.424| 1.56|  1.532| 1.694| 1.612|
+|prod      | 2.305| 2.403| 2.25|  2.405| 2.136| 1.937|
 _Figure: Benchmarking of product(), product_R() and prod() on n=100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/product,n=100000,benchmark.png)
 
@@ -171,9 +171,9 @@ _Figure: Benchmarking of product(), product_R() and prod() on n=100000 data.  Ou
 ```r
 > x <- data[["n=1000000"]]
 > gc()
-          used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1753450 93.7    2637877 140.9  2637877 140.9
-Vcells 2778353 21.2    9193850  70.2 42431529 323.8
+           used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  1755731  93.8    2637877 140.9  2637877 140.9
+Vcells 13894669 106.1   39569060 301.9 68120027 519.8
 > stats <- microbenchmark(product = product(x, na.rm = FALSE), product_R = product_R(x, na.rm = FALSE), 
 +     prod = prod(x, na.rm = FALSE), unit = "ms")
 ```
@@ -182,18 +182,18 @@ _Table: Benchmarking of product(), product_R() and prod() on n=1000000 data. The
 
 
 
-|expr      |      min|       lq|     mean|   median|       uq|       max| neval|cld |
-|:---------|--------:|--------:|--------:|--------:|--------:|---------:|-----:|:---|
-|product   | 35.00308| 39.40638| 42.52991| 42.50526| 44.67678|  62.81562|   100|a   |
-|product_R | 51.17769| 60.66507| 72.08392| 65.46121| 70.55550| 353.04310|   100| b  |
-|prod      | 86.26662| 89.36646| 94.03892| 91.22540| 96.83168| 134.26651|   100|  c |
+|expr      |   min|    lq|  mean| median|    uq|    max|
+|:---------|-----:|-----:|-----:|------:|-----:|------:|
+|product   | 35.00| 37.64| 40.95|  40.87| 43.81|  51.92|
+|product_R | 51.63| 62.23| 68.28|  67.28| 73.05|  95.47|
+|prod      | 85.77| 89.29| 92.80|  91.56| 94.94| 112.04|
 
 
-|expr      |      min|       lq|     mean|   median|       uq|      max| neval|cld |
-|:---------|--------:|--------:|--------:|--------:|--------:|--------:|-----:|:---|
-|product   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|   100|a   |
-|product_R | 1.462091| 1.539473| 1.694899| 1.540073| 1.579243| 5.620308|   100| b  |
-|prod      | 2.464543| 2.267817| 2.211124| 2.146215| 2.167382| 2.137470|   100|  c |
+|expr      |   min|    lq|  mean| median|    uq|   max|
+|:---------|-----:|-----:|-----:|------:|-----:|-----:|
+|product   | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
+|product_R | 1.475| 1.653| 1.667|  1.646| 1.667| 1.839|
+|prod      | 2.450| 2.372| 2.266|  2.241| 2.167| 2.158|
 _Figure: Benchmarking of product(), product_R() and prod() on n=1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/product,n=1000000,benchmark.png)
 
@@ -218,9 +218,9 @@ attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
-[1] markdown_0.7.7       microbenchmark_1.4-2 matrixStats_0.14.0  
-[4] ggplot2_1.0.0        knitr_1.9.3          R.devices_2.13.0    
-[7] R.utils_2.0.0        R.oo_1.19.0          R.methodsS3_1.7.0   
+[1] markdown_0.7.7          microbenchmark_1.4-2    matrixStats_0.14.0-9000
+[4] ggplot2_1.0.0           knitr_1.9.3             R.devices_2.13.0       
+[7] R.utils_2.0.0           R.oo_1.19.0             R.methodsS3_1.7.0      
 
 loaded via a namespace (and not attached):
  [1] Rcpp_0.11.4           GenomeInfoDb_1.3.13   formatR_1.0.3        
@@ -239,7 +239,7 @@ loaded via a namespace (and not attached):
 [40] sandwich_2.3-2        munsell_0.4.2         Cairo_1.5-6          
 [43] zoo_1.7-12           
 ```
-Total processing time was 30.27 secs.
+Total processing time was 29.72 secs.
 
 
 ### Reproducibility
@@ -256,7 +256,7 @@ html <- matrixStats:::benchmark('product')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2015-03-02 15:45:10 (-0800 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2015-03-02 17:34:15 (-0800 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

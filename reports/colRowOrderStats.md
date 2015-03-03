@@ -65,9 +65,9 @@ This report benchmark the performance of colOrderStats() and rowOrderStats() aga
 ```r
 > X <- data[["10x10"]]
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  800459 42.8    1442291 77.1  1168576  62.5
-Vcells 1162402  8.9    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   802765 42.9    1442291  77.1  1168576  62.5
+Vcells 12278847 93.7   35610798 271.7 68120027 519.8
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats = colOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
@@ -75,9 +75,9 @@ Vcells 1162402  8.9    2742208 21.0 42431529 323.8
 +     which = which), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  799018 42.7    1442291 77.1  1442291  77.1
-Vcells 1158256  8.9    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   801324 42.8    1442291  77.1  1442291  77.1
+Vcells 12274701 93.7   35610798 271.7 68120027 519.8
 > rowStats <- microbenchmark(rowOrderStats = rowOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 1L, FUN = quantile, probs = probs, na.rm = FALSE, type = 3L), rowQ = rowQ(X, which = which), 
 +     unit = "ms")
@@ -88,34 +88,34 @@ _Table: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on in
 
 
 
-|   |expr           |      min|        lq|      mean|    median|       uq|      max| neval|cld |
-|:--|:--------------|--------:|---------:|---------:|---------:|--------:|--------:|-----:|:---|
-|1  |colOrderStats  | 0.003080| 0.0067375| 0.0165424| 0.0144365| 0.025023| 0.139739|   100|a   |
-|3  |rowQ(t(X))     | 0.051970| 0.0762220| 0.1150829| 0.1272285| 0.153982| 0.278323|   100|a   |
-|2  |apply+quantile | 1.776563| 2.0204315| 2.4361507| 2.5233735| 2.582272| 7.390730|   100| b  |
+|   |expr           |    min|     lq|   mean| median|     uq|    max|
+|:--|:--------------|------:|------:|------:|------:|------:|------:|
+|1  |colOrderStats  | 0.0035| 0.0058| 0.0146| 0.0125| 0.0214| 0.1228|
+|3  |rowQ(t(X))     | 0.0524| 0.0689| 0.1069| 0.1143| 0.1344| 0.2429|
+|2  |apply+quantile | 1.7716| 1.8141| 2.2346| 1.9450| 2.5963| 5.3366|
 
 
-|   |expr           |       min|       lq|       mean|     median|         uq|       max| neval|cld |
-|:--|:--------------|---------:|--------:|----------:|----------:|----------:|---------:|-----:|:---|
-|1  |colOrderStats  |   1.00000|   1.0000|   1.000000|   1.000000|   1.000000|  1.000000|   100|a   |
-|3  |rowQ(t(X))     |  16.87338|  11.3131|   6.956859|   8.812974|   6.153619|  1.991735|   100|a   |
-|2  |apply+quantile | 576.80617| 299.8785| 147.267329| 174.791224| 103.195920| 52.889530|   100| b  |
+|   |expr           |    min|     lq|   mean|  median|      uq|    max|
+|:--|:--------------|------:|------:|------:|-------:|-------:|------:|
+|1  |colOrderStats  |   1.00|   1.00|   1.00|   1.000|   1.000|  1.000|
+|3  |rowQ(t(X))     |  15.11|  11.93|   7.32|   9.138|   6.288|  1.978|
+|2  |apply+quantile | 511.27| 314.10| 153.07| 155.449| 121.519| 43.457|
 _Table: Benchmarking of rowOrderStats(), apply+quantile() and rowQ() on integer+10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr           |      min|        lq|      mean|    median|       uq|      max| neval|cld |
-|:--|:--------------|--------:|---------:|---------:|---------:|--------:|--------:|-----:|:---|
-|1  |rowOrderStats  | 0.003850| 0.0069300| 0.0166810| 0.0159765| 0.024253| 0.125881|   100|a   |
-|3  |rowQ           | 0.035801| 0.0548575| 0.0833781| 0.0642880| 0.111637| 0.209415|   100|a   |
-|2  |apply+quantile | 1.798890| 1.8581735| 2.2692153| 2.3957610| 2.530880| 6.712056|   100| b  |
+|   |expr           |    min|     lq|   mean| median|     uq|    max|
+|:--|:--------------|------:|------:|------:|------:|------:|------:|
+|1  |rowOrderStats  | 0.0035| 0.0073| 0.0164| 0.0150| 0.0221| 0.1290|
+|3  |rowQ           | 0.0362| 0.0581| 0.0881| 0.0708| 0.1184| 0.2156|
+|2  |apply+quantile | 1.7739| 2.1457| 2.4533| 2.5434| 2.6096| 5.8921|
 
 
-|   |expr           |        min|         lq|       mean|    median|         uq|       max| neval|cld |
-|:--|:--------------|----------:|----------:|----------:|---------:|----------:|---------:|-----:|:---|
-|1  |rowOrderStats  |   1.000000|   1.000000|   1.000000|   1.00000|   1.000000|  1.000000|   100|a   |
-|3  |rowQ           |   9.298961|   7.915945|   4.998385|   4.02391|   4.603018|  1.663595|   100|a   |
-|2  |apply+quantile | 467.244156| 268.134704| 136.035846| 149.95531| 104.353296| 53.320644|   100| b  |
+|   |expr           |    min|      lq|   mean|  median|      uq|    max|
+|:--|:--------------|------:|-------:|------:|-------:|-------:|------:|
+|1  |rowOrderStats  |   1.00|   1.000|   1.00|   1.000|   1.000|  1.000|
+|3  |rowQ           |  10.44|   7.947|   5.38|   4.718|   5.348|  1.672|
+|2  |apply+quantile | 511.94| 293.333| 149.80| 169.396| 117.889| 45.689|
 _Figure: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on integer+10x10 data  as well as rowOrderStats(), apply+quantile() and rowQ() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colOrderStats,integer,10x10,benchmark.png)
@@ -124,16 +124,16 @@ _Table: Benchmarking of colOrderStats() and rowOrderStats() on integer+10x10 dat
 
 
 
-|expr          |  min|     lq|     mean|  median|     uq|     max| neval|cld |
-|:-------------|----:|------:|--------:|-------:|------:|-------:|-----:|:---|
-|colOrderStats | 3.08| 6.7375| 16.54237| 14.4365| 25.023| 139.739|   100|a   |
-|rowOrderStats | 3.85| 6.9300| 16.68101| 15.9765| 24.253| 125.881|   100|a   |
+|expr          |   min|    lq|  mean| median|    uq|   max|
+|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
+|colOrderStats | 3.465| 5.776| 14.60|  12.51| 21.37| 122.8|
+|rowOrderStats | 3.465| 7.315| 16.38|  15.01| 22.14| 129.0|
 
 
-|expr          |  min|       lq|     mean|   median|        uq|       max| neval|cld |
-|:-------------|----:|--------:|--------:|--------:|---------:|---------:|-----:|:---|
-|colOrderStats | 1.00| 1.000000| 1.000000| 1.000000| 1.0000000| 1.0000000|   100|a   |
-|rowOrderStats | 1.25| 1.028571| 1.008381| 1.106674| 0.9692283| 0.9008294|   100|a   |
+|expr          | min|    lq|  mean| median|    uq|  max|
+|:-------------|---:|-----:|-----:|------:|-----:|----:|
+|colOrderStats |   1| 1.000| 1.000|    1.0| 1.000| 1.00|
+|rowOrderStats |   1| 1.267| 1.122|    1.2| 1.036| 1.05|
 _Figure: Benchmarking of colOrderStats() and rowOrderStats() on integer+10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colOrderStats_vs_rowOrderStats,integer,10x10,benchmark.png)
@@ -144,9 +144,9 @@ _Figure: Benchmarking of colOrderStats() and rowOrderStats() on integer+10x10 da
 ```r
 > X <- data[["100x100"]]
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  799205 42.7    1442291 77.1  1442291  77.1
-Vcells 1159465  8.9    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   801511 42.9    1442291  77.1  1442291  77.1
+Vcells 12275910 93.7   35610798 271.7 68120027 519.8
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats = colOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
@@ -154,9 +154,9 @@ Vcells 1159465  8.9    2742208 21.0 42431529 323.8
 +     which = which), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  799198 42.7    1442291 77.1  1442291  77.1
-Vcells 1164571  8.9    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   801504 42.9    1442291  77.1  1442291  77.1
+Vcells 12281016 93.7   35610798 271.7 68120027 519.8
 > rowStats <- microbenchmark(rowOrderStats = rowOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 1L, FUN = quantile, probs = probs, na.rm = FALSE, type = 3L), rowQ = rowQ(X, which = which), 
 +     unit = "ms")
@@ -167,34 +167,34 @@ _Table: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on in
 
 
 
-|   |expr           |       min|        lq|       mean|     median|        uq|       max| neval|cld |
-|:--|:--------------|---------:|---------:|----------:|----------:|---------:|---------:|-----:|:---|
-|1  |colOrderStats  |  0.139354|  0.153405|  0.1723640|  0.1661085|  0.195172|  0.233283|   100|a   |
-|3  |rowQ(t(X))     |  0.501596|  0.592830|  0.6903657|  0.7036960|  0.781650|  0.879235|   100|a   |
-|2  |apply+quantile | 18.339202| 21.804172| 24.3878165| 24.8845725| 26.027694| 32.618681|   100| b  |
+|   |expr           |     min|      lq|    mean|  median|      uq|     max|
+|:--|:--------------|-------:|-------:|-------:|-------:|-------:|-------:|
+|1  |colOrderStats  |  0.1386|  0.1621|  0.1788|  0.1788|  0.1956|  0.3326|
+|3  |rowQ(t(X))     |  0.5051|  0.5913|  0.7490|  0.7393|  0.8071|  4.3123|
+|2  |apply+quantile | 18.0370| 21.5343| 25.0443| 25.6753| 26.7304| 42.4920|
 
 
-|   |expr           |        min|         lq|       mean|     median|         uq|        max| neval|cld |
-|:--|:--------------|----------:|----------:|----------:|----------:|----------:|----------:|-----:|:---|
-|1  |colOrderStats  |   1.000000|   1.000000|   1.000000|   1.000000|   1.000000|   1.000000|   100|a   |
-|3  |rowQ(t(X))     |   3.599437|   3.864476|   4.005278|   4.236364|   4.004929|   3.768963|   100|a   |
-|2  |apply+quantile | 131.601547| 142.134689| 141.490215| 149.809146| 133.357723| 139.824509|   100| b  |
+|   |expr           |     min|      lq|    mean|  median|      uq|    max|
+|:--|:--------------|-------:|-------:|-------:|-------:|-------:|------:|
+|1  |colOrderStats  |   1.000|   1.000|   1.000|   1.000|   1.000|   1.00|
+|3  |rowQ(t(X))     |   3.644|   3.648|   4.188|   4.135|   4.127|  12.97|
+|2  |apply+quantile | 130.152| 132.873| 140.047| 143.588| 136.688| 127.76|
 _Table: Benchmarking of rowOrderStats(), apply+quantile() and rowQ() on integer+100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr           |       min|        lq|       mean|     median|        uq|        max| neval|cld |
-|:--|:--------------|---------:|---------:|----------:|----------:|---------:|----------:|-----:|:---|
-|1  |rowOrderStats  |  0.142434|  0.150133|  0.1676369|  0.1630290|  0.177850|   0.253301|   100|a   |
-|3  |rowQ           |  0.470415|  0.480616|  0.5406262|  0.5362415|  0.567423|   0.738728|   100|a   |
-|2  |apply+quantile | 17.681316| 19.133554| 23.4236419| 21.8798150| 24.250939| 150.890361|   100| b  |
+|   |expr           |     min|      lq|    mean|  median|      uq|      max|
+|:--|:--------------|-------:|-------:|-------:|-------:|-------:|--------:|
+|1  |rowOrderStats  |  0.1428|  0.1555|  0.1751|  0.1728|  0.1867|   0.2933|
+|3  |rowQ           |  0.4735|  0.4904|  0.5913|  0.5447|  0.6725|   1.0887|
+|2  |apply+quantile | 18.2611| 18.8400| 23.2920| 20.9669| 23.9143| 149.7863|
 
 
-|   |expr           |        min|         lq|       mean|    median|         uq|        max| neval|cld |
-|:--|:--------------|----------:|----------:|----------:|---------:|----------:|----------:|-----:|:---|
-|1  |rowOrderStats  |   1.000000|   1.000000|   1.000000|   1.00000|   1.000000|   1.000000|   100|a   |
-|3  |rowQ           |   3.302688|   3.201268|   3.224984|   3.28924|   3.190458|   2.916404|   100|a   |
-|2  |apply+quantile | 124.136905| 127.444030| 139.728453| 134.20812| 136.356134| 595.695876|   100| b  |
+|   |expr           |     min|      lq|    mean|  median|      uq|     max|
+|:--|:--------------|-------:|-------:|-------:|-------:|-------:|-------:|
+|1  |rowOrderStats  |   1.000|   1.000|   1.000|   1.000|   1.000|   1.000|
+|3  |rowQ           |   3.315|   3.154|   3.378|   3.151|   3.602|   3.711|
+|2  |apply+quantile | 127.862| 121.140| 133.053| 121.304| 128.087| 510.632|
 _Figure: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on integer+100x100 data  as well as rowOrderStats(), apply+quantile() and rowQ() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colOrderStats,integer,100x100,benchmark.png)
@@ -203,16 +203,16 @@ _Table: Benchmarking of colOrderStats() and rowOrderStats() on integer+100x100 d
 
 
 
-|   |expr          |     min|      lq|     mean|   median|      uq|     max| neval|cld |
-|:--|:-------------|-------:|-------:|--------:|--------:|-------:|-------:|-----:|:---|
-|2  |rowOrderStats | 142.434| 150.133| 167.6369| 163.0290| 177.850| 253.301|   100|a   |
-|1  |colOrderStats | 139.354| 153.405| 172.3640| 166.1085| 195.172| 233.283|   100|a   |
+|   |expr          |   min|    lq|  mean| median|    uq|   max|
+|:--|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
+|2  |rowOrderStats | 142.8| 155.5| 175.1|  172.8| 186.7| 293.3|
+|1  |colOrderStats | 138.6| 162.1| 178.8|  178.8| 195.6| 332.6|
 
 
-|   |expr          |       min|       lq|     mean|   median|       uq|       max| neval|cld |
-|:--|:-------------|---------:|--------:|--------:|--------:|--------:|---------:|-----:|:---|
-|2  |rowOrderStats | 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|   100|a   |
-|1  |colOrderStats | 0.9783759| 1.021794| 1.028198| 1.018889| 1.097397| 0.9209715|   100|a   |
+|   |expr          |    min|    lq|  mean| median|    uq|   max|
+|:--|:-------------|------:|-----:|-----:|------:|-----:|-----:|
+|2  |rowOrderStats | 1.0000| 1.000| 1.000|  1.000| 1.000| 1.000|
+|1  |colOrderStats | 0.9703| 1.042| 1.022|  1.034| 1.047| 1.134|
 _Figure: Benchmarking of colOrderStats() and rowOrderStats() on integer+100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colOrderStats_vs_rowOrderStats,integer,100x100,benchmark.png)
@@ -223,9 +223,9 @@ _Figure: Benchmarking of colOrderStats() and rowOrderStats() on integer+100x100 
 ```r
 > X <- data[["1000x10"]]
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  799245 42.7    1442291 77.1  1442291  77.1
-Vcells 1159950  8.9    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   801551 42.9    1442291  77.1  1442291  77.1
+Vcells 12276151 93.7   35610798 271.7 68120027 519.8
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats = colOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
@@ -233,9 +233,9 @@ Vcells 1159950  8.9    2742208 21.0 42431529 323.8
 +     which = which), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  799238 42.7    1442291 77.1  1442291  77.1
-Vcells 1165056  8.9    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   801544 42.9    1442291  77.1  1442291  77.1
+Vcells 12281257 93.7   35610798 271.7 68120027 519.8
 > rowStats <- microbenchmark(rowOrderStats = rowOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 1L, FUN = quantile, probs = probs, na.rm = FALSE, type = 3L), rowQ = rowQ(X, which = which), 
 +     unit = "ms")
@@ -246,34 +246,34 @@ _Table: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on in
 
 
 
-|   |expr           |      min|        lq|      mean|    median|       uq|      max| neval|cld |
-|:--|:--------------|--------:|---------:|---------:|---------:|--------:|--------:|-----:|:---|
-|1  |colOrderStats  | 0.122801| 0.1362750| 0.1490397| 0.1482080| 0.162644| 0.188629|   100|a   |
-|3  |rowQ(t(X))     | 0.481964| 0.6311325| 0.7637571| 0.7094705| 0.747389| 5.218435|   100| b  |
-|2  |apply+quantile | 2.269304| 2.6525255| 3.2000030| 3.2270690| 3.465740| 8.442039|   100|  c |
+|   |expr           |    min|     lq|   mean| median|     uq|    max|
+|:--|:--------------|------:|------:|------:|------:|------:|------:|
+|1  |colOrderStats  | 0.1220| 0.1365| 0.1519| 0.1507| 0.1648| 0.1983|
+|3  |rowQ(t(X))     | 0.4858| 0.6575| 0.7136| 0.7418| 0.7645| 1.4120|
+|2  |apply+quantile | 2.1915| 2.7234| 3.1879| 3.3141| 3.4688| 9.0179|
 
 
-|   |expr           |       min|        lq|      mean|    median|        uq|      max| neval|cld |
-|:--|:--------------|---------:|---------:|---------:|---------:|---------:|--------:|-----:|:---|
-|1  |colOrderStats  |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.00000|   100|a   |
-|3  |rowQ(t(X))     |  3.924756|  4.631315|  5.124523|  4.786992|  4.595245| 27.66507|   100| b  |
-|2  |apply+quantile | 18.479524| 19.464506| 21.470813| 21.773919| 21.308751| 44.75472|   100|  c |
+|   |expr           |    min|     lq|   mean| median|    uq|    max|
+|:--|:--------------|------:|------:|------:|------:|-----:|------:|
+|1  |colOrderStats  |  1.000|  1.000|  1.000|  1.000|  1.00|  1.000|
+|3  |rowQ(t(X))     |  3.981|  4.818|  4.697|  4.922|  4.64|  7.122|
+|2  |apply+quantile | 17.959| 19.956| 20.983| 21.990| 21.05| 45.487|
 _Table: Benchmarking of rowOrderStats(), apply+quantile() and rowQ() on integer+1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr           |      min|        lq|      mean|    median|        uq|      max| neval|cld |
-|:--|:--------------|--------:|---------:|---------:|---------:|---------:|--------:|-----:|:---|
-|1  |rowOrderStats  | 0.132425| 0.1607190| 0.1764792| 0.1765020| 0.1909380| 0.281017|   100|a   |
-|3  |rowQ           | 0.443853| 0.6209315| 0.7176781| 0.6875285| 0.7379575| 5.262320|   100| b  |
-|2  |apply+quantile | 2.221569| 3.2813475| 3.5016528| 3.4164665| 3.6383925| 8.294217|   100|  c |
+|   |expr           |    min|     lq|   mean| median|     uq|    max|
+|:--|:--------------|------:|------:|------:|------:|------:|------:|
+|1  |rowOrderStats  | 0.1317| 0.1559| 0.1793| 0.1723| 0.1934| 0.9682|
+|3  |rowQ           | 0.4473| 0.5846| 0.6536| 0.6513| 0.7100| 2.4529|
+|2  |apply+quantile | 2.2986| 3.2236| 3.4544| 3.4057| 3.6111| 9.4714|
 
 
-|   |expr           |       min|       lq|      mean|    median|        uq|      max| neval|cld |
-|:--|:--------------|---------:|--------:|---------:|---------:|---------:|--------:|-----:|:---|
-|1  |rowOrderStats  |  1.000000|  1.00000|  1.000000|  1.000000|  1.000000|  1.00000|   100|a   |
-|3  |rowQ           |  3.351731|  3.86346|  4.066644|  3.895301|  3.864906| 18.72598|   100| b  |
-|2  |apply+quantile | 16.776054| 20.41667| 19.841731| 19.356531| 19.055361| 29.51500|   100|  c |
+|   |expr           |    min|     lq|   mean| median|     uq|   max|
+|:--|:--------------|------:|------:|------:|------:|------:|-----:|
+|1  |rowOrderStats  |  1.000|  1.000|  1.000|  1.000|  1.000| 1.000|
+|3  |rowQ           |  3.398|  3.749|  3.646|  3.781|  3.671| 2.534|
+|2  |apply+quantile | 17.459| 20.676| 19.269| 19.770| 18.668| 9.783|
 _Figure: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on integer+1000x10 data  as well as rowOrderStats(), apply+quantile() and rowQ() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colOrderStats,integer,1000x10,benchmark.png)
@@ -282,16 +282,16 @@ _Table: Benchmarking of colOrderStats() and rowOrderStats() on integer+1000x10 d
 
 
 
-|expr          |     min|      lq|     mean|  median|      uq|     max| neval|cld |
-|:-------------|-------:|-------:|--------:|-------:|-------:|-------:|-----:|:---|
-|colOrderStats | 122.801| 136.275| 149.0397| 148.208| 162.644| 188.629|   100|a   |
-|rowOrderStats | 132.425| 160.719| 176.4792| 176.502| 190.938| 281.017|   100| b  |
+|expr          |   min|    lq|  mean| median|    uq|   max|
+|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
+|colOrderStats | 122.0| 136.5| 151.9|  150.7| 164.8| 198.3|
+|rowOrderStats | 131.7| 155.9| 179.3|  172.3| 193.4| 968.2|
 
 
-|expr          |      min|       lq|     mean|   median|       uq|      max| neval|cld |
-|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|-----:|:---|
-|colOrderStats | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|   100|a   |
-|rowOrderStats | 1.078371| 1.179373| 1.184109| 1.190907| 1.173963| 1.489787|   100| b  |
+|expr          |   min|    lq| mean| median|    uq|   max|
+|:-------------|-----:|-----:|----:|------:|-----:|-----:|
+|colOrderStats | 1.000| 1.000| 1.00|  1.000| 1.000| 1.000|
+|rowOrderStats | 1.079| 1.143| 1.18|  1.143| 1.174| 4.883|
 _Figure: Benchmarking of colOrderStats() and rowOrderStats() on integer+1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colOrderStats_vs_rowOrderStats,integer,1000x10,benchmark.png)
@@ -302,9 +302,9 @@ _Figure: Benchmarking of colOrderStats() and rowOrderStats() on integer+1000x10 
 ```r
 > X <- data[["10x1000"]]
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  799275 42.7    1442291 77.1  1442291  77.1
-Vcells 1160701  8.9    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   801581 42.9    1442291  77.1  1442291  77.1
+Vcells 12276875 93.7   35610798 271.7 68120027 519.8
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats = colOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
@@ -312,9 +312,9 @@ Vcells 1160701  8.9    2742208 21.0 42431529 323.8
 +     which = which), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  799268 42.7    1442291 77.1  1442291  77.1
-Vcells 1165807  8.9    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   801574 42.9    1442291  77.1  1442291  77.1
+Vcells 12281981 93.8   35610798 271.7 68120027 519.8
 > rowStats <- microbenchmark(rowOrderStats = rowOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 1L, FUN = quantile, probs = probs, na.rm = FALSE, type = 3L), rowQ = rowQ(X, which = which), 
 +     unit = "ms")
@@ -325,34 +325,34 @@ _Table: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on in
 
 
 
-|   |expr           |        min|          lq|        mean|      median|          uq|        max| neval|cld |
-|:--|:--------------|----------:|-----------:|-----------:|-----------:|-----------:|----------:|-----:|:---|
-|1  |colOrderStats  |   0.142434|   0.1534050|   0.1700274|   0.1713055|   0.1865110|   0.284097|   100|a   |
-|3  |rowQ(t(X))     |   0.478883|   0.5233455|   0.6390243|   0.6161200|   0.7423845|   0.872691|   100|a   |
-|2  |apply+quantile | 193.081687| 221.0231780| 241.6630440| 234.5115755| 254.0818590| 366.843695|   100| b  |
+|   |expr           |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colOrderStats  |   0.1436|   0.1632|   0.1843|   0.1715|   0.1882|   0.9616|
+|3  |rowQ(t(X))     |   0.4908|   0.6036|   0.6808|   0.6331|   0.7591|   1.4701|
+|2  |apply+quantile | 198.0534| 220.5612| 238.4357| 237.3883| 253.2588| 379.7250|
 
 
-|   |expr           |        min|          lq|        mean|      median|          uq|         max| neval|cld |
-|:--|:--------------|----------:|-----------:|-----------:|-----------:|-----------:|-----------:|-----:|:---|
-|1  |colOrderStats  |    1.00000|    1.000000|    1.000000|    1.000000|    1.000000|    1.000000|   100|a   |
-|3  |rowQ(t(X))     |    3.36214|    3.411528|    3.758361|    3.596615|    3.980379|    3.071807|   100|a   |
-|2  |apply+quantile | 1355.58706| 1440.782100| 1421.318151| 1368.966995| 1362.288868| 1291.262122|   100| b  |
+|   |expr           |      min|       lq|     mean|   median|       uq|     max|
+|:--|:--------------|--------:|--------:|--------:|--------:|--------:|-------:|
+|1  |colOrderStats  |    1.000|    1.000|    1.000|    1.000|    1.000|   1.000|
+|3  |rowQ(t(X))     |    3.418|    3.698|    3.694|    3.691|    4.033|   1.529|
+|2  |apply+quantile | 1379.307| 1351.304| 1293.645| 1384.201| 1345.379| 394.883|
 _Table: Benchmarking of rowOrderStats(), apply+quantile() and rowQ() on integer+10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr           |        min|          lq|        mean|      median|          uq|        max| neval|cld |
-|:--|:--------------|----------:|-----------:|-----------:|-----------:|-----------:|----------:|-----:|:---|
-|1  |rowOrderStats  |   0.143588|   0.1460910|   0.1685992|   0.1599495|   0.1803515|   0.222504|   100|a   |
-|3  |rowQ           |   0.445778|   0.4596355|   0.5481406|   0.5497150|   0.5918675|   0.788002|   100|a   |
-|2  |apply+quantile | 194.094886| 210.9560570| 225.4051764| 219.2369915| 235.2672400| 359.239701|   100| b  |
+|   |expr           |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowOrderStats  |   0.1440|   0.1584|   0.1774|   0.1740|   0.1854|   0.2421|
+|3  |rowQ           |   0.4558|   0.4868|   0.5726|   0.5565|   0.6309|   0.9197|
+|2  |apply+quantile | 196.4350| 212.4889| 228.4554| 224.2445| 240.5667| 357.8924|
 
 
-|   |expr           |         min|          lq|        mean|      median|          uq|         max| neval|cld |
-|:--|:--------------|-----------:|-----------:|-----------:|-----------:|-----------:|-----------:|-----:|:---|
-|1  |rowOrderStats  |    1.000000|    1.000000|    1.000000|    1.000000|    1.000000|    1.000000|   100|a   |
-|3  |rowQ           |    3.104563|    3.146227|    3.251147|    3.436803|    3.281744|    3.541518|   100|a   |
-|2  |apply+quantile | 1351.748656| 1444.004470| 1336.929494| 1370.663813| 1304.492838| 1614.531429|   100| b  |
+|   |expr           |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowOrderStats  |    1.000|    1.000|    1.000|    1.000|    1.000|    1.000|
+|3  |rowQ           |    3.166|    3.073|    3.227|    3.198|    3.404|    3.798|
+|2  |apply+quantile | 1364.378| 1341.390| 1287.441| 1288.761| 1297.860| 1478.057|
 _Figure: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on integer+10x1000 data  as well as rowOrderStats(), apply+quantile() and rowQ() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colOrderStats,integer,10x1000,benchmark.png)
@@ -361,16 +361,16 @@ _Table: Benchmarking of colOrderStats() and rowOrderStats() on integer+10x1000 d
 
 
 
-|   |expr          |     min|      lq|     mean|   median|       uq|     max| neval|cld |
-|:--|:-------------|-------:|-------:|--------:|--------:|--------:|-------:|-----:|:---|
-|2  |rowOrderStats | 143.588| 146.091| 168.5992| 159.9495| 180.3515| 222.504|   100|a   |
-|1  |colOrderStats | 142.434| 153.405| 170.0274| 171.3055| 186.5110| 284.097|   100|a   |
+|expr          |   min|    lq|  mean| median|    uq|   max|
+|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
+|colOrderStats | 143.6| 163.2| 184.3|  171.5| 188.2| 961.6|
+|rowOrderStats | 144.0| 158.4| 177.4|  174.0| 185.4| 242.1|
 
 
-|   |expr          |       min|       lq|     mean|   median|       uq|      max| neval|cld |
-|:--|:-------------|---------:|--------:|--------:|--------:|--------:|--------:|-----:|:---|
-|2  |rowOrderStats | 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|   100|a   |
-|1  |colOrderStats | 0.9919631| 1.050065| 1.008471| 1.070997| 1.034153| 1.276817|   100|a   |
+|expr          |   min|     lq|   mean| median|     uq|    max|
+|:-------------|-----:|------:|------:|------:|------:|------:|
+|colOrderStats | 1.000| 1.0000| 1.0000|  1.000| 1.0000| 1.0000|
+|rowOrderStats | 1.003| 0.9705| 0.9628|  1.015| 0.9847| 0.2518|
 _Figure: Benchmarking of colOrderStats() and rowOrderStats() on integer+10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colOrderStats_vs_rowOrderStats,integer,10x1000,benchmark.png)
@@ -381,9 +381,9 @@ _Figure: Benchmarking of colOrderStats() and rowOrderStats() on integer+10x1000 
 ```r
 > X <- data[["100x1000"]]
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  799319 42.7    1442291 77.1  1442291  77.1
-Vcells 1161714  8.9    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   801625 42.9    1442291  77.1  1442291  77.1
+Vcells 12277302 93.7   35610798 271.7 68120027 519.8
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats = colOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
@@ -391,9 +391,9 @@ Vcells 1161714  8.9    2742208 21.0 42431529 323.8
 +     which = which), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  799312 42.7    1442291 77.1  1442291  77.1
-Vcells 1211820  9.3    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   801618 42.9    1442291  77.1  1442291  77.1
+Vcells 12327408 94.1   35610798 271.7 68120027 519.8
 > rowStats <- microbenchmark(rowOrderStats = rowOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 1L, FUN = quantile, probs = probs, na.rm = FALSE, type = 3L), rowQ = rowQ(X, which = which), 
 +     unit = "ms")
@@ -404,34 +404,34 @@ _Table: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on in
 
 
 
-|   |expr           |        min|         lq|       mean|     median|        uq|        max| neval|cld |
-|:--|:--------------|----------:|----------:|----------:|----------:|---------:|----------:|-----:|:---|
-|1  |colOrderStats  |   1.382755|   1.410472|   1.572915|   1.447428|   1.71959|   3.524639|   100|a   |
-|3  |rowQ(t(X))     |   5.158767|   5.769882|   7.644872|   6.734383|   8.43742|  26.132208|   100|a   |
-|2  |apply+quantile | 198.199649| 226.334193| 252.994507| 243.409206| 275.60213| 352.822136|   100| b  |
+|   |expr           |     min|      lq|    mean|  median|      uq|     max|
+|:--|:--------------|-------:|-------:|-------:|-------:|-------:|-------:|
+|1  |colOrderStats  |   1.365|   1.396|   1.562|   1.468|   1.718|   2.163|
+|3  |rowQ(t(X))     |   5.093|   5.207|   6.128|   5.491|   6.977|  19.327|
+|2  |apply+quantile | 200.416| 226.750| 243.862| 241.777| 260.357| 349.187|
 
 
-|   |expr           |        min|         lq|       mean|     median|         uq|        max| neval|cld |
-|:--|:--------------|----------:|----------:|----------:|----------:|----------:|----------:|-----:|:---|
-|1  |colOrderStats  |   1.000000|   1.000000|   1.000000|   1.000000|   1.000000|   1.000000|   100|a   |
-|3  |rowQ(t(X))     |   3.730789|   4.090745|   4.860322|   4.652657|   4.906646|   7.414152|   100|a   |
-|2  |apply+quantile | 143.336780| 160.466988| 160.844390| 168.166769| 160.271999| 100.101638|   100| b  |
+|   |expr           |     min|      lq|    mean|  median|      uq|     max|
+|:--|:--------------|-------:|-------:|-------:|-------:|-------:|-------:|
+|1  |colOrderStats  |   1.000|   1.000|   1.000|   1.000|   1.000|   1.000|
+|3  |rowQ(t(X))     |   3.731|   3.729|   3.922|   3.739|   4.061|   8.935|
+|2  |apply+quantile | 146.820| 162.380| 156.070| 164.653| 151.542| 161.432|
 _Table: Benchmarking of rowOrderStats(), apply+quantile() and rowQ() on integer+100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr           |        min|         lq|       mean|     median|         uq|        max| neval|cld |
-|:--|:--------------|----------:|----------:|----------:|----------:|----------:|----------:|-----:|:---|
-|1  |rowOrderStats  |   1.441653|   1.540971|   1.725433|   1.667814|   1.808706|   2.487958|   100|a   |
-|3  |rowQ           |   4.871977|   5.290038|   6.917429|   6.211809|   7.177273|  22.739610|   100|a   |
-|2  |apply+quantile | 207.431612| 234.804526| 260.516532| 253.553125| 276.081779| 372.113328|   100| b  |
+|   |expr           |     min|      lq|    mean|  median|      uq|     max|
+|:--|:--------------|-------:|-------:|-------:|-------:|-------:|-------:|
+|1  |rowOrderStats  |   1.466|   1.523|   1.633|   1.541|   1.756|   2.365|
+|3  |rowQ           |   4.829|   4.946|   5.753|   5.382|   6.456|   9.347|
+|2  |apply+quantile | 204.134| 233.113| 248.974| 245.885| 262.553| 359.096|
 
 
-|   |expr           |        min|         lq|       mean|     median|        uq|        max| neval|cld |
-|:--|:--------------|----------:|----------:|----------:|----------:|---------:|----------:|-----:|:---|
-|1  |rowOrderStats  |   1.000000|   1.000000|   1.000000|   1.000000|   1.00000|   1.000000|   100|a   |
-|3  |rowQ           |   3.379438|   3.432924|   4.009097|   3.724521|   3.96818|   9.139869|   100|a   |
-|2  |apply+quantile | 143.884563| 152.374347| 150.986145| 152.027220| 152.64045| 149.565760|   100| b  |
+|   |expr           |     min|      lq|    mean|  median|      uq|     max|
+|:--|:--------------|-------:|-------:|-------:|-------:|-------:|-------:|
+|1  |rowOrderStats  |   1.000|   1.000|   1.000|   1.000|   1.000|   1.000|
+|3  |rowQ           |   3.293|   3.248|   3.524|   3.493|   3.676|   3.952|
+|2  |apply+quantile | 139.218| 153.093| 152.514| 159.605| 149.487| 151.828|
 _Figure: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on integer+100x1000 data  as well as rowOrderStats(), apply+quantile() and rowQ() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colOrderStats,integer,100x1000,benchmark.png)
@@ -440,16 +440,16 @@ _Table: Benchmarking of colOrderStats() and rowOrderStats() on integer+100x1000 
 
 
 
-|expr          |      min|       lq|     mean|   median|       uq|      max| neval|cld |
-|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|-----:|:---|
-|colOrderStats | 1.382755| 1.410472| 1.572915| 1.447428| 1.719590| 3.524639|   100|a   |
-|rowOrderStats | 1.441653| 1.540971| 1.725433| 1.667814| 1.808706| 2.487958|   100| b  |
+|expr          |   min|    lq|  mean| median|    uq|   max|
+|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
+|colOrderStats | 1.365| 1.396| 1.562|  1.468| 1.718| 2.163|
+|rowOrderStats | 1.466| 1.523| 1.633|  1.541| 1.756| 2.365|
 
 
-|expr          |      min|       lq|     mean|   median|       uq|      max| neval|cld |
-|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|-----:|:---|
-|colOrderStats | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|   100|a   |
-|rowOrderStats | 1.042595| 1.092522| 1.096966| 1.152261| 1.051824| 0.705876|   100| b  |
+|expr          |   min|   lq|  mean| median|    uq|   max|
+|:-------------|-----:|----:|-----:|------:|-----:|-----:|
+|colOrderStats | 1.000| 1.00| 1.000|  1.000| 1.000| 1.000|
+|rowOrderStats | 1.074| 1.09| 1.045|  1.049| 1.022| 1.093|
 _Figure: Benchmarking of colOrderStats() and rowOrderStats() on integer+100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colOrderStats_vs_rowOrderStats,integer,100x1000,benchmark.png)
@@ -460,9 +460,9 @@ _Figure: Benchmarking of colOrderStats() and rowOrderStats() on integer+100x1000
 ```r
 > X <- data[["1000x100"]]
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  799350 42.7    1442291 77.1  1442291  77.1
-Vcells 1162374  8.9    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   801647 42.9    1442291  77.1  1442291  77.1
+Vcells 12277838 93.7   35610798 271.7 68120027 519.8
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats = colOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
@@ -470,9 +470,9 @@ Vcells 1162374  8.9    2742208 21.0 42431529 323.8
 +     which = which), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  799343 42.7    1442291 77.1  1442291  77.1
-Vcells 1212480  9.3    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   801649 42.9    1442291  77.1  1442291  77.1
+Vcells 12327959 94.1   35610798 271.7 68120027 519.8
 > rowStats <- microbenchmark(rowOrderStats = rowOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 1L, FUN = quantile, probs = probs, na.rm = FALSE, type = 3L), rowQ = rowQ(X, which = which), 
 +     unit = "ms")
@@ -483,34 +483,34 @@ _Table: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on in
 
 
 
-|   |expr           |       min|        lq|      mean|    median|        uq|       max| neval|cld |
-|:--|:--------------|---------:|---------:|---------:|---------:|---------:|---------:|-----:|:---|
-|1  |colOrderStats  |  1.278433|  1.452817|  1.774704|  1.622197|  1.685329|  11.14788|   100|a   |
-|3  |rowQ(t(X))     |  5.383195|  7.876734| 12.186704|  8.994832| 13.168888| 203.62750|   100| b  |
-|2  |apply+quantile | 23.797463| 33.344511| 40.187073| 35.553761| 42.192098| 175.51663|   100|  c |
+|   |expr           |    min|     lq|   mean| median|     uq|    max|
+|:--|:--------------|------:|------:|------:|------:|------:|------:|
+|1  |colOrderStats  |  1.263|  1.323|  1.466|  1.396|  1.538|  2.567|
+|3  |rowQ(t(X))     |  5.149|  5.342|  6.802|  7.205|  7.732| 10.335|
+|2  |apply+quantile | 21.900| 27.126| 31.508| 30.887| 34.894| 62.135|
 
 
-|   |expr           |       min|        lq|      mean|    median|        uq|      max| neval|cld |
-|:--|:--------------|---------:|---------:|---------:|---------:|---------:|--------:|-----:|:---|
-|1  |colOrderStats  |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.00000|   100|a   |
-|3  |rowQ(t(X))     |  4.210776|  5.421697|  6.866895|  5.544848|  7.813838| 18.26603|   100| b  |
-|2  |apply+quantile | 18.614556| 22.951625| 22.644384| 21.917050| 25.034932| 15.74440|   100|  c |
+|   |expr           |    min|     lq|   mean| median|     uq|    max|
+|:--|:--------------|------:|------:|------:|------:|------:|------:|
+|1  |colOrderStats  |  1.000|  1.000|  1.000|  1.000|  1.000|  1.000|
+|3  |rowQ(t(X))     |  4.078|  4.037|  4.641|  5.161|  5.027|  4.026|
+|2  |apply+quantile | 17.345| 20.496| 21.498| 22.125| 22.687| 24.206|
 _Table: Benchmarking of rowOrderStats(), apply+quantile() and rowQ() on integer+1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr           |       min|        lq|      mean|    median|        uq|      max| neval|cld |
-|:--|:--------------|---------:|---------:|---------:|---------:|---------:|--------:|-----:|:---|
-|1  |rowOrderStats  |  1.445502|  1.538277|  1.777864|  1.808129|  1.932276|   2.6762|   100|a   |
-|3  |rowQ           |  4.995932|  6.547104|  8.162763|  7.369557|  9.681783|  13.0661|   100| b  |
-|2  |apply+quantile | 22.898211| 29.794466| 35.821358| 32.744753| 35.417680| 196.8843|   100|  c |
+|   |expr           |    min|     lq|   mean| median|     uq|    max|
+|:--|:--------------|------:|------:|------:|------:|------:|------:|
+|1  |rowOrderStats  |  1.412|  1.508|  1.657|  1.580|  1.790|  2.322|
+|3  |rowQ           |  4.913|  5.002|  5.773|  5.132|  6.682|  9.031|
+|2  |apply+quantile | 22.642| 24.546| 28.343| 27.020| 32.053| 45.068|
 
 
-|   |expr           |       min|        lq|      mean|    median|        uq|       max| neval|cld |
-|:--|:--------------|---------:|---------:|---------:|---------:|---------:|---------:|-----:|:---|
-|1  |rowOrderStats  |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|   100|a   |
-|3  |rowQ           |  3.456192|  4.256129|  4.591331|  4.075791|  5.010557|  4.882335|   100| b  |
-|2  |apply+quantile | 15.841010| 19.368733| 20.148535| 18.109739| 18.329509| 73.568590|   100|  c |
+|   |expr           |    min|     lq|   mean| median|     uq|    max|
+|:--|:--------------|------:|------:|------:|------:|------:|------:|
+|1  |rowOrderStats  |  1.000|  1.000|  1.000|  1.000|  1.000|  1.000|
+|3  |rowQ           |  3.478|  3.318|  3.483|  3.249|  3.734|  3.889|
+|2  |apply+quantile | 16.031| 16.283| 17.100| 17.105| 17.912| 19.405|
 _Figure: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on integer+1000x100 data  as well as rowOrderStats(), apply+quantile() and rowQ() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colOrderStats,integer,1000x100,benchmark.png)
@@ -519,16 +519,16 @@ _Table: Benchmarking of colOrderStats() and rowOrderStats() on integer+1000x100 
 
 
 
-|expr          |      min|       lq|     mean|   median|       uq|      max| neval|cld |
-|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|-----:|:---|
-|colOrderStats | 1.278433| 1.452817| 1.774704| 1.622197| 1.685329| 11.14788|   100|a   |
-|rowOrderStats | 1.445502| 1.538277| 1.777864| 1.808129| 1.932276|  2.67620|   100|a   |
+|expr          |   min|    lq|  mean| median|    uq|   max|
+|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
+|colOrderStats | 1.263| 1.323| 1.466|  1.396| 1.538| 2.567|
+|rowOrderStats | 1.412| 1.508| 1.657|  1.580| 1.790| 2.322|
 
 
-|expr          |      min|       lq|     mean|   median|       uq|       max| neval|cld |
-|:-------------|--------:|--------:|--------:|--------:|--------:|---------:|-----:|:---|
-|colOrderStats | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|   100|a   |
-|rowOrderStats | 1.130683| 1.058823| 1.001781| 1.114618| 1.146528| 0.2400636|   100|a   |
+|expr          |   min|    lq|  mean| median|    uq|    max|
+|:-------------|-----:|-----:|-----:|------:|-----:|------:|
+|colOrderStats | 1.000| 1.000| 1.000|  1.000| 1.000| 1.0000|
+|rowOrderStats | 1.119| 1.139| 1.131|  1.131| 1.163| 0.9048|
 _Figure: Benchmarking of colOrderStats() and rowOrderStats() on integer+1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colOrderStats_vs_rowOrderStats,integer,1000x100,benchmark.png)
@@ -580,9 +580,9 @@ _Figure: Benchmarking of colOrderStats() and rowOrderStats() on integer+1000x100
 ```r
 > X <- data[["10x10"]]
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  799396 42.7    1442291 77.1  1442291  77.1
-Vcells 1278236  9.8    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   801702 42.9    1442291  77.1  1442291  77.1
+Vcells 12393570 94.6   35610798 271.7 68120027 519.8
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats = colOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
@@ -590,9 +590,9 @@ Vcells 1278236  9.8    2742208 21.0 42431529 323.8
 +     which = which), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  799380 42.7    1442291 77.1  1442291  77.1
-Vcells 1278427  9.8    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   801686 42.9    1442291  77.1  1442291  77.1
+Vcells 12393761 94.6   35610798 271.7 68120027 519.8
 > rowStats <- microbenchmark(rowOrderStats = rowOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 1L, FUN = quantile, probs = probs, na.rm = FALSE, type = 3L), rowQ = rowQ(X, which = which), 
 +     unit = "ms")
@@ -603,34 +603,34 @@ _Table: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on do
 
 
 
-|   |expr           |      min|       lq|      mean|    median|       uq|      max| neval|cld |
-|:--|:--------------|--------:|--------:|---------:|---------:|--------:|--------:|-----:|:---|
-|1  |colOrderStats  | 0.007700| 0.010587| 0.0423228| 0.0225205| 0.032337| 2.088760|   100|a   |
-|3  |rowQ(t(X))     | 0.027333| 0.044463| 0.0884749| 0.1126000| 0.127421| 0.200946|   100|a   |
-|2  |apply+quantile | 2.274693| 2.717005| 3.4814658| 2.8238300| 3.479598| 7.741423|   100| b  |
+|   |expr           |   min|     lq|   mean| median|     uq|    max|
+|:--|:--------------|-----:|------:|------:|------:|------:|------:|
+|1  |colOrderStats  | 0.005| 0.0083| 0.0176| 0.0129| 0.0296| 0.0366|
+|3  |rowQ(t(X))     | 0.025| 0.0418| 0.0792| 0.0697| 0.1201| 0.1959|
+|2  |apply+quantile | 1.769| 2.1020| 2.6685| 2.7164| 2.9549| 7.0812|
 
 
-|   |expr           |       min|         lq|      mean|     median|         uq|       max| neval|cld |
-|:--|:--------------|---------:|----------:|---------:|----------:|----------:|---------:|-----:|:---|
-|1  |colOrderStats  |   1.00000|   1.000000|  1.000000|   1.000000|   1.000000| 1.0000000|   100|a   |
-|3  |rowQ(t(X))     |   3.54974|   4.199773|  2.090479|   4.999889|   3.940409| 0.0962035|   100|a   |
-|2  |apply+quantile | 295.41468| 256.635969| 82.259856| 125.389312| 107.604246| 3.7062291|   100| b  |
+|   |expr           |   min|      lq|    mean|  median|     uq|     max|
+|:--|:--------------|-----:|-------:|-------:|-------:|------:|-------:|
+|1  |colOrderStats  |   1.0|   1.000|   1.000|   1.000|  1.000|   1.000|
+|3  |rowQ(t(X))     |   5.0|   5.046|   4.497|   5.403|  4.052|   5.358|
+|2  |apply+quantile | 353.5| 253.946| 151.611| 210.633| 99.686| 193.624|
 _Table: Benchmarking of rowOrderStats(), apply+quantile() and rowQ() on double+10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr           |      min|       lq|      mean|    median|        uq|      max| neval|cld |
-|:--|:--------------|--------:|--------:|---------:|---------:|---------:|--------:|-----:|:---|
-|1  |rowOrderStats  | 0.008855| 0.010587| 0.0215006| 0.0219435| 0.0319520| 0.050045|   100|a   |
-|3  |rowQ           | 0.017324| 0.025600| 0.0571012| 0.0535095| 0.0873855| 0.129730|   100|a   |
-|2  |apply+quantile | 2.474484| 2.645211| 2.9791511| 2.7260515| 2.8584755| 7.814949|   100| b  |
+|   |expr           |    min|     lq|   mean| median|     uq|    max|
+|:--|:--------------|------:|------:|------:|------:|------:|------:|
+|1  |rowOrderStats  | 0.0058| 0.0077| 0.0169| 0.0158| 0.0246| 0.0343|
+|3  |rowQ           | 0.0146| 0.0227| 0.0474| 0.0331| 0.0743| 0.1309|
+|2  |apply+quantile | 1.7885| 1.8997| 2.5092| 2.5726| 2.7692| 5.7085|
 
 
-|   |expr           |        min|        lq|       mean|     median|        uq|        max| neval|cld |
-|:--|:--------------|----------:|---------:|----------:|----------:|---------:|----------:|-----:|:---|
-|1  |rowOrderStats  |   1.000000|   1.00000|   1.000000|   1.000000|  1.000000|   1.000000|   100|a   |
-|3  |rowQ           |   1.956409|   2.41806|   2.655791|   2.438512|  2.734899|   2.592267|   100|a   |
-|2  |apply+quantile | 279.444833| 249.85468| 138.561109| 124.230478| 89.461552| 156.158437|   100| b  |
+|   |expr           |     min|     lq|    mean|  median|      uq|    max|
+|:--|:--------------|-------:|------:|-------:|-------:|-------:|------:|
+|1  |rowOrderStats  |   1.000|   1.00|   1.000|   1.000|   1.000|   1.00|
+|3  |rowQ           |   2.533|   2.95|   2.808|   2.098|   3.015|   3.82|
+|2  |apply+quantile | 309.697| 246.72| 148.774| 162.991| 112.394| 166.61|
 _Figure: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on double+10x10 data  as well as rowOrderStats(), apply+quantile() and rowQ() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colOrderStats,double,10x10,benchmark.png)
@@ -639,16 +639,16 @@ _Table: Benchmarking of colOrderStats() and rowOrderStats() on double+10x10 data
 
 
 
-|   |expr          |   min|     lq|     mean|  median|     uq|      max| neval|cld |
-|:--|:-------------|-----:|------:|--------:|-------:|------:|--------:|-----:|:---|
-|2  |rowOrderStats | 8.855| 10.587| 21.50063| 21.9435| 31.952|   50.045|   100|a   |
-|1  |colOrderStats | 7.700| 10.587| 42.32278| 22.5205| 32.337| 2088.760|   100|a   |
+|expr          |   min|    lq|  mean| median|    uq|   max|
+|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
+|colOrderStats | 5.005| 8.277| 17.60|  12.90| 29.64| 36.57|
+|rowOrderStats | 5.775| 7.700| 16.87|  15.78| 24.64| 34.26|
 
 
-|   |expr          |       min| lq|     mean|   median|       uq|      max| neval|cld |
-|:--|:-------------|---------:|--:|--------:|--------:|--------:|--------:|-----:|:---|
-|2  |rowOrderStats | 1.0000000|  1| 1.000000| 1.000000| 1.000000|  1.00000|   100|a   |
-|1  |colOrderStats | 0.8695652|  1| 1.968444| 1.026295| 1.012049| 41.73764|   100|a   |
+|expr          |   min|     lq|   mean| median|     uq|    max|
+|:-------------|-----:|------:|------:|------:|------:|------:|
+|colOrderStats | 1.000| 1.0000| 1.0000|  1.000| 1.0000| 1.0000|
+|rowOrderStats | 1.154| 0.9302| 0.9582|  1.224| 0.8312| 0.9368|
 _Figure: Benchmarking of colOrderStats() and rowOrderStats() on double+10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colOrderStats_vs_rowOrderStats,double,10x10,benchmark.png)
@@ -659,9 +659,9 @@ _Figure: Benchmarking of colOrderStats() and rowOrderStats() on double+10x10 dat
 ```r
 > X <- data[["100x100"]]
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  799421 42.7    1442291 77.1  1442291  77.1
-Vcells 1279167  9.8    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   801727 42.9    1442291  77.1  1442291  77.1
+Vcells 12394371 94.6   35610798 271.7 68120027 519.8
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats = colOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
@@ -669,9 +669,9 @@ Vcells 1279167  9.8    2742208 21.0 42431529 323.8
 +     which = which), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  799414 42.7    1442291 77.1  1442291  77.1
-Vcells 1289273  9.9    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   801720 42.9    1442291  77.1  1442291  77.1
+Vcells 12404477 94.7   35610798 271.7 68120027 519.8
 > rowStats <- microbenchmark(rowOrderStats = rowOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 1L, FUN = quantile, probs = probs, na.rm = FALSE, type = 3L), rowQ = rowQ(X, which = which), 
 +     unit = "ms")
@@ -682,34 +682,34 @@ _Table: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on do
 
 
 
-|   |expr           |       min|         lq|       mean|     median|        uq|       max| neval|cld |
-|:--|:--------------|---------:|----------:|----------:|----------:|---------:|---------:|-----:|:---|
-|1  |colOrderStats  |  0.333755|  0.4386560|  0.4755807|  0.4648325|  0.518149|  1.022823|   100|a   |
-|3  |rowQ(t(X))     |  0.455786|  0.6201615|  0.6743360|  0.6938800|  0.756051|  0.876926|   100|a   |
-|2  |apply+quantile | 19.220361| 24.2757680| 27.0513160| 26.9109690| 29.098277| 42.497751|   100| b  |
+|   |expr           |     min|      lq|    mean|  median|      uq|     max|
+|:--|:--------------|-------:|-------:|-------:|-------:|-------:|-------:|
+|1  |colOrderStats  |  0.3345|  0.3467|  0.3990|  0.3640|  0.4475|  0.5355|
+|3  |rowQ(t(X))     |  0.4600|  0.4756|  0.5617|  0.5463|  0.6254|  0.7822|
+|2  |apply+quantile | 18.9378| 19.7749| 23.8666| 23.3303| 26.6034| 35.0639|
 
 
-|   |expr           |      min|        lq|      mean|    median|        uq|        max| neval|cld |
-|:--|:--------------|--------:|---------:|---------:|---------:|---------:|----------:|-----:|:---|
-|1  |colOrderStats  |  1.00000|  1.000000|  1.000000|  1.000000|  1.000000|  1.0000000|   100|a   |
-|3  |rowQ(t(X))     |  1.36563|  1.413776|  1.417921|  1.492753|  1.459138|  0.8573585|   100|a   |
-|2  |apply+quantile | 57.58823| 55.341242| 56.880602| 57.893906| 56.158127| 41.5494675|   100| b  |
+|   |expr           |    min|     lq|   mean| median|     uq|    max|
+|:--|:--------------|------:|------:|------:|------:|------:|------:|
+|1  |colOrderStats  |  1.000|  1.000|  1.000|  1.000|  1.000|  1.000|
+|3  |rowQ(t(X))     |  1.375|  1.372|  1.408|  1.501|  1.397|  1.461|
+|2  |apply+quantile | 56.611| 57.045| 59.811| 64.099| 59.448| 65.482|
 _Table: Benchmarking of rowOrderStats(), apply+quantile() and rowQ() on double+100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr           |       min|        lq|       mean|     median|         uq|       max| neval|cld |
-|:--|:--------------|---------:|---------:|----------:|----------:|----------:|---------:|-----:|:---|
-|1  |rowOrderStats  |  0.337605|  0.356468|  0.4295210|  0.4249905|  0.4919720|  0.606303|   100|a   |
-|3  |rowQ           |  0.417676|  0.483695|  0.5701754|  0.5895580|  0.6280535|  0.790311|   100|a   |
-|2  |apply+quantile | 18.713377| 21.183626| 24.6540506| 24.1518130| 27.3952410| 34.666635|   100| b  |
+|   |expr           |     min|      lq|    mean|  median|      uq|     max|
+|:--|:--------------|-------:|-------:|-------:|-------:|-------:|-------:|
+|1  |rowOrderStats  |  0.3361|  0.3451|  0.4156|  0.3782|  0.4791|  0.6182|
+|3  |rowQ           |  0.4150|  0.4417|  0.5336|  0.5495|  0.5961|  1.2734|
+|2  |apply+quantile | 18.8989| 20.3279| 24.7056| 24.8366| 27.4876| 37.1569|
 
 
-|   |expr           |       min|       lq|      mean|    median|        uq|       max| neval|cld |
-|:--|:--------------|---------:|--------:|---------:|---------:|---------:|---------:|-----:|:---|
-|1  |rowOrderStats  |  1.000000|  1.00000|  1.000000|  1.000000|  1.000000|  1.000000|   100|a   |
-|3  |rowQ           |  1.237174|  1.35691|  1.327468|  1.387226|  1.276604|  1.303492|   100|a   |
-|2  |apply+quantile | 55.429798| 59.42645| 57.398945| 56.829066| 55.684553| 57.177080|   100| b  |
+|   |expr           |    min|    lq|   mean| median|     uq|   max|
+|:--|:--------------|------:|-----:|------:|------:|------:|-----:|
+|1  |rowOrderStats  |  1.000|  1.00|  1.000|  1.000|  1.000|  1.00|
+|3  |rowQ           |  1.235|  1.28|  1.284|  1.453|  1.244|  2.06|
+|2  |apply+quantile | 56.236| 58.90| 59.452| 65.668| 57.376| 60.10|
 _Figure: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on double+100x100 data  as well as rowOrderStats(), apply+quantile() and rowQ() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colOrderStats,double,100x100,benchmark.png)
@@ -718,16 +718,16 @@ _Table: Benchmarking of colOrderStats() and rowOrderStats() on double+100x100 da
 
 
 
-|   |expr          |     min|      lq|     mean|   median|      uq|      max| neval|cld |
-|:--|:-------------|-------:|-------:|--------:|--------:|-------:|--------:|-----:|:---|
-|2  |rowOrderStats | 337.605| 356.468| 429.5210| 424.9905| 491.972|  606.303|   100|a   |
-|1  |colOrderStats | 333.755| 438.656| 475.5807| 464.8325| 518.149| 1022.823|   100| b  |
+|expr          |   min|    lq|  mean| median|    uq|   max|
+|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
+|colOrderStats | 334.5| 346.7| 399.0|  364.0| 447.5| 535.5|
+|rowOrderStats | 336.1| 345.1| 415.6|  378.2| 479.1| 618.2|
 
 
-|   |expr          |       min|       lq|     mean|   median|       uq|      max| neval|cld |
-|:--|:-------------|---------:|--------:|--------:|--------:|--------:|--------:|-----:|:---|
-|2  |rowOrderStats | 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|   100|a   |
-|1  |colOrderStats | 0.9885961| 1.230562| 1.107235| 1.093748| 1.053208| 1.686983|   100| b  |
+|expr          |   min|     lq|  mean| median|    uq|   max|
+|:-------------|-----:|------:|-----:|------:|-----:|-----:|
+|colOrderStats | 1.000| 1.0000| 1.000|  1.000| 1.000| 1.000|
+|rowOrderStats | 1.005| 0.9956| 1.041|  1.039| 1.071| 1.155|
 _Figure: Benchmarking of colOrderStats() and rowOrderStats() on double+100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colOrderStats_vs_rowOrderStats,double,100x100,benchmark.png)
@@ -738,9 +738,9 @@ _Figure: Benchmarking of colOrderStats() and rowOrderStats() on double+100x100 d
 ```r
 > X <- data[["1000x10"]]
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  799461 42.7    1442291 77.1  1442291  77.1
-Vcells 1279195  9.8    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   801767 42.9    1442291  77.1  1442291  77.1
+Vcells 12395258 94.6   35610798 271.7 68120027 519.8
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats = colOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
@@ -748,9 +748,9 @@ Vcells 1279195  9.8    2742208 21.0 42431529 323.8
 +     which = which), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  799454 42.7    1442291 77.1  1442291  77.1
-Vcells 1289301  9.9    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   801760 42.9    1442291  77.1  1442291  77.1
+Vcells 12405364 94.7   35610798 271.7 68120027 519.8
 > rowStats <- microbenchmark(rowOrderStats = rowOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 1L, FUN = quantile, probs = probs, na.rm = FALSE, type = 3L), rowQ = rowQ(X, which = which), 
 +     unit = "ms")
@@ -761,34 +761,34 @@ _Table: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on do
 
 
 
-|   |expr           |      min|        lq|      mean|    median|        uq|       max| neval|cld |
-|:--|:--------------|--------:|---------:|---------:|---------:|---------:|---------:|-----:|:---|
-|1  |colOrderStats  | 0.292951| 0.3920765| 0.7083507| 0.4088215| 0.4669500| 12.372032|   100|a   |
-|3  |rowQ(t(X))     | 0.418061| 0.6228570| 0.6608397| 0.6601970| 0.6998475|  0.933129|   100|a   |
-|2  |apply+quantile | 2.670041| 4.0612640| 6.0758007| 4.2675995| 4.7214595| 52.038447|   100| b  |
+|   |expr           |    min|     lq|   mean| median|     uq|    max|
+|:--|:--------------|------:|------:|------:|------:|------:|------:|
+|1  |colOrderStats  | 0.2914| 0.3047| 0.3785| 0.3819| 0.4496| 0.5135|
+|3  |rowQ(t(X))     | 0.4154| 0.4875| 0.5790| 0.5926| 0.6675| 0.7680|
+|2  |apply+quantile | 2.5873| 2.8306| 3.6961| 3.8580| 4.1379| 9.4040|
 
 
-|   |expr           |      min|        lq|      mean|    median|        uq|       max| neval|cld |
-|:--|:--------------|--------:|---------:|---------:|---------:|---------:|---------:|-----:|:---|
-|1  |colOrderStats  | 1.000000|  1.000000| 1.0000000|  1.000000|  1.000000| 1.0000000|   100|a   |
-|3  |rowQ(t(X))     | 1.427068|  1.588611| 0.9329273|  1.614878|  1.498763| 0.0754225|   100|a   |
-|2  |apply+quantile | 9.114292| 10.358346| 8.5773904| 10.438784| 10.111274| 4.2061358|   100| b  |
+|   |expr           |   min|   lq|  mean| median|    uq|    max|
+|:--|:--------------|-----:|----:|-----:|------:|-----:|------:|
+|1  |colOrderStats  | 1.000| 1.00| 1.000|  1.000| 1.000|  1.000|
+|3  |rowQ(t(X))     | 1.425| 1.60| 1.530|  1.552| 1.485|  1.496|
+|2  |apply+quantile | 8.878| 9.29| 9.766| 10.103| 9.203| 18.313|
 _Table: Benchmarking of rowOrderStats(), apply+quantile() and rowQ() on double+1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr           |      min|        lq|      mean|    median|        uq|       max| neval|cld |
-|:--|:--------------|--------:|---------:|---------:|---------:|---------:|---------:|-----:|:---|
-|1  |rowOrderStats  | 0.386110| 0.4323045| 0.5134139| 0.4642555| 0.4906245|  1.569458|   100|a   |
-|3  |rowQ           | 0.506600| 0.5681930| 1.0200940| 0.6018765| 0.6432590| 23.279700|   100|a   |
-|2  |apply+quantile | 3.709801| 4.2470045| 5.2022326| 4.4837505| 4.8115390| 21.085463|   100| b  |
+|   |expr           |    min|     lq|   mean| median|     uq|    max|
+|:--|:--------------|------:|------:|------:|------:|------:|------:|
+|1  |rowOrderStats  | 0.3049| 0.3361| 0.3957| 0.4075| 0.4267| 0.5632|
+|3  |rowQ           | 0.3746| 0.4654| 0.5305| 0.5359| 0.5678| 1.1618|
+|2  |apply+quantile | 2.5480| 3.3803| 3.7994| 3.9144| 4.1454| 9.4614|
 
 
-|   |expr           |      min|       lq|      mean|   median|       uq|      max| neval|cld |
-|:--|:--------------|--------:|--------:|---------:|--------:|--------:|--------:|-----:|:---|
-|1  |rowOrderStats  | 1.000000| 1.000000|  1.000000| 1.000000| 1.000000|  1.00000|   100|a   |
-|3  |rowQ           | 1.312061| 1.314335|  1.986884| 1.296434| 1.311103| 14.83296|   100|a   |
-|2  |apply+quantile | 9.608145| 9.824104| 10.132629| 9.657937| 9.806968| 13.43487|   100| b  |
+|   |expr           |   min|     lq|  mean| median|    uq|    max|
+|:--|:--------------|-----:|------:|-----:|------:|-----:|------:|
+|1  |rowOrderStats  | 1.000|  1.000| 1.000|  1.000| 1.000|  1.000|
+|3  |rowQ           | 1.228|  1.385| 1.341|  1.315| 1.331|  2.063|
+|2  |apply+quantile | 8.357| 10.058| 9.601|  9.607| 9.714| 16.800|
 _Figure: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on double+1000x10 data  as well as rowOrderStats(), apply+quantile() and rowQ() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colOrderStats,double,1000x10,benchmark.png)
@@ -797,16 +797,16 @@ _Table: Benchmarking of colOrderStats() and rowOrderStats() on double+1000x10 da
 
 
 
-|expr          |     min|       lq|     mean|   median|       uq|       max| neval|cld |
-|:-------------|-------:|--------:|--------:|--------:|--------:|---------:|-----:|:---|
-|colOrderStats | 292.951| 392.0765| 708.3507| 408.8215| 466.9500| 12372.032|   100|a   |
-|rowOrderStats | 386.110| 432.3045| 513.4139| 464.2555| 490.6245|  1569.458|   100|a   |
+|expr          |   min|    lq|  mean| median|    uq|   max|
+|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
+|colOrderStats | 291.4| 304.7| 378.5|  381.9| 449.6| 513.5|
+|rowOrderStats | 304.9| 336.1| 395.7|  407.5| 426.7| 563.2|
 
 
-|expr          |      min|       lq|      mean|   median|     uq|       max| neval|cld |
-|:-------------|--------:|--------:|---------:|--------:|------:|---------:|-----:|:---|
-|colOrderStats | 1.000000| 1.000000| 1.0000000| 1.000000| 1.0000| 1.0000000|   100|a   |
-|rowOrderStats | 1.318002| 1.102602| 0.7248019| 1.135595| 1.0507| 0.1268553|   100|a   |
+|expr          |   min|    lq|  mean| median|     uq|   max|
+|:-------------|-----:|-----:|-----:|------:|------:|-----:|
+|colOrderStats | 1.000| 1.000| 1.000|  1.000| 1.0000| 1.000|
+|rowOrderStats | 1.046| 1.103| 1.046|  1.067| 0.9491| 1.097|
 _Figure: Benchmarking of colOrderStats() and rowOrderStats() on double+1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colOrderStats_vs_rowOrderStats,double,1000x10,benchmark.png)
@@ -817,9 +817,9 @@ _Figure: Benchmarking of colOrderStats() and rowOrderStats() on double+1000x10 d
 ```r
 > X <- data[["10x1000"]]
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  799491 42.7    1442291 77.1  1442291  77.1
-Vcells 1280322  9.8    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   801797 42.9    1442291  77.1  1442291  77.1
+Vcells 12395276 94.6   35610798 271.7 68120027 519.8
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats = colOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
@@ -827,9 +827,9 @@ Vcells 1280322  9.8    2742208 21.0 42431529 323.8
 +     which = which), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  799484 42.7    1442291 77.1  1442291  77.1
-Vcells 1290428  9.9    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   801790 42.9    1442291  77.1  1442291  77.1
+Vcells 12405382 94.7   35610798 271.7 68120027 519.8
 > rowStats <- microbenchmark(rowOrderStats = rowOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 1L, FUN = quantile, probs = probs, na.rm = FALSE, type = 3L), rowQ = rowQ(X, which = which), 
 +     unit = "ms")
@@ -840,34 +840,34 @@ _Table: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on do
 
 
 
-|   |expr           |        min|          lq|        mean|      median|          uq|        max| neval|cld |
-|:--|:--------------|----------:|-----------:|-----------:|-----------:|-----------:|----------:|-----:|:---|
-|1  |colOrderStats  |   0.306424|   0.3214375|   0.3694565|   0.3483840|   0.4074745|   0.532777|   100|a   |
-|3  |rowQ(t(X))     |   0.432304|   0.5183415|   0.5778821|   0.5472125|   0.6605820|   0.859218|   100|a   |
-|2  |apply+quantile | 195.241663| 216.2020160| 243.5490060| 232.8626255| 254.2558580| 455.811534|   100| b  |
+|   |expr           |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colOrderStats  |   0.3068|   0.3197|   0.3633|   0.3390|   0.3957|   0.5436|
+|3  |rowQ(t(X))     |   0.4338|   0.4746|   0.5524|   0.5411|   0.6007|   0.7430|
+|2  |apply+quantile | 194.3855| 217.2599| 235.5137| 229.5844| 246.9935| 366.9353|
 
 
-|   |expr           |        min|         lq|       mean|     median|         uq|        max| neval|cld |
-|:--|:--------------|----------:|----------:|----------:|----------:|----------:|----------:|-----:|:---|
-|1  |colOrderStats  |   1.000000|   1.000000|   1.000000|   1.000000|   1.000000|   1.000000|   100|a   |
-|3  |rowQ(t(X))     |   1.410803|   1.612573|   1.564141|   1.570717|   1.621162|   1.612716|   100|a   |
-|2  |apply+quantile | 637.161786| 672.609811| 659.208810| 668.407922| 623.979802| 855.539060|   100| b  |
+|   |expr           |     min|      lq|    mean|  median|      uq|     max|
+|:--|:--------------|-------:|-------:|-------:|-------:|-------:|-------:|
+|1  |colOrderStats  |   1.000|   1.000|   1.000|   1.000|   1.000|   1.000|
+|3  |rowQ(t(X))     |   1.414|   1.485|   1.521|   1.596|   1.518|   1.367|
+|2  |apply+quantile | 633.572| 679.564| 648.267| 677.335| 624.141| 675.064|
 _Table: Benchmarking of rowOrderStats(), apply+quantile() and rowQ() on double+10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr           |        min|         lq|        mean|      median|          uq|        max| neval|cld |
-|:--|:--------------|----------:|----------:|-----------:|-----------:|-----------:|----------:|-----:|:---|
-|1  |rowOrderStats  |   0.307964|   0.319320|   0.3692410|   0.3462670|   0.4105545|   0.714860|   100|a   |
-|3  |rowQ           |   0.395734|   0.411709|   0.4881609|   0.4704145|   0.5452885|   0.676365|   100|a   |
-|2  |apply+quantile | 183.419730| 206.563541| 226.7396882| 221.3455765| 242.8935605| 367.965836|   100| b  |
+|   |expr           |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowOrderStats  |   0.3072|   0.3245|   0.3855|   0.3952|   0.4358|   0.5932|
+|3  |rowQ           |   0.3911|   0.4365|   0.4940|   0.4716|   0.5707|   0.6575|
+|2  |apply+quantile | 199.4311| 221.7211| 240.0376| 235.4357| 249.3340| 404.2755|
 
 
-|   |expr           |        min|        lq|       mean|     median|         uq|         max| neval|cld |
-|:--|:--------------|----------:|---------:|----------:|----------:|----------:|-----------:|-----:|:---|
-|1  |rowOrderStats  |   1.000000|   1.00000|   1.000000|   1.000000|   1.000000|   1.0000000|   100|a   |
-|3  |rowQ           |   1.285001|   1.28933|   1.322066|   1.358531|   1.328176|   0.9461503|   100|a   |
-|2  |apply+quantile | 595.588218| 646.88570| 614.069707| 639.233818| 591.623184| 514.7383208|   100| b  |
+|   |expr           |     min|      lq|    mean|  median|     uq|     max|
+|:--|:--------------|-------:|-------:|-------:|-------:|------:|-------:|
+|1  |rowOrderStats  |   1.000|   1.000|   1.000|   1.000|   1.00|   1.000|
+|3  |rowQ           |   1.273|   1.345|   1.281|   1.193|   1.31|   1.108|
+|2  |apply+quantile | 649.202| 683.234| 622.682| 595.804| 572.17| 681.499|
 _Figure: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on double+10x1000 data  as well as rowOrderStats(), apply+quantile() and rowQ() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colOrderStats,double,10x1000,benchmark.png)
@@ -876,16 +876,16 @@ _Table: Benchmarking of colOrderStats() and rowOrderStats() on double+10x1000 da
 
 
 
-|   |expr          |     min|       lq|     mean|  median|       uq|     max| neval|cld |
-|:--|:-------------|-------:|--------:|--------:|-------:|--------:|-------:|-----:|:---|
-|2  |rowOrderStats | 307.964| 319.3200| 369.2410| 346.267| 410.5545| 714.860|   100|a   |
-|1  |colOrderStats | 306.424| 321.4375| 369.4565| 348.384| 407.4745| 532.777|   100|a   |
+|expr          |   min|    lq|  mean| median|    uq|   max|
+|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
+|colOrderStats | 306.8| 319.7| 363.3|  339.0| 395.7| 543.6|
+|rowOrderStats | 307.2| 324.5| 385.5|  395.2| 435.8| 593.2|
 
 
-|   |expr          |       min|       lq|     mean|   median|       uq|       max| neval|cld |
-|:--|:-------------|---------:|--------:|--------:|--------:|--------:|---------:|-----:|:---|
-|2  |rowOrderStats | 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|   100|a   |
-|1  |colOrderStats | 0.9949994| 1.006631| 1.000584| 1.006114| 0.992498| 0.7452886|   100|a   |
+|expr          |   min|    lq|  mean| median|    uq|   max|
+|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
+|colOrderStats | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
+|rowOrderStats | 1.001| 1.015| 1.061|  1.166| 1.101| 1.091|
 _Figure: Benchmarking of colOrderStats() and rowOrderStats() on double+10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colOrderStats_vs_rowOrderStats,double,10x1000,benchmark.png)
@@ -896,9 +896,9 @@ _Figure: Benchmarking of colOrderStats() and rowOrderStats() on double+10x1000 d
 ```r
 > X <- data[["100x1000"]]
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  799535 42.7    1442291 77.1  1442291  77.1
-Vcells 1280354  9.8    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   801841 42.9    1442291  77.1  1442291  77.1
+Vcells 12396346 94.6   35610798 271.7 68120027 519.8
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats = colOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
@@ -906,9 +906,9 @@ Vcells 1280354  9.8    2742208 21.0 42431529 323.8
 +     which = which), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  799528 42.7    1442291 77.1  1442291  77.1
-Vcells 1380460 10.6    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   801834 42.9    1442291  77.1  1442291  77.1
+Vcells 12496452 95.4   35610798 271.7 68120027 519.8
 > rowStats <- microbenchmark(rowOrderStats = rowOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 1L, FUN = quantile, probs = probs, na.rm = FALSE, type = 3L), rowQ = rowQ(X, which = which), 
 +     unit = "ms")
@@ -919,34 +919,34 @@ _Table: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on do
 
 
 
-|   |expr           |        min|         lq|       mean|     median|         uq|        max| neval|cld |
-|:--|:--------------|----------:|----------:|----------:|----------:|----------:|----------:|-----:|:---|
-|1  |colOrderStats  |   3.334856|   3.361418|   3.651816|   3.383167|   3.690746|   4.989772|   100|a   |
-|3  |rowQ(t(X))     |   4.750331|   4.864278|   6.886860|   5.040779|   5.805490| 143.119297|   100|a   |
-|2  |apply+quantile | 199.540058| 215.683867| 232.536581| 224.473133| 235.713209| 450.488392|   100| b  |
+|   |expr           |     min|      lq|    mean|  median|      uq|     max|
+|:--|:--------------|-------:|-------:|-------:|-------:|-------:|-------:|
+|1  |colOrderStats  |   3.320|   3.340|   3.855|   3.394|   4.530|   5.630|
+|3  |rowQ(t(X))     |   4.712|   4.826|   5.762|   5.784|   6.477|   8.141|
+|2  |apply+quantile | 216.073| 237.575| 254.872| 249.764| 264.340| 394.454|
 
 
-|   |expr           |       min|        lq|      mean|    median|        uq|      max| neval|cld |
-|:--|:--------------|---------:|---------:|---------:|---------:|---------:|--------:|-----:|:---|
-|1  |colOrderStats  |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.00000|   100|a   |
-|3  |rowQ(t(X))     |  1.424449|  1.447091|  1.885873|  1.489958|  1.572985| 28.68253|   100|a   |
-|2  |apply+quantile | 59.834685| 64.164548| 63.676979| 66.349991| 63.866007| 90.28236|   100| b  |
+|   |expr           |    min|     lq|   mean| median|    uq|    max|
+|:--|:--------------|------:|------:|------:|------:|-----:|------:|
+|1  |colOrderStats  |  1.000|  1.000|  1.000|  1.000|  1.00|  1.000|
+|3  |rowQ(t(X))     |  1.419|  1.445|  1.495|  1.704|  1.43|  1.446|
+|2  |apply+quantile | 65.078| 71.129| 66.109| 73.579| 58.36| 70.059|
 _Table: Benchmarking of rowOrderStats(), apply+quantile() and rowQ() on double+100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr           |        min|         lq|       mean|     median|         uq|        max| neval|cld |
-|:--|:--------------|----------:|----------:|----------:|----------:|----------:|----------:|-----:|:---|
-|1  |rowOrderStats  |   3.500386|   3.526178|   3.810774|   3.553702|   3.940003|   5.425540|   100|a   |
-|3  |rowQ           |   4.310714|   4.361913|   4.822148|   4.418117|   5.317368|   6.526123|   100|a   |
-|2  |apply+quantile | 196.963562| 221.446627| 249.273543| 242.087467| 270.733615| 447.662061|   100| b  |
+|   |expr           |     min|      lq|    mean|  median|      uq|     max|
+|:--|:--------------|-------:|-------:|-------:|-------:|-------:|-------:|
+|1  |rowOrderStats  |   3.485|   3.513|   3.910|   3.607|   4.394|   5.414|
+|3  |rowQ           |   4.279|   4.315|   5.046|   4.895|   5.711|   6.686|
+|2  |apply+quantile | 208.476| 238.384| 251.722| 251.117| 262.862| 379.678|
 
 
-|   |expr           |       min|        lq|      mean|    median|        uq|       max| neval|cld |
-|:--|:--------------|---------:|---------:|---------:|---------:|---------:|---------:|-----:|:---|
-|1  |rowOrderStats  |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|   100|a   |
-|3  |rowQ           |  1.231497|  1.237009|  1.265399|  1.243243|  1.349585|  1.202852|   100|a   |
-|2  |apply+quantile | 56.269098| 62.800751| 65.412830| 68.122613| 68.714054| 82.510139|   100| b  |
+|   |expr           |    min|     lq|   mean| median|    uq|    max|
+|:--|:--------------|------:|------:|------:|------:|-----:|------:|
+|1  |rowOrderStats  |  1.000|  1.000|  1.000|  1.000|  1.00|  1.000|
+|3  |rowQ           |  1.228|  1.228|  1.291|  1.357|  1.30|  1.235|
+|2  |apply+quantile | 59.828| 67.863| 64.380| 69.612| 59.82| 70.129|
 _Figure: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on double+100x1000 data  as well as rowOrderStats(), apply+quantile() and rowQ() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colOrderStats,double,100x1000,benchmark.png)
@@ -955,16 +955,16 @@ _Table: Benchmarking of colOrderStats() and rowOrderStats() on double+100x1000 d
 
 
 
-|expr          |      min|       lq|     mean|   median|       uq|      max| neval|cld |
-|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|-----:|:---|
-|colOrderStats | 3.334856| 3.361418| 3.651816| 3.383167| 3.690746| 4.989772|   100|a   |
-|rowOrderStats | 3.500386| 3.526178| 3.810774| 3.553702| 3.940003| 5.425540|   100| b  |
+|expr          |   min|    lq|  mean| median|    uq|   max|
+|:-------------|-----:|-----:|-----:|------:|-----:|-----:|
+|colOrderStats | 3.320| 3.340| 3.855|  3.394| 4.530| 5.630|
+|rowOrderStats | 3.485| 3.513| 3.910|  3.607| 4.394| 5.414|
 
 
-|expr          |      min|       lq|     mean|   median|       uq|      max| neval|cld |
-|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|-----:|:---|
-|colOrderStats | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|   100|a   |
-|rowOrderStats | 1.049636| 1.049015| 1.043529| 1.050407| 1.067536| 1.087332|   100| b  |
+|expr          |  min|    lq|  mean| median|     uq|    max|
+|:-------------|----:|-----:|-----:|------:|------:|------:|
+|colOrderStats | 1.00| 1.000| 1.000|  1.000| 1.0000| 1.0000|
+|rowOrderStats | 1.05| 1.052| 1.014|  1.063| 0.9701| 0.9616|
 _Figure: Benchmarking of colOrderStats() and rowOrderStats() on double+100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colOrderStats_vs_rowOrderStats,double,100x1000,benchmark.png)
@@ -975,9 +975,9 @@ _Figure: Benchmarking of colOrderStats() and rowOrderStats() on double+100x1000 
 ```r
 > X <- data[["1000x100"]]
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  799566 42.8    1442291 77.1  1442291  77.1
-Vcells 1281707  9.8    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   801872 42.9    1442291  77.1  1442291  77.1
+Vcells 12396365 94.6   35610798 271.7 68120027 519.8
 > probs <- 0.3
 > which <- round(probs * nrow(X))
 > colStats <- microbenchmark(colOrderStats = colOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
@@ -985,9 +985,9 @@ Vcells 1281707  9.8    2742208 21.0 42431529 323.8
 +     which = which), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  799559 42.8    1442291 77.1  1442291  77.1
-Vcells 1381813 10.6    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   801865 42.9    1442291  77.1  1442291  77.1
+Vcells 12496471 95.4   35610798 271.7 68120027 519.8
 > rowStats <- microbenchmark(rowOrderStats = rowOrderStats(X, which = which, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 1L, FUN = quantile, probs = probs, na.rm = FALSE, type = 3L), rowQ = rowQ(X, which = which), 
 +     unit = "ms")
@@ -998,34 +998,34 @@ _Table: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on do
 
 
 
-|   |expr           |       min|        lq|      mean|    median|        uq|       max| neval|cld |
-|:--|:--------------|---------:|---------:|---------:|---------:|---------:|---------:|-----:|:---|
-|1  |colOrderStats  |  3.474210|  4.260285|  4.851166|  4.789597|  5.169739|  10.36065|   100|a   |
-|3  |rowQ(t(X))     |  4.918556|  7.045426|  8.353996|  7.544712|  8.393342|  19.52525|   100|a   |
-|2  |apply+quantile | 28.036189| 38.339095| 47.023068| 42.440585| 47.076007| 229.12261|   100| b  |
+|   |expr           |    min|     lq|   mean| median|     uq|   max|
+|:--|:--------------|------:|------:|------:|------:|------:|-----:|
+|1  |colOrderStats  |  3.413|  3.497|  4.507|  4.393|  4.605| 29.25|
+|3  |rowQ(t(X))     |  4.753|  5.410|  6.513|  6.693|  7.153| 12.54|
+|2  |apply+quantile | 26.287| 30.320| 34.855| 35.672| 38.476| 68.14|
 
 
-|   |expr           |      min|       lq|     mean|   median|       uq|       max| neval|cld |
-|:--|:--------------|--------:|--------:|--------:|--------:|--------:|---------:|-----:|:---|
-|1  |colOrderStats  | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|   100|a   |
-|3  |rowQ(t(X))     | 1.415734| 1.653745| 1.722059| 1.575229| 1.623552|  1.884558|   100|a   |
-|2  |apply+quantile | 8.069803| 8.999185| 9.693147| 8.860994| 9.106071| 22.114696|   100| b  |
+|   |expr           |   min|    lq|  mean| median|    uq|    max|
+|:--|:--------------|-----:|-----:|-----:|------:|-----:|------:|
+|1  |colOrderStats  | 1.000| 1.000| 1.000|  1.000| 1.000| 1.0000|
+|3  |rowQ(t(X))     | 1.392| 1.547| 1.445|  1.524| 1.553| 0.4286|
+|2  |apply+quantile | 7.701| 8.670| 7.733|  8.120| 8.356| 2.3291|
 _Table: Benchmarking of rowOrderStats(), apply+quantile() and rowQ() on double+1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr           |       min|        lq|      mean|    median|        uq|        max| neval|cld |
-|:--|:--------------|---------:|---------:|---------:|---------:|---------:|----------:|-----:|:---|
-|1  |rowOrderStats  |  3.667071|  3.870327|  4.523089|  4.532640|  4.956282|   5.782008|   100|a   |
-|3  |rowQ           |  4.431590|  4.901426|  7.519547|  5.939261|  6.662397| 148.226095|   100| b  |
-|2  |apply+quantile | 28.168614| 34.614473| 38.046349| 37.733562| 41.193527|  48.829472|   100|  c |
+|   |expr           |    min|     lq|   mean| median|     uq|    max|
+|:--|:--------------|------:|------:|------:|------:|------:|------:|
+|1  |rowOrderStats  |  3.637|  3.679|  4.367|  4.471|  4.883|  6.375|
+|3  |rowQ           |  4.408|  4.481|  5.327|  5.052|  6.099|  7.183|
+|2  |apply+quantile | 26.883| 31.897| 34.560| 34.341| 37.180| 45.913|
 
 
-|   |expr           |      min|       lq|     mean|   median|       uq|       max| neval|cld |
-|:--|:--------------|--------:|--------:|--------:|--------:|--------:|---------:|-----:|:---|
-|1  |rowOrderStats  | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|   100|a   |
-|3  |rowQ           | 1.208482| 1.266411| 1.662480| 1.310332| 1.344233| 25.635747|   100| b  |
-|2  |apply+quantile | 7.681502| 8.943553| 8.411585| 8.324853| 8.311378|  8.445072|   100|  c |
+|   |expr           |   min|    lq|  mean| median|    uq|   max|
+|:--|:--------------|-----:|-----:|-----:|------:|-----:|-----:|
+|1  |rowOrderStats  | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
+|3  |rowQ           | 1.212| 1.218| 1.220|  1.130| 1.249| 1.127|
+|2  |apply+quantile | 7.391| 8.671| 7.913|  7.681| 7.614| 7.202|
 _Figure: Benchmarking of colOrderStats(), apply+quantile() and rowQ(t(X))() on double+1000x100 data  as well as rowOrderStats(), apply+quantile() and rowQ() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colOrderStats,double,1000x100,benchmark.png)
@@ -1034,16 +1034,16 @@ _Table: Benchmarking of colOrderStats() and rowOrderStats() on double+1000x100 d
 
 
 
-|   |expr          |      min|       lq|     mean|   median|       uq|       max| neval|cld |
-|:--|:-------------|--------:|--------:|--------:|--------:|--------:|---------:|-----:|:---|
-|2  |rowOrderStats | 3.667071| 3.870327| 4.523089| 4.532640| 4.956282|  5.782008|   100|a   |
-|1  |colOrderStats | 3.474210| 4.260285| 4.851166| 4.789597| 5.169739| 10.360649|   100| b  |
+|expr          |   min|    lq|  mean| median|    uq|    max|
+|:-------------|-----:|-----:|-----:|------:|-----:|------:|
+|colOrderStats | 3.413| 3.497| 4.507|  4.393| 4.605| 29.254|
+|rowOrderStats | 3.637| 3.679| 4.367|  4.471| 4.883|  6.375|
 
 
-|   |expr          |       min|       lq|     mean|  median|       uq|      max| neval|cld |
-|:--|:-------------|---------:|--------:|--------:|-------:|--------:|--------:|-----:|:---|
-|2  |rowOrderStats | 1.0000000| 1.000000| 1.000000| 1.00000| 1.000000| 1.000000|   100|a   |
-|1  |colOrderStats | 0.9474073| 1.100756| 1.072534| 1.05669| 1.043068| 1.791877|   100| b  |
+|expr          |   min|    lq|   mean| median|   uq|    max|
+|:-------------|-----:|-----:|------:|------:|----:|------:|
+|colOrderStats | 1.000| 1.000| 1.0000|  1.000| 1.00| 1.0000|
+|rowOrderStats | 1.065| 1.052| 0.9689|  1.018| 1.06| 0.2179|
 _Figure: Benchmarking of colOrderStats() and rowOrderStats() on double+1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colOrderStats_vs_rowOrderStats,double,1000x100,benchmark.png)
@@ -1070,9 +1070,9 @@ attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
-[1] markdown_0.7.7       microbenchmark_1.4-2 matrixStats_0.14.0  
-[4] ggplot2_1.0.0        knitr_1.9.3          R.devices_2.13.0    
-[7] R.utils_2.0.0        R.oo_1.19.0          R.methodsS3_1.7.0   
+[1] markdown_0.7.7          microbenchmark_1.4-2    matrixStats_0.14.0-9000
+[4] ggplot2_1.0.0           knitr_1.9.3             R.devices_2.13.0       
+[7] R.utils_2.0.0           R.oo_1.19.0             R.methodsS3_1.7.0      
 
 loaded via a namespace (and not attached):
  [1] Rcpp_0.11.4         BiocGenerics_0.13.6 splines_3.2.0      
@@ -1087,7 +1087,7 @@ loaded via a namespace (and not attached):
 [28] scales_0.2.4        mvtnorm_1.0-2       zoo_1.7-12         
 [31] Cairo_1.5-6         proto_0.3-10       
 ```
-Total processing time was 4.49 mins.
+Total processing time was 4.38 mins.
 
 
 ### Reproducibility
@@ -1104,7 +1104,7 @@ html <- matrixStats:::benchmark('colOrderStats')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2015-03-02 15:24:56 (-0800 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2015-03-02 17:14:58 (-0800 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

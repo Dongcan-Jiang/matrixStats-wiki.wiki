@@ -62,15 +62,15 @@ This report benchmark the performance of colTabulates() and rowTabulates() again
 ```r
 > X <- data[["10x10"]]
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  805349 43.1    1442291 77.1  1442291  77.1
-Vcells 1166900  9.0    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   807441 43.2    1442291  77.1  1442291  77.1
+Vcells 12282647 93.8   35610798 271.7 68120027 519.8
 > colStats <- microbenchmark(colTabulates = colTabulates(X, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  803642 43.0    1442291 77.1  1442291  77.1
-Vcells 1161335  8.9    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   805947 43.1    1442291  77.1  1442291  77.1
+Vcells 12277772 93.7   35610798 271.7 68120027 519.8
 > rowStats <- microbenchmark(rowTabulates = rowTabulates(X, na.rm = FALSE), unit = "ms")
 ```
 
@@ -78,26 +78,26 @@ _Table: Benchmarking of colTabulates() on 10x10 data. The top panel shows times 
 
 
 
-|expr         |     min|       lq|      mean|   median|       uq|      max| neval|
-|:------------|-------:|--------:|---------:|--------:|--------:|--------:|-----:|
-|colTabulates | 0.25638| 0.265619| 0.3467328| 0.278323| 0.406128| 0.990102|   100|
+|expr         |    min|     lq|  mean| median|     uq|    max|
+|:------------|------:|------:|-----:|------:|------:|------:|
+|colTabulates | 0.2637| 0.3932| 0.406| 0.4009| 0.4211| 0.7684|
 
 
-|expr         | min| lq| mean| median| uq| max| neval|
-|:------------|---:|--:|----:|------:|--:|---:|-----:|
-|colTabulates |   1|  1|    1|      1|  1|   1|   100|
+|expr         | min| lq| mean| median| uq| max|
+|:------------|---:|--:|----:|------:|--:|---:|
+|colTabulates |   1|  1|    1|      1|  1|   1|
 _Table: Benchmarking of rowTabulates() on 10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr         |      min|       lq|      mean|  median|        uq|      max| neval|
-|:------------|--------:|--------:|---------:|-------:|---------:|--------:|-----:|
-|rowTabulates | 0.316433| 0.399391| 0.4364963| 0.40709| 0.4629075| 1.065939|   100|
+|expr         |    min|     lq|   mean| median|     uq|    max|
+|:------------|------:|------:|------:|------:|------:|------:|
+|rowTabulates | 0.3811| 0.3905| 0.4116| 0.3953| 0.4073| 0.9855|
 
 
-|expr         | min| lq| mean| median| uq| max| neval|
-|:------------|---:|--:|----:|------:|--:|---:|-----:|
-|rowTabulates |   1|  1|    1|      1|  1|   1|   100|
+|expr         | min| lq| mean| median| uq| max|
+|:------------|---:|--:|----:|------:|--:|---:|
+|rowTabulates |   1|  1|    1|      1|  1|   1|
 _Figure: Benchmarking of colTabulates() on 10x10 data  as well as rowTabulates() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colTabulates,10x10,benchmark.png)
@@ -106,16 +106,16 @@ _Table: Benchmarking of colTabulates() and rowTabulates() on 10x10 data (origina
 
 
 
-|expr         |     min|      lq|     mean|  median|       uq|      max| neval|cld |
-|:------------|-------:|-------:|--------:|-------:|--------:|--------:|-----:|:---|
-|colTabulates | 256.380| 265.619| 346.7328| 278.323| 406.1280|  990.102|   100|a   |
-|rowTabulates | 316.433| 399.391| 436.4963| 407.090| 462.9075| 1065.939|   100| b  |
+|   |expr         |   min|    lq|  mean| median|    uq|   max|
+|:--|:------------|-----:|-----:|-----:|------:|-----:|-----:|
+|2  |rowTabulates | 381.1| 390.5| 411.6|  395.3| 407.3| 985.5|
+|1  |colTabulates | 263.7| 393.2| 406.0|  400.9| 421.1| 768.4|
 
 
-|expr         |      min|       lq|     mean|   median|       uq|      max| neval|cld |
-|:------------|--------:|--------:|--------:|--------:|--------:|--------:|-----:|:---|
-|colTabulates | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|   100|a   |
-|rowTabulates | 1.234234| 1.503624| 1.258884| 1.462653| 1.139807| 1.076595|   100| b  |
+|   |expr         |    min|    lq|   mean| median|    uq|    max|
+|:--|:------------|------:|-----:|------:|------:|-----:|------:|
+|2  |rowTabulates | 1.0000| 1.000| 1.0000|  1.000| 1.000| 1.0000|
+|1  |colTabulates | 0.6919| 1.007| 0.9864|  1.014| 1.034| 0.7797|
 _Figure: Benchmarking of colTabulates() and rowTabulates() on 10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colTabulates_vs_rowTabulates,10x10,benchmark.png)
@@ -126,15 +126,15 @@ _Figure: Benchmarking of colTabulates() and rowTabulates() on 10x10 data (origin
 ```r
 > X <- data[["100x100"]]
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  803771 43.0    1442291 77.1  1442291  77.1
-Vcells 1162315  8.9    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   806076 43.1    1442291  77.1  1442291  77.1
+Vcells 12278752 93.7   35610798 271.7 68120027 519.8
 > colStats <- microbenchmark(colTabulates = colTabulates(X, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  803765   43    1442291 77.1  1442291  77.1
-Vcells 1167358    9    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   806070 43.1    1442291  77.1  1442291  77.1
+Vcells 12283795 93.8   35610798 271.7 68120027 519.8
 > rowStats <- microbenchmark(rowTabulates = rowTabulates(X, na.rm = FALSE), unit = "ms")
 ```
 
@@ -142,26 +142,26 @@ _Table: Benchmarking of colTabulates() on 100x100 data. The top panel shows time
 
 
 
-|expr         |      min|       lq|     mean|   median|       uq|      max| neval|
-|:------------|--------:|--------:|--------:|--------:|--------:|--------:|-----:|
-|colTabulates | 0.908107| 0.997224| 1.297072| 1.209141| 1.375249| 4.528213|   100|
+|expr         |    min|     lq|  mean| median|    uq|   max|
+|:------------|------:|------:|-----:|------:|-----:|-----:|
+|colTabulates | 0.8781| 0.8927| 1.086|   1.18| 1.213| 1.696|
 
 
-|expr         | min| lq| mean| median| uq| max| neval|
-|:------------|---:|--:|----:|------:|--:|---:|-----:|
-|colTabulates |   1|  1|    1|      1|  1|   1|   100|
+|expr         | min| lq| mean| median| uq| max|
+|:------------|---:|--:|----:|------:|--:|---:|
+|colTabulates |   1|  1|    1|      1|  1|   1|
 _Table: Benchmarking of rowTabulates() on 100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr         |      min|       lq|     mean|   median|       uq|      max| neval|
-|:------------|--------:|--------:|--------:|--------:|--------:|--------:|-----:|
-|rowTabulates | 0.921966| 1.610456| 1.704527| 1.671086| 1.739992| 6.865652|   100|
+|expr         |    min|     lq|  mean| median|    uq|   max|
+|:------------|------:|------:|-----:|------:|-----:|-----:|
+|rowTabulates | 0.9139| 0.9264| 1.203|  1.165| 1.379| 1.806|
 
 
-|expr         | min| lq| mean| median| uq| max| neval|
-|:------------|---:|--:|----:|------:|--:|---:|-----:|
-|rowTabulates |   1|  1|    1|      1|  1|   1|   100|
+|expr         | min| lq| mean| median| uq| max|
+|:------------|---:|--:|----:|------:|--:|---:|
+|rowTabulates |   1|  1|    1|      1|  1|   1|
 _Figure: Benchmarking of colTabulates() on 100x100 data  as well as rowTabulates() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colTabulates,100x100,benchmark.png)
@@ -170,16 +170,16 @@ _Table: Benchmarking of colTabulates() and rowTabulates() on 100x100 data (origi
 
 
 
-|expr         |     min|       lq|     mean|   median|       uq|      max| neval|cld |
-|:------------|-------:|--------:|--------:|--------:|--------:|--------:|-----:|:---|
-|colTabulates | 908.107|  997.224| 1297.072| 1209.141| 1375.248| 4528.213|   100|a   |
-|rowTabulates | 921.966| 1610.456| 1704.527| 1671.085| 1739.992| 6865.652|   100| b  |
+|   |expr         |   min|    lq| mean| median|   uq|  max|
+|:--|:------------|-----:|-----:|----:|------:|----:|----:|
+|2  |rowTabulates | 913.9| 926.4| 1203|   1164| 1379| 1806|
+|1  |colTabulates | 878.1| 892.7| 1086|   1180| 1213| 1696|
 
 
-|expr         |      min|       lq|     mean|   median|      uq|      max| neval|cld |
-|:------------|--------:|--------:|--------:|--------:|-------:|--------:|-----:|:---|
-|colTabulates | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.000000|   100|a   |
-|rowTabulates | 1.015261| 1.614939| 1.314134| 1.382043| 1.26522| 1.516195|   100| b  |
+|   |expr         |    min|     lq|   mean| median|     uq|    max|
+|:--|:------------|------:|------:|------:|------:|------:|------:|
+|2  |rowTabulates | 1.0000| 1.0000| 1.0000|  1.000| 1.0000| 1.0000|
+|1  |colTabulates | 0.9608| 0.9636| 0.9022|  1.013| 0.8795| 0.9393|
 _Figure: Benchmarking of colTabulates() and rowTabulates() on 100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colTabulates_vs_rowTabulates,100x100,benchmark.png)
@@ -190,15 +190,15 @@ _Figure: Benchmarking of colTabulates() and rowTabulates() on 100x100 data (orig
 ```r
 > X <- data[["1000x10"]]
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  803798 43.0    1442291 77.1  1442291  77.1
-Vcells 1162324  8.9    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   806112 43.1    1442291  77.1  1442291  77.1
+Vcells 12278776 93.7   35610798 271.7 68120027 519.8
 > colStats <- microbenchmark(colTabulates = colTabulates(X, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  803801   43    1442291 77.1  1442291  77.1
-Vcells 1167382    9    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   806106 43.1    1442291  77.1  1442291  77.1
+Vcells 12283819 93.8   35610798 271.7 68120027 519.8
 > rowStats <- microbenchmark(rowTabulates = rowTabulates(X, na.rm = FALSE), unit = "ms")
 ```
 
@@ -206,26 +206,26 @@ _Table: Benchmarking of colTabulates() on 1000x10 data. The top panel shows time
 
 
 
-|expr         |      min|       lq|     mean|   median|       uq|      max| neval|
-|:------------|--------:|--------:|--------:|--------:|--------:|--------:|-----:|
-|colTabulates | 0.814949| 1.066901| 1.207655| 1.158135| 1.348686| 5.972945|   100|
+|expr         |    min|     lq|  mean| median|    uq|   max|
+|:------------|------:|------:|-----:|------:|-----:|-----:|
+|colTabulates | 0.8057| 0.8286| 1.042|  1.076| 1.096| 1.431|
 
 
-|expr         | min| lq| mean| median| uq| max| neval|
-|:------------|---:|--:|----:|------:|--:|---:|-----:|
-|colTabulates |   1|  1|    1|      1|  1|   1|   100|
+|expr         | min| lq| mean| median| uq| max|
+|:------------|---:|--:|----:|------:|--:|---:|
+|colTabulates |   1|  1|    1|      1|  1|   1|
 _Table: Benchmarking of rowTabulates() on 1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr         |     min|       lq|     mean|   median|       uq|      max| neval|
-|:------------|-------:|--------:|--------:|--------:|--------:|--------:|-----:|
-|rowTabulates | 0.96893| 0.991642| 1.104857| 1.003768| 1.041686| 4.294931|   100|
+|expr         |    min|    lq|  mean| median|   uq|   max|
+|:------------|------:|-----:|-----:|------:|----:|-----:|
+|rowTabulates | 0.9847| 1.198| 1.258|  1.224| 1.29| 1.625|
 
 
-|expr         | min| lq| mean| median| uq| max| neval|
-|:------------|---:|--:|----:|------:|--:|---:|-----:|
-|rowTabulates |   1|  1|    1|      1|  1|   1|   100|
+|expr         | min| lq| mean| median| uq| max|
+|:------------|---:|--:|----:|------:|--:|---:|
+|rowTabulates |   1|  1|    1|      1|  1|   1|
 _Figure: Benchmarking of colTabulates() on 1000x10 data  as well as rowTabulates() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colTabulates,1000x10,benchmark.png)
@@ -234,16 +234,16 @@ _Table: Benchmarking of colTabulates() and rowTabulates() on 1000x10 data (origi
 
 
 
-|   |expr         |     min|       lq|     mean|   median|       uq|      max| neval|cld |
-|:--|:------------|-------:|--------:|--------:|--------:|--------:|--------:|-----:|:---|
-|2  |rowTabulates | 968.930|  991.642| 1104.857| 1003.768| 1041.686| 4294.931|   100|a   |
-|1  |colTabulates | 814.949| 1066.900| 1207.655| 1158.134| 1348.687| 5972.945|   100|a   |
+|expr         |   min|     lq| mean| median|   uq|  max|
+|:------------|-----:|------:|----:|------:|----:|----:|
+|colTabulates | 805.7|  828.6| 1042|   1076| 1096| 1431|
+|rowTabulates | 984.7| 1198.0| 1258|   1224| 1290| 1625|
 
 
-|   |expr         |       min|       lq|     mean|   median|       uq|      max| neval|cld |
-|:--|:------------|---------:|--------:|--------:|--------:|--------:|--------:|-----:|:---|
-|2  |rowTabulates | 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|   100|a   |
-|1  |colTabulates | 0.8410814| 1.075893| 1.093042| 1.153787| 1.294715| 1.390696|   100|a   |
+|expr         |   min|    lq|  mean| median|    uq|   max|
+|:------------|-----:|-----:|-----:|------:|-----:|-----:|
+|colTabulates | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
+|rowTabulates | 1.222| 1.446| 1.206|  1.138| 1.177| 1.135|
 _Figure: Benchmarking of colTabulates() and rowTabulates() on 1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colTabulates_vs_rowTabulates,1000x10,benchmark.png)
@@ -254,15 +254,15 @@ _Figure: Benchmarking of colTabulates() and rowTabulates() on 1000x10 data (orig
 ```r
 > X <- data[["10x1000"]]
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  803843 43.0    1442291 77.1  1442291  77.1
-Vcells 1162826  8.9    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   806148 43.1    1442291  77.1  1442291  77.1
+Vcells 12279006 93.7   35610798 271.7 68120027 519.8
 > colStats <- microbenchmark(colTabulates = colTabulates(X, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  803837   43    1442291 77.1  1442291  77.1
-Vcells 1167869    9    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   806142 43.1    1442291  77.1  1442291  77.1
+Vcells 12284049 93.8   35610798 271.7 68120027 519.8
 > rowStats <- microbenchmark(rowTabulates = rowTabulates(X, na.rm = FALSE), unit = "ms")
 ```
 
@@ -270,26 +270,26 @@ _Table: Benchmarking of colTabulates() on 10x1000 data. The top panel shows time
 
 
 
-|expr         |      min|       lq|     mean|   median|     uq|      max| neval|
-|:------------|--------:|--------:|--------:|--------:|------:|--------:|-----:|
-|colTabulates | 1.503246| 2.019277| 2.379497| 2.201937| 2.3794| 8.449738|   100|
+|expr         |   min|    lq|  mean| median|    uq|   max|
+|:------------|-----:|-----:|-----:|------:|-----:|-----:|
+|colTabulates | 1.524| 2.138| 2.162|  2.276| 2.322| 2.837|
 
 
-|expr         | min| lq| mean| median| uq| max| neval|
-|:------------|---:|--:|----:|------:|--:|---:|-----:|
-|colTabulates |   1|  1|    1|      1|  1|   1|   100|
+|expr         | min| lq| mean| median| uq| max|
+|:------------|---:|--:|----:|------:|--:|---:|
+|colTabulates |   1|  1|    1|      1|  1|   1|
 _Table: Benchmarking of rowTabulates() on 10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr         |      min|       lq|     mean|  median|      uq|      max| neval|
-|:------------|--------:|--------:|--------:|-------:|-------:|--------:|-----:|
-|rowTabulates | 1.409317| 2.000028| 2.212808| 2.09107| 2.27758| 6.926861|   100|
+|expr         |   min|    lq|  mean| median|    uq|   max|
+|:------------|-----:|-----:|-----:|------:|-----:|-----:|
+|rowTabulates | 1.429| 1.454| 1.704|   1.48| 2.059| 2.362|
 
 
-|expr         | min| lq| mean| median| uq| max| neval|
-|:------------|---:|--:|----:|------:|--:|---:|-----:|
-|rowTabulates |   1|  1|    1|      1|  1|   1|   100|
+|expr         | min| lq| mean| median| uq| max|
+|:------------|---:|--:|----:|------:|--:|---:|
+|rowTabulates |   1|  1|    1|      1|  1|   1|
 _Figure: Benchmarking of colTabulates() on 10x1000 data  as well as rowTabulates() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colTabulates,10x1000,benchmark.png)
@@ -298,16 +298,16 @@ _Table: Benchmarking of colTabulates() and rowTabulates() on 10x1000 data (origi
 
 
 
-|   |expr         |      min|       lq|     mean|   median|      uq|      max| neval|cld |
-|:--|:------------|--------:|--------:|--------:|--------:|-------:|--------:|-----:|:---|
-|2  |rowTabulates | 1.409317| 2.000028| 2.212808| 2.091070| 2.27758| 6.926861|   100|a   |
-|1  |colTabulates | 1.503246| 2.019277| 2.379497| 2.201937| 2.37940| 8.449738|   100|a   |
+|   |expr         |   min|    lq|  mean| median|    uq|   max|
+|:--|:------------|-----:|-----:|-----:|------:|-----:|-----:|
+|2  |rowTabulates | 1.429| 1.454| 1.704|  1.480| 2.059| 2.362|
+|1  |colTabulates | 1.524| 2.138| 2.162|  2.276| 2.322| 2.837|
 
 
-|   |expr         |      min|       lq|     mean|   median|       uq|      max| neval|cld |
-|:--|:------------|--------:|--------:|--------:|--------:|--------:|--------:|-----:|:---|
-|2  |rowTabulates | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|   100|a   |
-|1  |colTabulates | 1.066649| 1.009624| 1.075329| 1.053019| 1.044705| 1.219851|   100|a   |
+|   |expr         |   min|    lq|  mean| median|    uq|   max|
+|:--|:------------|-----:|-----:|-----:|------:|-----:|-----:|
+|2  |rowTabulates | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
+|1  |colTabulates | 1.066| 1.471| 1.269|  1.538| 1.128| 1.201|
 _Figure: Benchmarking of colTabulates() and rowTabulates() on 10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colTabulates_vs_rowTabulates,10x1000,benchmark.png)
@@ -318,15 +318,15 @@ _Figure: Benchmarking of colTabulates() and rowTabulates() on 10x1000 data (orig
 ```r
 > X <- data[["100x1000"]]
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  803879 43.0    1442291 77.1  1442291  77.1
-Vcells 1163150  8.9    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   806184 43.1    1442291  77.1  1442291  77.1
+Vcells 12279653 93.7   35610798 271.7 68120027 519.8
 > colStats <- microbenchmark(colTabulates = colTabulates(X, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  803873 43.0    1442291 77.1  1442291  77.1
-Vcells 1213193  9.3    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   806178 43.1    1442291  77.1  1442291  77.1
+Vcells 12329696 94.1   35610798 271.7 68120027 519.8
 > rowStats <- microbenchmark(rowTabulates = rowTabulates(X, na.rm = FALSE), unit = "ms")
 ```
 
@@ -334,26 +334,26 @@ _Table: Benchmarking of colTabulates() on 100x1000 data. The top panel shows tim
 
 
 
-|expr         |      min|       lq|     mean|   median|       uq|      max| neval|
-|:------------|--------:|--------:|--------:|--------:|--------:|--------:|-----:|
-|colTabulates | 7.247912| 9.117441| 11.36854| 10.38625| 13.03666| 31.19435|   100|
+|expr         |   min|    lq| mean| median|    uq|   max|
+|:------------|-----:|-----:|----:|------:|-----:|-----:|
+|colTabulates | 6.743| 7.226| 8.87|  8.771| 10.19| 20.71|
 
 
-|expr         | min| lq| mean| median| uq| max| neval|
-|:------------|---:|--:|----:|------:|--:|---:|-----:|
-|colTabulates |   1|  1|    1|      1|  1|   1|   100|
+|expr         | min| lq| mean| median| uq| max|
+|:------------|---:|--:|----:|------:|--:|---:|
+|colTabulates |   1|  1|    1|      1|  1|   1|
 _Table: Benchmarking of rowTabulates() on 100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr         |      min|       lq|     mean|   median|       uq|     max| neval|
-|:------------|--------:|--------:|--------:|--------:|--------:|-------:|-----:|
-|rowTabulates | 7.279093| 10.02073| 12.73642| 11.68027| 14.56261| 34.8133|   100|
+|expr         |   min|    lq|  mean| median|    uq|   max|
+|:------------|-----:|-----:|-----:|------:|-----:|-----:|
+|rowTabulates | 6.963| 7.099| 9.139|  8.335| 9.739| 35.82|
 
 
-|expr         | min| lq| mean| median| uq| max| neval|
-|:------------|---:|--:|----:|------:|--:|---:|-----:|
-|rowTabulates |   1|  1|    1|      1|  1|   1|   100|
+|expr         | min| lq| mean| median| uq| max|
+|:------------|---:|--:|----:|------:|--:|---:|
+|rowTabulates |   1|  1|    1|      1|  1|   1|
 _Figure: Benchmarking of colTabulates() on 100x1000 data  as well as rowTabulates() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colTabulates,100x1000,benchmark.png)
@@ -362,16 +362,16 @@ _Table: Benchmarking of colTabulates() and rowTabulates() on 100x1000 data (orig
 
 
 
-|expr         |      min|        lq|     mean|   median|       uq|      max| neval|cld |
-|:------------|--------:|---------:|--------:|--------:|--------:|--------:|-----:|:---|
-|colTabulates | 7.247912|  9.117441| 11.36854| 10.38625| 13.03666| 31.19435|   100|a   |
-|rowTabulates | 7.279093| 10.020734| 12.73642| 11.68027| 14.56261| 34.81330|   100| b  |
+|   |expr         |   min|    lq|  mean| median|     uq|   max|
+|:--|:------------|-----:|-----:|-----:|------:|------:|-----:|
+|2  |rowTabulates | 6.963| 7.099| 9.139|  8.335|  9.739| 35.82|
+|1  |colTabulates | 6.743| 7.226| 8.870|  8.771| 10.186| 20.71|
 
 
-|expr         |      min|       lq|     mean|  median|       uq|      max| neval|cld |
-|:------------|--------:|--------:|--------:|-------:|--------:|--------:|-----:|:---|
-|colTabulates | 1.000000| 1.000000| 1.000000| 1.00000| 1.000000| 1.000000|   100|a   |
-|rowTabulates | 1.004302| 1.099073| 1.120321| 1.12459| 1.117051| 1.116013|   100| b  |
+|   |expr         |    min|    lq|   mean| median|    uq|   max|
+|:--|:------------|------:|-----:|------:|------:|-----:|-----:|
+|2  |rowTabulates | 1.0000| 1.000| 1.0000|  1.000| 1.000| 1.000|
+|1  |colTabulates | 0.9684| 1.018| 0.9706|  1.052| 1.046| 0.578|
 _Figure: Benchmarking of colTabulates() and rowTabulates() on 100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colTabulates_vs_rowTabulates,100x1000,benchmark.png)
@@ -382,15 +382,15 @@ _Figure: Benchmarking of colTabulates() and rowTabulates() on 100x1000 data (ori
 ```r
 > X <- data[["1000x100"]]
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  803915 43.0    1442291 77.1  1442291  77.1
-Vcells 1163558  8.9    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   806220 43.1    1442291  77.1  1442291  77.1
+Vcells 12280054 93.7   35610798 271.7 68120027 519.8
 > colStats <- microbenchmark(colTabulates = colTabulates(X, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  803909 43.0    1442291 77.1  1442291  77.1
-Vcells 1213601  9.3    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   806214 43.1    1442291  77.1  1442291  77.1
+Vcells 12330097 94.1   35610798 271.7 68120027 519.8
 > rowStats <- microbenchmark(rowTabulates = rowTabulates(X, na.rm = FALSE), unit = "ms")
 ```
 
@@ -398,26 +398,26 @@ _Table: Benchmarking of colTabulates() on 1000x100 data. The top panel shows tim
 
 
 
-|expr         |     min|       lq|     mean|   median|       uq|      max| neval|
-|:------------|-------:|--------:|--------:|--------:|--------:|--------:|-----:|
-|colTabulates | 6.38908| 8.435687| 11.69135| 9.897165| 11.49588| 148.1272|   100|
+|expr         |   min|    lq| mean| median|    uq|   max|
+|:------------|-----:|-----:|----:|------:|-----:|-----:|
+|colTabulates | 6.074| 7.399| 8.37|  8.295| 9.355| 21.92|
 
 
-|expr         | min| lq| mean| median| uq| max| neval|
-|:------------|---:|--:|----:|------:|--:|---:|-----:|
-|colTabulates |   1|  1|    1|      1|  1|   1|   100|
+|expr         | min| lq| mean| median| uq| max|
+|:------------|---:|--:|----:|------:|--:|---:|
+|colTabulates |   1|  1|    1|      1|  1|   1|
 _Table: Benchmarking of rowTabulates() on 1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr         |     min|       lq|     mean|   median|       uq|      max| neval|
-|:------------|-------:|--------:|--------:|--------:|--------:|--------:|-----:|
-|rowTabulates | 6.84525| 9.116863| 10.94642| 10.33717| 12.43112| 17.59432|   100|
+|expr         |   min|    lq| mean| median|    uq|   max|
+|:------------|-----:|-----:|----:|------:|-----:|-----:|
+|rowTabulates | 6.628| 7.006| 8.59|  7.944| 10.05| 23.31|
 
 
-|expr         | min| lq| mean| median| uq| max| neval|
-|:------------|---:|--:|----:|------:|--:|---:|-----:|
-|rowTabulates |   1|  1|    1|      1|  1|   1|   100|
+|expr         | min| lq| mean| median| uq| max|
+|:------------|---:|--:|----:|------:|--:|---:|
+|rowTabulates |   1|  1|    1|      1|  1|   1|
 _Figure: Benchmarking of colTabulates() on 1000x100 data  as well as rowTabulates() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colTabulates,1000x100,benchmark.png)
@@ -426,16 +426,16 @@ _Table: Benchmarking of colTabulates() and rowTabulates() on 1000x100 data (orig
 
 
 
-|expr         |     min|       lq|     mean|    median|       uq|       max| neval|cld |
-|:------------|-------:|--------:|--------:|---------:|--------:|---------:|-----:|:---|
-|colTabulates | 6.38908| 8.435687| 11.69135|  9.897165| 11.49588| 148.12716|   100|a   |
-|rowTabulates | 6.84525| 9.116863| 10.94642| 10.337167| 12.43112|  17.59432|   100|a   |
+|   |expr         |   min|    lq| mean| median|     uq|   max|
+|:--|:------------|-----:|-----:|----:|------:|------:|-----:|
+|2  |rowTabulates | 6.628| 7.006| 8.59|  7.944| 10.049| 23.31|
+|1  |colTabulates | 6.074| 7.399| 8.37|  8.295|  9.355| 21.92|
 
 
-|expr         |      min|       lq|      mean|   median|       uq|       max| neval|cld |
-|:------------|--------:|--------:|---------:|--------:|--------:|---------:|-----:|:---|
-|colTabulates | 1.000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|   100|a   |
-|rowTabulates | 1.071398| 1.080749| 0.9362835| 1.044457| 1.081355| 0.1187785|   100|a   |
+|   |expr         |    min|    lq|   mean| median|     uq|    max|
+|:--|:------------|------:|-----:|------:|------:|------:|------:|
+|2  |rowTabulates | 1.0000| 1.000| 1.0000|  1.000| 1.0000| 1.0000|
+|1  |colTabulates | 0.9164| 1.056| 0.9745|  1.044| 0.9309| 0.9403|
 _Figure: Benchmarking of colTabulates() and rowTabulates() on 1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colTabulates_vs_rowTabulates,1000x100,benchmark.png)
@@ -461,9 +461,9 @@ attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
-[1] markdown_0.7.7       microbenchmark_1.4-2 matrixStats_0.14.0  
-[4] ggplot2_1.0.0        knitr_1.9.3          R.devices_2.13.0    
-[7] R.utils_2.0.0        R.oo_1.19.0          R.methodsS3_1.7.0   
+[1] markdown_0.7.7          microbenchmark_1.4-2    matrixStats_0.14.0-9000
+[4] ggplot2_1.0.0           knitr_1.9.3             R.devices_2.13.0       
+[7] R.utils_2.0.0           R.oo_1.19.0             R.methodsS3_1.7.0      
 
 loaded via a namespace (and not attached):
  [1] Rcpp_0.11.4         BiocGenerics_0.13.6 splines_3.2.0      
@@ -478,7 +478,7 @@ loaded via a namespace (and not attached):
 [28] scales_0.2.4        mvtnorm_1.0-2       zoo_1.7-12         
 [31] Cairo_1.5-6         proto_0.3-10       
 ```
-Total processing time was 23.24 secs.
+Total processing time was 20.02 secs.
 
 
 ### Reproducibility
@@ -495,7 +495,7 @@ html <- matrixStats:::benchmark('colTabulates')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2015-03-02 15:32:51 (-0800 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2015-03-02 17:22:41 (-0800 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');
