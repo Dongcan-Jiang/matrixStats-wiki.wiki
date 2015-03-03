@@ -58,9 +58,9 @@ which is defined as
 
 ```r
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 643937 34.4    1168576 62.5  1168576  62.5
-Vcells 906371  7.0    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   646441 34.6    1168576  62.5  1168576  62.5
+Vcells 12023509 91.8   35610798 271.7 68120027 519.8
 > stats <- microbenchmark(binMeans = binMeans(x = x, y = y, bx = bx, count = TRUE), binMeans_R = binMeans_R(x = x, 
 +     y = y, bx = bx, count = TRUE), unit = "ms")
 ```
@@ -69,16 +69,16 @@ _Table: Benchmarking of binMeans() and binMeans_R() on unsorted data. The top pa
 
 
 
-|expr       |        min|         lq|       mean|     median|         uq|       max| neval|cld |
-|:----------|----------:|----------:|----------:|----------:|----------:|---------:|-----:|:---|
-|binMeans   |   1.221845|   1.301722|   1.576429|   1.414514|   1.661654|   5.97025|   100|a   |
-|binMeans_R | 443.977667| 491.070804| 523.745748| 511.764768| 545.813359| 684.83328|   100| b  |
+|expr       |     min|      lq|    mean|  median|      uq|     max|
+|:----------|-------:|-------:|-------:|-------:|-------:|-------:|
+|binMeans   |   1.186|   1.266|   1.413|   1.325|   1.471|   4.977|
+|binMeans_R | 403.066| 435.818| 454.664| 452.286| 469.754| 536.736|
 
 
-|expr       |      min|       lq|     mean|   median|       uq|      max| neval|cld |
-|:----------|--------:|--------:|--------:|--------:|--------:|--------:|-----:|:---|
-|binMeans   |   1.0000|   1.0000|   1.0000|   1.0000|   1.0000|   1.0000|   100|a   |
-|binMeans_R | 363.3666| 377.2471| 332.2355| 361.7953| 328.4759| 114.7076|   100| b  |
+|expr       |   min|    lq|  mean| median|    uq|   max|
+|:----------|-----:|-----:|-----:|------:|-----:|-----:|
+|binMeans   |   1.0|   1.0|   1.0|    1.0|   1.0|   1.0|
+|binMeans_R | 339.8| 344.2| 321.7|  341.2| 319.4| 107.9|
 _Figure: Benchmarking of binMeans() and binMeans_R() on unsorted data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/binMeans,unsorted,benchmark.png)
 
@@ -89,9 +89,9 @@ _Figure: Benchmarking of binMeans() and binMeans_R() on unsorted data.  Outliers
 ```
 ```r
 > gc()
-         used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 642990 34.4    1168576 62.5  1168576  62.5
-Vcells 903238  6.9    2742208 21.0 42431529 323.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells   645290 34.5    1168576  62.5  1168576  62.5
+Vcells 12019709 91.8   35610798 271.7 68120027 519.8
 > stats <- microbenchmark(binMeans = binMeans(x = x, y = y, bx = bx, count = TRUE), binMeans_R = binMeans_R(x = x, 
 +     y = y, bx = bx, count = TRUE), unit = "ms")
 ```
@@ -100,16 +100,16 @@ _Table: Benchmarking of binMeans() and binMeans_R() on sorted data. The top pane
 
 
 
-|expr       |        min|          lq|        mean|      median|         uq|       max| neval|cld |
-|:----------|----------:|-----------:|-----------:|-----------:|----------:|---------:|-----:|:---|
-|binMeans   |   0.579741|   0.6463385|   0.9393384|   0.8114835|   1.018589|   4.79999|   100|a   |
-|binMeans_R | 406.876586| 443.8369670| 472.8918589| 465.0519655| 493.013473| 602.61484|   100| b  |
+|expr       |      min|       lq|     mean|   median|       uq|     max|
+|:----------|--------:|--------:|--------:|--------:|--------:|-------:|
+|binMeans   |   0.5828|   0.6219|   0.8332|   0.7543|   0.8958|   5.757|
+|binMeans_R | 365.7046| 399.5690| 425.4580| 414.6963| 441.0949| 623.963|
 
 
-|expr       |      min|       lq|     mean|   median|       uq|     max| neval|cld |
-|:----------|--------:|--------:|--------:|--------:|--------:|-------:|-----:|:---|
-|binMeans   |   1.0000|   1.0000|   1.0000|   1.0000|   1.0000|   1.000|   100|a   |
-|binMeans_R | 701.8248| 686.6943| 503.4308| 573.0886| 484.0161| 125.545|   100| b  |
+|expr       |   min|    lq|  mean| median|    uq|   max|
+|:----------|-----:|-----:|-----:|------:|-----:|-----:|
+|binMeans   |   1.0|   1.0|   1.0|    1.0|   1.0|   1.0|
+|binMeans_R | 627.5| 642.5| 510.6|  549.8| 492.4| 108.4|
 _Figure: Benchmarking of binMeans() and binMeans_R() on sorted data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/binMeans,sorted,benchmark.png)
 
@@ -133,9 +133,9 @@ attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
-[1] markdown_0.7.7       microbenchmark_1.4-2 matrixStats_0.14.0  
-[4] ggplot2_1.0.0        knitr_1.9.3          R.devices_2.13.0    
-[7] R.utils_2.0.0        R.oo_1.19.0          R.methodsS3_1.7.0   
+[1] markdown_0.7.7          microbenchmark_1.4-2    matrixStats_0.14.0-9000
+[4] ggplot2_1.0.0           knitr_1.9.3             R.devices_2.13.0       
+[7] R.utils_2.0.0           R.oo_1.19.0             R.methodsS3_1.7.0      
 
 loaded via a namespace (and not attached):
  [1] Rcpp_0.11.4         splines_3.2.0       MASS_7.3-39        
@@ -149,7 +149,7 @@ loaded via a namespace (and not attached):
 [25] scales_0.2.4        mvtnorm_1.0-2       zoo_1.7-12         
 [28] Cairo_1.5-6         proto_0.3-10       
 ```
-Total processing time was 1.69 mins.
+Total processing time was 1.5 mins.
 
 
 ### Reproducibility
@@ -166,7 +166,7 @@ html <- matrixStats:::benchmark('binMeans')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2015-03-02 15:06:53 (-0800 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2015-03-02 16:56:36 (-0800 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');
