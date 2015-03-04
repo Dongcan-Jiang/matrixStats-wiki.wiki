@@ -69,7 +69,7 @@ Below are further details and motivation for this project.
 
 ### Subsetted computations
 
-Let `X` be a 1000-by-1000 numeric matrix;
+Consider the following 1000-by-1000 numeric matrix;
 
     X <- matrix(rnorm(1000^2), ncol = 1000, nrow = 1000)
 
