@@ -19,7 +19,7 @@ of matrices as well as vectors.  For instance,
 is [much faster](https://github.com/HenrikBengtsson/matrixStats/wiki/colRowVars)
 (~10-60 times) than
 
-    y <- apply(X, MARGIN=2, FUN=vars)
+    y <- apply(X, MARGIN = 2, FUN = vars)
 
 For benchmark results on all functions of the package, see
 [Benchmark
@@ -54,11 +54,11 @@ project may be.
 
 Calculations on a subset of rows and columns:
 
-    y <- colVars(X, rows=-1:20, cols=101:400)
+    y <- colVars(X, rows = -1:20, cols = 101:400)
 
 Chunked parallel processing:
 
-    cl <- parallel::makeForkCluster(nnodes=4)
+    cl <- parallel::makeForkCluster(nnodes = 4)
     matrixStats::useCluster(cl)
     y <- colVars(X)
 
@@ -90,7 +90,7 @@ cleaning it out afterward.  In addition, the intermediate object
 The first goal of this project is to extend the API by adding
    optional arguments `rows` and `cols` to functions, i.e.
    
-    y <- matrixStats::colMins(X, cols=101:400)
+    y <- matrixStats::colMins(X, cols = 101:400)
 
 This way the subsetting can instead be done internally and
 "on-the-fly" by native code.
@@ -126,7 +126,7 @@ can be reduced significantly.
 Analogously, vector-based functions can gain from subsetting,
 e.g.
 
-    y <- weightedMean(x, w=w, idxs=201:400)
+    y <- weightedMean(x, w = w, idxs = 201:400)
 
 
 ### Parallel processing
@@ -141,11 +141,11 @@ data chunks in parallel, e.g.
     library('parallel')
     X <- matrix(rnorm(1e6), ncol = 1000, nrow = 1000)
 	y <- local({
-        cl <- makeForkCluster(nnodes=4L)
+        cl <- makeForkCluster(nnodes = 4L)
 	    on.exit(stopCluster(cl))
-	    subsets <- splitIndices(ncol(X), ncl=4L)
-	    y <- parLapply(cl, subsets, fun=function(cols) {
-	        matrixStats::colMins(X, cols=cols)
+	    subsets <- splitIndices(ncol(X), ncl = 4L)
+	    y <- parLapply(cl, subsets, fun = function(cols) {
+	        matrixStats::colMins(X, cols = cols)
         })
         Reduce(c, y)
     })
@@ -153,7 +153,7 @@ data chunks in parallel, e.g.
 The second goals of this project is to simplify this and allow for
 calls such as:
 
-	y <- colMins(X, cl=cl)
+	y <- colMins(X, cl = cl)
 
 or better by telling matrixStats via a global settings to use
 parallel processing, e.g.
