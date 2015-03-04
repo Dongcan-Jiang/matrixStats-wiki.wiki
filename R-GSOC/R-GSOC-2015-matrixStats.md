@@ -222,7 +222,7 @@ begin work on a more precise project proposal with specific goals and
 
 ## Skills required / recommended
 
-In order to succeed with this project, the following skill are highly
+In order to succeed with this project, the following skills are highly
 recommended:
 
 * R package development, e.g. building, testing and testing and testing.
