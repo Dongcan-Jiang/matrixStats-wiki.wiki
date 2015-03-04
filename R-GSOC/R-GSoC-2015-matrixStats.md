@@ -222,23 +222,24 @@ begin work on a more precise project proposal with specific goals and
 [target completion dates](https://github.com/rstats-gsoc/gsoc2015/wiki).
 
 
-## Skills required / recommended
+## Skills required
 
-In order to succeed with this project, the following skills are highly
-recommended:
+In order to succeed with this project, the following skills are
+required or very highly recommended:
 
 * R package development, e.g. building, testing and testing and testing.
 * C level programming, i.e. modifications to
   existing [native
   code](https://github.com/HenrikBengtsson/matrixStats/tree/master/src)
   is needed.
+* Know how to use [valgrind](http://valgrind.org/).
 * Experience with
   [GitHub](https://github.com/HenrikBengtsson/matrixStats) and
   [Travis CI](https://travis-ci.org/HenrikBengtsson/matrixStats)
   is a major advantage.
 
 
-## Tests
+## Skill tests
 
 Students, please post results (links) of the below tests. Doing more
 tests and more difficult tests makes you more likely to be selected
@@ -270,4 +271,4 @@ proposal is being finalized._
 [R Studio CRAN logs]: http://cran-logs.rstudio.com
 [BiocParallel]: http://bioconductor.org/packages/release/bioc/html/BiocParallel.html
 [BatchJobs]: http://cran.r-project.org/package=BatchJobs
-[parallel]: ???
+[parallel]: https://stat.ethz.ch/R-manual/R-devel/library/parallel/doc/parallel.pdf
