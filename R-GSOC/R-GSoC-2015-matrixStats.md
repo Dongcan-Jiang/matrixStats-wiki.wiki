@@ -6,7 +6,7 @@ The application **deadline for students is on [March 27, 2015](https://github.co
 
 _2015-03-03: Although this document is under development, don't
 hesitate to contact us (the mentors) already now if you're
-interested in participating in this GSOC project._
+interested in participating in this GSoC project._
 
 
 ## Background and related work
@@ -126,7 +126,7 @@ can be reduced significantly.
 Analogously, vector-based functions can gain from subsetting,
 e.g.
 
-    y <- weigthedMean(x, w=w, idxs=201:400)
+    y <- weightedMean(x, w=w, idxs=201:400)
 
 
 ### Parallel processing
@@ -211,7 +211,7 @@ Examples of tasks, challenges and goals (some may be optional):
 
 * Embrace bug reports and reproducible research.
 
-* Pay attention to, and maybe even engage with, the ["offical" efforts in R and Bioconductor](http://blog.revolutionanalytics.com/2015/02/the-hp-workshop-on-distributed-computing-in-r.html) on parallel and distributed processing in R.
+* Pay attention to, and maybe even engage with, the ["official" efforts in R and Bioconductor](http://blog.revolutionanalytics.com/2015/02/the-hp-workshop-on-distributed-computing-in-r.html) on parallel and distributed processing in R.
 
 * Have fun!
 
