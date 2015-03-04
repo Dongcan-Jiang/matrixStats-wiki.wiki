@@ -248,7 +248,7 @@ for this project.
   Alternatively, add C-level support for argument `center` to
   `colVars()` and `rowVars()`, because currently the calculations
   are done in plain R whenever `center` is given.
-* Hard: Begin work on the project ideas.
+* Hard: Begin work on the project.
 
 
 [matrixStats]: http://cran.r-project.org/package=matrixStats
