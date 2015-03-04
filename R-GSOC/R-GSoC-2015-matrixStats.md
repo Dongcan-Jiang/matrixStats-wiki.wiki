@@ -69,7 +69,7 @@ Below are further details and motivation for this project.
 
 ### Subsetted computations
 
-Consider the following 1000-by-1000 numeric matrix;
+Consider the following 1000-by-1000 numeric matrix:
 
     X <- matrix(rnorm(1000^2), ncol = 1000, nrow = 1000)
 
@@ -135,7 +135,7 @@ The [parallel] package has been part of the core R distribution
 since R 2.14.0 (October 2011).  It provides various mechanisms for
 parallel processing.  With the above subsetting API in place, it will
 immediately be possible to do efficient matrixStats calculations on
-chunks of the data in parallel, e.g.
+data chunks in parallel, e.g.
 
     library('matrixStats')
     library('parallel')
@@ -155,7 +155,7 @@ calls such as:
 
 	y <- colMins(X, cl=cl)
 
-and possibly by telling matrixStats via a global settings to use
+or better by telling matrixStats via a global settings to use
 parallel processing, e.g.
 
 	matrixStats::useCluster(cl)
