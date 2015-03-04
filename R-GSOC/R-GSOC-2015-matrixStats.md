@@ -9,7 +9,7 @@ hesitate to contact us (the mentors) already now if you're
 interested in participating in this GSOC project._
 
 
-## Background / related work
+## Background and related work
 The [matrixStats] package provides fast and memory-conservative
 functions for calculating summaries and statistics on rows and columns
 of matrices as well as vectors.  For instance,
