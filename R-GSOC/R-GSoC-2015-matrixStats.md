@@ -39,7 +39,7 @@ packages ([R Studio CRAN logs]).
 
 ## Project ideas
 
-The idea of this project is to extend the matrixStats package with mechanisms for calculating matrix summaries and statistics
+The idea of this project is to extend the matrixStats package with mechanisms for calculating matrixStats summaries and statistics
 
 1. on a subset of data (e.g. rows or columns), and
 2. in parallel.
