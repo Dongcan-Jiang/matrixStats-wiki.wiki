@@ -238,7 +238,7 @@ recommended:
 
 ## Tests
 
-Students, please post links to your test results below. Doing more
+Students, please post results (links) of the below test. Doing more
 tests and more difficult tests makes you more likely to be selected
 for this project.
 
