@@ -250,7 +250,7 @@ for this project.
   [currently](https://github.com/HenrikBengtsson/matrixStats/blob/master/R/rowVars.R#L55-L89)
   the calculations are done in plain R whenever `center` is given.
   Alternatively, demonstrate your knowledge on using C/C++ in R
-  packages by show how you used it in one of your own R packages.
+  packages by showing how you used it in one of your own R packages.
   
 * Hard: Begin work on the project.
 
