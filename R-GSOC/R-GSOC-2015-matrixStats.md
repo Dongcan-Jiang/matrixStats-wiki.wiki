@@ -244,7 +244,7 @@ for this project.
 
 * Easy: To be added.
 * Medium: To be added.
-* Hard: To be added.
+* Hard: Begin work on the project ideas.
 
 
 [matrixStats]: http://cran.r-project.org/package=matrixStats
