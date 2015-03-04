@@ -119,9 +119,7 @@ afterward:
 This shows that the potential speedup in this particular case is at
 least 10 times compared with current `colMins()` and at least 40 times
 compared with the traditional `apply() + min()` approach.  If these
-calculations are done over and over 10,000s of times (e.g. for each of
-the human genes or in a bootstrapping analysis), overall wall-times
-can be reduced significantly.
+calculations are done over and over 10,000s of times (e.g. across human gene expressions or in bootstrapping analyses), overall wall times can be reduced significantly.
 
 Analogously, vector-based functions can gain from subsetting,
 e.g.
@@ -155,7 +153,7 @@ calls such as:
 
 	y <- colMins(X, cl = cl)
 
-or better by telling matrixStats via a global settings to use
+or better by telling matrixStats via global settings to use
 parallel processing, e.g.
 
 	matrixStats::useCluster(cl)
