@@ -167,7 +167,7 @@ processing is used or not, e.g.
 	yr <- rowMins(X)
 
 The latter would provide any existing code and packages already using
-matrixStats with an immediate performance boost without need for
+matrixStats with an immediate performance boost without the need for
 modifications/updates.
 
 Other parallel and distributed backends such as [BiocParallel] and
