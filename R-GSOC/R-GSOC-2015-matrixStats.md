@@ -246,8 +246,8 @@ for this project.
 * Medium: Demonstrate knowledge on how to use C/C++ in R packages,
   e.g. show how you used it in a existing R package of yours.
   Alternatively, add C-level support for argument `center` to
-  `colVars()` and `rowVars()`, because currently the case where
-  `center` is specified is handled by R code.
+  `colVars()` and `rowVars()`, because currently the calculations
+  are done in plain R whenever `center` is given.
 * Hard: Begin work on the project ideas.
 
 
