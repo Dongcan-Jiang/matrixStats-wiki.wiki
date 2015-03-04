@@ -181,8 +181,8 @@ Examples of tasks, challenges and goals:
 * Implement support for optional arguments 'rows' and 'cols' (and
   'idxs' for vector functions) to existing matrixStats function both
   at the R level and the C level.  This needs to be done in a way such
-  that overhead added when subsetting is not done is kept at a
-  minimum.
+  that overhead added is kept at a minimum also when subsetting is not
+  performed. 
   
 * Implement support for chunked parallel processing with minimal
   overhead added in the case when parallel processing is not used.
