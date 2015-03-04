@@ -261,7 +261,7 @@ for this project.
 
 [matrixStats]: http://cran.r-project.org/package=matrixStats
 [96% code coverage]: https://github.com/HenrikBengtsson/matrixStats
-[R Studio's CRAN logs]: http://cran-logs.rstudio.com
+[R Studio CRAN logs]: http://cran-logs.rstudio.com
 [BiocParallel]: http://bioconductor.org/packages/release/bioc/html/BiocParallel.html
 [BatchJobs]: http://cran.r-project.org/package=BatchJobs
 [parallel]: ???
