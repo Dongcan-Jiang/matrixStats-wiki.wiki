@@ -96,7 +96,9 @@ This way the subsetting can instead be done internally and
 "on-the-fly" by native code.
 
 Here is a proof-of-concept benchmark that illustrates the costs of
-subsetting with `X[, 101:400]` as well as subsetting afterward:
+subsetting with `X[, 101:400]` as well as the approach where the
+computations are done on the complete object and subsetting is done
+afterward: 
 
     X <- matrix(rnorm(1e6), ncol = 1000, nrow = 1000)
     X_S <- X[, 101:400]
