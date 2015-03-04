@@ -1,0 +1,237 @@
+# Subsetted and parallel computations in matrixStats
+
+Below is a project proposal for the [R Project's participation in the
+Google Summer of Code 2015](https://github.com/rstats-gsoc/gsoc2015).
+The application **deadline for students is on [March 27, 2015](https://github.com/rstats-gsoc/gsoc2015/wiki)**.
+
+_2015-03-03: This document is currently under development. If you're
+interested, don't hesitate to contact us (the mentors) already now,
+but please be aware that some of details may be modified the next
+coming days._
+
+
+## Background / related work
+The [matrixStats] package provides fast and memory-conservative
+functions for calculating summaries and statistics on rows and columns
+of matrices as well as vectors.  For instance,
+
+    y <- matrixStats::colVars(X)
+
+is [much faster](https://github.com/HenrikBengtsson/matrixStats/wiki/colRowVars)
+(~10-60 times) than
+
+    y <- apply(X, MARGIN=2, FUN=vars)
+
+For benchmark results on all functions of the package, see
+[Benchmark
+Reports](https://github.com/HenrikBengtsson/matrixStats/wiki/Benchmark-reports).
+
+There are no known projects with the same goals as the matrixStats
+package, except from some individual functions that are part of larger
+packages scattered across CRAN and Bioconductor.  In contrast, the
+matrixStats package focuses on providing a light-weight and
+cross-platform solution that is straightforward to install with a
+minimal amount of package dependencies.
+The matrixStats package was created in 2007 and release on CRAN in
+2009, it is well tested ([96% code coverage]), currently used by 55
+CRAN and Bioconductor packages, and among the top-2% most installed
+packages ([R Studio's CRAN logs]).
+
+
+## Project ideas
+
+The idea of this project is to extend the matrixStats package with mechanisms for calculating matrix summaries and statistics:
+
+1. on a subset of rows and columns, and
+2. in parallel.
+
+This will allow for further speed up with an even smaller memory
+footprint in use cases commonly seen by end users as well as package
+developers.  Support for subsetted calculations provides a natural
+framework for processing chunks of data in parallel.
+
+The following two proof-of-concept examples illustrate what the outcome of this
+project may be.
+
+Calculations on a subset of rows and columns:
+
+    > y <- colVars(X, rows=-1:20, cols=101:400)
+
+Chunked parallel processing:
+
+    > cl <- parallel::makeForkCluster(nnodes=4)
+    > matrixStats::useCluster(cl)
+    > y <- colVars(X)
+
+
+## Details
+
+Below are further details and motivation for this project.
+
+### Subsetted computations
+
+Let `X` be a 1000-by-1000 numeric matrix;
+
+    > X <- matrix(rnorm(1000^2), ncol = 1000, nrow = 1000)
+
+Assume that we want to find the minimum value for a _subset of
+the columns_.  This can be done using
+
+    y <- matrixStats::colMins(X[, 101:400])
+
+Although the `colMins()` have been optimized to use a minimal amount
+of memory, we cannot avoid the creation of the intermediate object
+`X[, 101:200]`.  The creating of this intermediate object introduces
+overhead due to memory allocation of a 1000-by-300 matrix and
+populating it with values.  It also adds extra work to the garbage
+collector which has to spend time cleaning it out.  In addition, the
+intermediate object adds to the overall memory footprint.
+
+This first goal of this project is to extend the API by adding
+   optional arguments `rows` and `cols` to functions, i.e.
+   
+    y <- matrixStats::colMins(X, cols=101:400)
+
+This way the subsetting can be done "on-the-fly" by matrixStats
+internally in the native code.
+
+Here is a proof-of-concept benchmark that illustrates the costs of
+subsetting with `X[, 101:400]` as well as subsetting afterward:
+
+    > X <- matrix(rnorm(1e6), ncol = 1000, nrow = 1000)
+    > X_S <- X[, 101:400]
+    > stats <- microbenchmark::microbenchmark(
+		 colMins(X_S),
+	     colMins(X)[101:400],
+	     colMins(X[, 101:400]),
+	     apply=apply(X[, 101:400], MARGIN=2L, FUN=min)
+	  )
+    > stats
+    Unit: microseconds
+                      expr     min      lq  mean  median      uq     max
+              colMins(X_S)   335.3   347.6   429   406.5   419.8   684.4
+       colMins(X)[101:400]  3540.4  3707.7  4006  3723.5  3794.1  6610.8
+     colMins(X[, 101:400])  5822.0  6060.1  7453  6267.6  9121.8 12733.8
+                     apply 11914.3 14266.5 17614 15178.5 17035.9 92841.3
+
+This shows that the potential speedup in this particular case is at
+least 10 times compared with current `colMins()` and at least 40 times
+compared with the traditional `apply() + min()` approach.  If these
+calculations are done over and over 10,000s of times (e.g. for each of
+the human genes or in a bootstrapping analysis), overall wall-times
+can be reduced significantly.
+
+
+### Parallel processing
+
+The [parallel] package has been part of the default R distribution
+since R 2.14.0 (October 2011).  It provides various mechanisms for
+parallel processing.  With the above subsetting API in place, it will
+immediately be possible to do matrixStats calculations on chunks of
+the data in parallel, e.g.
+
+    > library('matrixStats')
+    > library('parallel')
+    > X <- matrix(rnorm(1e6), ncol = 1000, nrow = 1000)
+	> y <- local({
+        cl <- makeForkCluster(nnodes=4)
+	    on.exit(stopCluster(cl))
+	    subsets <- splitIndices(ncol(X), ncl=4L)
+	    y <- parLapply(cl, subsets, fun=function(cols) {
+	        matrixStats::colMins(X, cols=cols)
+        })
+        Reduce(c, y)
+      })
+
+The second goals of this project is to simplify this and allow for
+calls such as:
+
+	> y <- colMins(X, cl=cl)
+
+and possibly by telling matrixStats via a global settings to use
+parallel processing, e.g.
+
+	> matrixStats::useCluster(cl)
+
+such that matrixStats calls are the same regardless of parallel
+processing is used or not, e.g.
+
+	> y <- colMins(X)
+	> y <- rowMins(X)
+
+Other parallel and distributed backends such as [BiocParallel] and
+[BatchJobs] may also be considered.
+
+
+## Tasks and challenges
+
+The overall objectives of this project and the matrixStats package is
+to provide the larger research community and the industry with an
+awesome and reliable tool.
+
+Examples of tasks, challenges and goals:
+
+* Implement support for optional arguments 'rows' and 'cols' (and
+  'idxs' for vector functions) to existing matrixStats function both
+  at the R level and the C level.
+  
+* Implement support for chunked parallel processing with minimal
+  overhead added in the case when parallel processing is not done.
+  
+* Consider how to handle early stopping and exceptions due to failed
+  parallel processing, e.g. timeouts.
+
+* Write unit tests for common cases as well as corner cases (e.g. single
+  element objects, missing values, and integer overflow
+  calculations).
+
+* Write benchmark reports.
+
+* Embrace bug reports and reproducible research.
+
+* Pay attention and maybe even engage in ["offical" efforts in R and Bioconductor](http://blog.revolutionanalytics.com/2015/02/the-hp-workshop-on-distributed-computing-in-r.html) on parallel and distributed processing in R.
+
+* Have fun!
+
+
+## Mentors
+
+Any interested students should get in touch with Henrik Bengtsson
+(<henrik.bengtsson@ucsf.edu>) or ??? as soon as possible so we can
+begin work on a more precise project proposal with specific goals and
+[target completion dates](https://github.com/rstats-gsoc/gsoc2015/wiki).
+
+
+## Skills required / recommended
+
+In order to succeed with this project, the following skill are highly
+recommended:
+
+* R package development, e.g. building, testing and testing and testing.
+* C level programming, i.e. modifications to
+  existing [native
+  code](https://github.com/HenrikBengtsson/matrixStats/tree/master/src)
+  is needed.
+* Experience with
+  [GitHub](https://github.com/HenrikBengtsson/matrixStats) and
+  [Travis CI](https://travis-ci.org/HenrikBengtsson/matrixStats)
+  is a major advantage.
+
+
+## Tests
+
+Students, please post links to your test results below. Doing more
+tests and more difficult tests makes you more likely to be selected
+for this project.
+
+* Easy: To be added.
+* Medium: To be added.
+* Hard: To be added.
+
+
+[matrixStats]: http://cran.r-project.org/package=matrixStats
+[96% code coverage]: https://github.com/HenrikBengtsson/matrixStats
+[R Studio's CRAN logs]: http://cran-logs.rstudio.com
+[BiocParallel]: http://bioconductor.org/packages/release/bioc/html/BiocParallel.html
+[BatchJobs]: http://cran.r-project.org/package=BatchJobs
+[parallel]: ???
