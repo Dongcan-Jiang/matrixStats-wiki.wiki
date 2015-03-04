@@ -126,7 +126,7 @@ can be reduced significantly.
 Analogously, vector-based functions can gain from subsetting,
 e.g.
 
-    y <- weigthedMeans(x, idxs=201:400)
+    y <- weigthedMean(x, w=w, idxs=201:400)
 
 
 ### Parallel processing
