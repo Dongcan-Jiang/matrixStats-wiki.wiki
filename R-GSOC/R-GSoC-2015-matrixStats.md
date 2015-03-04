@@ -252,14 +252,14 @@ for this project.
   and `R CMD check --use-valgrind`.  Check out the 'develop' branch
   and redo the same.  Suggest improvements (other tasks or goals) that
   you think this project could gain from.
+  If you have developed your own R package that uses C/C++ code and
+  that you are proud of, please share it with us.
 
 * Medium: Add [C-level
   support](https://github.com/HenrikBengtsson/matrixStats/blob/master/src/rowVars.c)
   for argument `center` to `colVars()` and `rowVars()`, because
   [currently](https://github.com/HenrikBengtsson/matrixStats/blob/master/R/rowVars.R#L55-L89)
   the calculations are done in plain R whenever `center` is given.
-  Alternatively, demonstrate your knowledge on using C/C++ in R
-  packages by showing how you used it in one of your own R packages.
   
 * Hard: Begin work on the project.
 
