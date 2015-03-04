@@ -4,10 +4,9 @@ Below is a project proposal for the [R Project's participation in the
 Google Summer of Code 2015](https://github.com/rstats-gsoc/gsoc2015).
 The application **deadline for students is on [March 27, 2015](https://github.com/rstats-gsoc/gsoc2015/wiki)**.
 
-_2015-03-03: This document is currently under development. If you're
-interested, don't hesitate to contact us (the mentors) already now,
-but please be aware that some of details may be modified the next
-coming days._
+_2015-03-03: Although this document is under development, don't
+hesitate to contact us (the mentors) already now if you're
+interested in participating in this GSOC project._
 
 
 ## Background / related work
