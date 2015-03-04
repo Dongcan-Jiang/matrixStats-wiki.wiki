@@ -246,7 +246,12 @@ Students, please post results (links) of the below tests. Doing more
 tests and more difficult tests makes you more likely to be selected
 for this project.
 
-* Easy: To be added.
+* Easy: Fork the [matrixStats
+  repository](https://github.com/HenrikBengtsson/matrixStats) and
+  build the package and check it with both `R CMD check --as-cran`
+  and `R CMD check --use-valgrind`.  Check out the 'develop' branch
+  and redo the same.  Suggest improvements (other tasks or goals) that
+  you think this project could gain from.
 
 * Medium: Add [C-level
   support](https://github.com/HenrikBengtsson/matrixStats/blob/master/src/rowVars.c)
