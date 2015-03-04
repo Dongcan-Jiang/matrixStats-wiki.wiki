@@ -196,8 +196,8 @@ Examples of tasks, challenges and goals:
   calculations.  Explore the possibility to tune (estimate and set)
   these thresholds automatically for any given R setup.
 
-* Write unit tests for common cases as well as corner cases (e.g. single
-  element objects, missing values, and integer-overflow
+* Write unit tests for common cases as well as corner cases
+  (e.g. single-element objects, missing values, and integer-overflow
   calculations).
 
 * Write benchmark reports.
