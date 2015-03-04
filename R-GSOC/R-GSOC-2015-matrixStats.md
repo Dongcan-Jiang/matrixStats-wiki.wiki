@@ -184,8 +184,9 @@ Examples of tasks, challenges and goals:
   that overhead added is kept at a minimum also when subsetting is not
   performed. 
   
-* Implement support for chunked parallel processing with minimal
-  overhead added in the case when parallel processing is not used.
+* Implement support for chunked parallel processing.  Overhead added
+  should be kept at a minimum, also in the case when parallel
+  processing is not used.
   
 * Consider how to handle early stopping and exceptions due to failed
   parallel processing, e.g. timeouts.
