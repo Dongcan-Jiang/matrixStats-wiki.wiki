@@ -141,7 +141,7 @@ chunks of the data in parallel, e.g.
     library('parallel')
     X <- matrix(rnorm(1e6), ncol = 1000, nrow = 1000)
 	y <- local({
-        cl <- makeForkCluster(nnodes=4)
+        cl <- makeForkCluster(nnodes=4L)
 	    on.exit(stopCluster(cl))
 	    subsets <- splitIndices(ncol(X), ncl=4L)
 	    y <- parLapply(cl, subsets, fun=function(cols) {
