@@ -153,8 +153,8 @@ calls such as:
 
 	y <- colMins(X, cl = cl)
 
-or better by telling matrixStats via global settings to use
-parallel processing, e.g.
+or better by telling matrixStats via global settings to use parallel
+processing, e.g.
 
 	matrixStats::useCluster(cl)
 
@@ -164,9 +164,9 @@ processing is used or not, e.g.
 	yc <- colMins(X)
 	yr <- rowMins(X)
 
-The latter would provide any existing code and packages already using
-matrixStats with an immediate performance boost without the need for
-modifications/updates.
+The latter, referred to as "implicit parallel process", would provide
+any existing code and packages already using matrixStats with an
+immediate performance boost without the need for modifications/updates.
 
 Other parallel and distributed backends such as [BiocParallel] and
 [BatchJobs] may also be considered.
