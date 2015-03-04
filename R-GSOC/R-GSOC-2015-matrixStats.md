@@ -34,12 +34,12 @@ minimal amount of package dependencies.
 The matrixStats package was created in 2007 and released on CRAN in
 2009, it is well tested ([96% code coverage]), currently used by 55
 CRAN and Bioconductor packages, and among the top-2% most installed
-packages ([R Studio's CRAN logs]).
+packages ([R Studio CRAN logs]).
 
 
 ## Project ideas
 
-The idea of this project is to extend the matrixStats package with mechanisms for calculating matrix summaries and statistics:
+The idea of this project is to extend the matrixStats package with mechanisms for calculating matrix summaries and statistics
 
 1. on a subset of data (e.g. rows or columns), and
 2. in parallel.
