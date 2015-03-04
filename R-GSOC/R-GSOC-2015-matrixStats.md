@@ -132,8 +132,8 @@ e.g.
 The [parallel] package has been part of the core R distribution
 since R 2.14.0 (October 2011).  It provides various mechanisms for
 parallel processing.  With the above subsetting API in place, it will
-immediately be possible to do matrixStats calculations on chunks of
-the data in parallel, e.g.
+immediately be possible to do efficient matrixStats calculations on
+chunks of the data in parallel, e.g.
 
     library('matrixStats')
     library('parallel')
@@ -179,13 +179,22 @@ Examples of tasks, challenges and goals:
 * Implement support for optional arguments 'rows' and 'cols' (and
   'idxs' for vector functions) to existing matrixStats function both
   at the R level and the C level.  This needs to be done in a way such
-  that overhead added when subsetting is not done is minimized.
+  that overhead added when subsetting is not done is kept at a
+  minimum.
   
 * Implement support for chunked parallel processing with minimal
-  overhead added in the case when parallel processing is not done.
+  overhead added in the case when parallel processing is not used.
   
 * Consider how to handle early stopping and exceptions due to failed
   parallel processing, e.g. timeouts.
+
+* Explore options for implement the parallel support in native code to
+  further minimize the overhead.
+
+* Add size options/thresholds for when parallel processing should be
+  skipped and instead falling back to faster non-parallel
+  calculations.  Explore the possibility to tune (estimate and set)
+  these thresholds automatically for any given R setup.
 
 * Write unit tests for common cases as well as corner cases (e.g. single
   element objects, missing values, and integer overflow
