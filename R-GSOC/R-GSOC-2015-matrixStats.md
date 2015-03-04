@@ -195,7 +195,7 @@ Examples of tasks, challenges and goals:
 
 * Embrace bug reports and reproducible research.
 
-* Pay attention and maybe even engage in ["offical" efforts in R and Bioconductor](http://blog.revolutionanalytics.com/2015/02/the-hp-workshop-on-distributed-computing-in-r.html) on parallel and distributed processing in R.
+* Pay attention to, and maybe even engage with, the ["offical" efforts in R and Bioconductor](http://blog.revolutionanalytics.com/2015/02/the-hp-workshop-on-distributed-computing-in-r.html) on parallel and distributed processing in R.
 
 * Have fun!
 
