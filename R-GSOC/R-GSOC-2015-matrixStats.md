@@ -41,7 +41,7 @@ packages ([R Studio's CRAN logs]).
 
 The idea of this project is to extend the matrixStats package with mechanisms for calculating matrix summaries and statistics:
 
-1. on a subset of rows and columns, and
+1. on a subset of data (e.g. rows or columns), and
 2. in parallel.
 
 This will allow for further speed up with an even smaller memory
