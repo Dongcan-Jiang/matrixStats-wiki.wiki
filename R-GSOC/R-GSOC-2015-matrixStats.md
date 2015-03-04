@@ -54,13 +54,13 @@ project may be.
 
 Calculations on a subset of rows and columns:
 
-    > y <- colVars(X, rows=-1:20, cols=101:400)
+    y <- colVars(X, rows=-1:20, cols=101:400)
 
 Chunked parallel processing:
 
-    > cl <- parallel::makeForkCluster(nnodes=4)
-    > matrixStats::useCluster(cl)
-    > y <- colVars(X)
+    cl <- parallel::makeForkCluster(nnodes=4)
+    matrixStats::useCluster(cl)
+    y <- colVars(X)
 
 
 ## Details
@@ -71,7 +71,7 @@ Below are further details and motivation for this project.
 
 Let `X` be a 1000-by-1000 numeric matrix;
 
-    > X <- matrix(rnorm(1000^2), ncol = 1000, nrow = 1000)
+    X <- matrix(rnorm(1000^2), ncol = 1000, nrow = 1000)
 
 Assume that we want to find the minimum value for a _subset of
 the columns_.  This can be done using
@@ -98,15 +98,15 @@ This way the subsetting can be instead be done internally and
 Here is a proof-of-concept benchmark that illustrates the costs of
 subsetting with `X[, 101:400]` as well as subsetting afterward:
 
-    > X <- matrix(rnorm(1e6), ncol = 1000, nrow = 1000)
-    > X_S <- X[, 101:400]
-    > stats <- microbenchmark::microbenchmark(
-		 colMins(X_S),
-	     colMins(X)[101:400],
-	     colMins(X[, 101:400]),
-	     apply=apply(X[, 101:400], MARGIN=2L, FUN=min)
-	  )
-    > stats
+    X <- matrix(rnorm(1e6), ncol = 1000, nrow = 1000)
+    X_S <- X[, 101:400]
+    stats <- microbenchmark::microbenchmark(
+	    colMins(X_S),
+	    colMins(X)[101:400],
+	    colMins(X[, 101:400]),
+	    apply=apply(X[, 101:400], MARGIN=2L, FUN=min)
+	)
+    print(stats)
     Unit: microseconds
                       expr     min      lq  mean  median      uq     max
               colMins(X_S)   335.3   347.6   429   406.5   419.8   684.4
@@ -122,7 +122,9 @@ the human genes or in a bootstrapping analysis), overall wall-times
 can be reduced significantly.
 
 Analogously, vector-based functions can gain from subsetting,
-e.g. `weigthedMeans(x, idxs=201:400)`.
+e.g.
+
+    y <- weigthedMeans(x, idxs=201:400)
 
 
 ### Parallel processing
@@ -133,10 +135,10 @@ parallel processing.  With the above subsetting API in place, it will
 immediately be possible to do matrixStats calculations on chunks of
 the data in parallel, e.g.
 
-    > library('matrixStats')
-    > library('parallel')
-    > X <- matrix(rnorm(1e6), ncol = 1000, nrow = 1000)
-	> y <- local({
+    library('matrixStats')
+    library('parallel')
+    X <- matrix(rnorm(1e6), ncol = 1000, nrow = 1000)
+	y <- local({
         cl <- makeForkCluster(nnodes=4)
 	    on.exit(stopCluster(cl))
 	    subsets <- splitIndices(ncol(X), ncl=4L)
@@ -144,23 +146,23 @@ the data in parallel, e.g.
 	        matrixStats::colMins(X, cols=cols)
         })
         Reduce(c, y)
-      })
+    })
 
 The second goals of this project is to simplify this and allow for
 calls such as:
 
-	> y <- colMins(X, cl=cl)
+	y <- colMins(X, cl=cl)
 
 and possibly by telling matrixStats via a global settings to use
 parallel processing, e.g.
 
-	> matrixStats::useCluster(cl)
+	matrixStats::useCluster(cl)
 
 such that matrixStats calls are the same regardless of parallel
 processing is used or not, e.g.
 
-	> y <- colMins(X)
-	> y <- rowMins(X)
+	yc <- colMins(X)
+	yr <- rowMins(X)
 
 Other parallel and distributed backends such as [BiocParallel] and
 [BatchJobs] may also be considered.
