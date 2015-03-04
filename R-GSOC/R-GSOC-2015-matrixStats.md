@@ -202,7 +202,7 @@ Examples of tasks, challenges and goals (some may be optional):
   gain, e.g. for small data objects.  Add size options/thresholds to
   control when parallel processing should be skipped.
   Explore the possibility to tune (estimate and set) these thresholds
-  automatically for any given R setup.
+  automatically for the R setup currently running.
 
 * Write [unit tests](https://github.com/HenrikBengtsson/matrixStats/tree/master/tests) for common cases as well as corner cases (e.g. single-element
   objects, missing values, and integer-overflow calculations).
