@@ -80,12 +80,12 @@ the columns_.  This can be done using
 
 Although the `colMins()` have been optimized to use a minimal amount
 of memory, we cannot avoid the creation of the intermediate object
-`X[, 101:400]`.  The creation of this intermediate object introduces
-overhead due to (i) memory allocation of a 1000-by-300 matrix and
-(ii) the need to copy values.  It also adds (iii) extra work to the
-garbage collector which has to spend time cleaning it out.  In
-addition, the intermediate object (iv) increases the overall memory
-footprint.
+`X[, 101:400]` in the above call.  The creation of this intermediate
+object introduces overhead due to (i) memory allocation of a
+1000-by-300 matrix and (ii) the need to copy values.  It also adds
+(iii) extra work to the garbage collector which has to spend time
+cleaning it out.  In addition, the intermediate object (iv) increases
+the overall memory footprint.
 
 The first goal of this project is to extend the API by adding
    optional arguments `rows` and `cols` to functions, i.e.
