@@ -263,6 +263,9 @@ for this project.
   
 * Hard: Begin work on the project.
 
+_2015-03-03: Please note that these tests may change as this project
+proposal is being finalized._
+
 
 [matrixStats]: http://cran.r-project.org/package=matrixStats
 [96% code coverage]: https://github.com/HenrikBengtsson/matrixStats
