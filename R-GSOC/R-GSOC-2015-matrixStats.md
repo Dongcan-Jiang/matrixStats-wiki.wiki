@@ -193,21 +193,21 @@ Examples of tasks, challenges and goals (some may be optional):
   processing is not used.
   
 * Consider how to handle early stopping and exceptions due to failed
-  parallel processing, e.g. timeouts.
+  parallel processing (e.g. timeouts).
 
 * Explore options for implement the parallel support in native code to
   further minimize the overhead.
 
-* Add size options/thresholds for when parallel processing should be
-  skipped and instead falling back to faster non-parallel
-  calculations.  Explore the possibility to tune (estimate and set)
-  these thresholds automatically for any given R setup.
+* Sometimes the overhead of parallel processing is greater than the
+  gain, e.g. for small data objects.  Add size options/thresholds to
+  control when parallel processing should be skipped.
+  Explore the possibility to tune (estimate and set) these thresholds
+  automatically for any given R setup.
 
-* Write unit tests for common cases as well as corner cases
-  (e.g. single-element objects, missing values, and integer-overflow
-  calculations).
+* Write [unit tests](https://github.com/HenrikBengtsson/matrixStats/tree/master/tests) for common cases as well as corner cases (e.g. single-element
+  objects, missing values, and integer-overflow calculations).
 
-* Write benchmark reports.
+* Write [benchmark reports](https://github.com/HenrikBengtsson/matrixStats/tree/master/inst/benchmarking).
 
 * Embrace bug reports and reproducible research.
 
