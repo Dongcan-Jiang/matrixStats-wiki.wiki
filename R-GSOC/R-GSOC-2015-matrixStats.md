@@ -92,7 +92,7 @@ The first goal of this project is to extend the API by adding
    
     y <- matrixStats::colMins(X, cols=101:400)
 
-This way the subsetting can be instead be done internally and
+This way the subsetting can instead be done internally and
 "on-the-fly" by native code.
 
 Here is a proof-of-concept benchmark that illustrates the costs of
