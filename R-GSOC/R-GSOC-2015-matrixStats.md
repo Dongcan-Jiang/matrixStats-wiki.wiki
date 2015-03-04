@@ -84,16 +84,16 @@ of memory, we cannot avoid the creation of the intermediate object
 overhead due to (i) memory allocation of a 1000-by-300 matrix and
 (ii) the need to copy values.  It also adds (iii) extra work to the
 garbage collector which has to spend time cleaning it out.  In
-addition, the intermediate object (iv) adds to the overall memory
-footprint. 
+addition, the intermediate object (iv) increases the overall memory
+footprint.
 
-This first goal of this project is to extend the API by adding
+The first goal of this project is to extend the API by adding
    optional arguments `rows` and `cols` to functions, i.e.
    
     y <- matrixStats::colMins(X, cols=101:400)
 
-This way the subsetting can be done "on-the-fly" by matrixStats
-internally in the native code.
+This way the subsetting can be instead be done internally and
+"on-the-fly" by native code.
 
 Here is a proof-of-concept benchmark that illustrates the costs of
 subsetting with `X[, 101:400]` as well as subsetting afterward:
@@ -120,6 +120,9 @@ compared with the traditional `apply() + min()` approach.  If these
 calculations are done over and over 10,000s of times (e.g. for each of
 the human genes or in a bootstrapping analysis), overall wall-times
 can be reduced significantly.
+
+Analogously, vector-based functions can gain from subsetting,
+e.g. `weigthedMeans(x, idxs=201:400)`.
 
 
 ### Parallel processing
