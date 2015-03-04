@@ -106,7 +106,7 @@ afterward:
 	    colMins(X_S),
 	    colMins(X)[101:400],
 	    colMins(X[, 101:400]),
-	    apply=apply(X[, 101:400], MARGIN=2L, FUN=min)
+	    apply=apply(X[, 101:400], MARGIN = 2L, FUN = min)
 	)
     print(stats)
     Unit: microseconds
