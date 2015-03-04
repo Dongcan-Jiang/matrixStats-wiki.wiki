@@ -119,7 +119,7 @@ afterward:
 This shows that the potential speedup in this particular case is at
 least 10 times compared with current `colMins()` and at least 40 times
 compared with the traditional `apply() + min()` approach.  If these
-calculations are done thousands of times (e.g. across human gene expressions or in bootstrap analyses), then the overall wall time will be reduced substantially.
+calculations are done thousands of times (e.g. across human gene expressions or in bootstrap analyses), then the overall processing time will be reduced substantially.
 
 Analogously, vector-based functions can gain from subsetting,
 e.g.
