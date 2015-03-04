@@ -243,7 +243,11 @@ tests and more difficult tests makes you more likely to be selected
 for this project.
 
 * Easy: To be added.
-* Medium: To be added.
+* Medium: Demonstrate knowledge on how to use C/C++ in R packages,
+  e.g. show how you used it in a existing R package of yours.
+  Alternatively, add C-level support for argument `center` to
+  `colVars()` and `rowVars()`, because currently the case where
+  `center` is specified is handled by R code.
 * Hard: Begin work on the project ideas.
 
 
