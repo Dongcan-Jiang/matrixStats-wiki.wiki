@@ -195,8 +195,8 @@ Examples of tasks, challenges and goals (some may be optional):
 * Consider how to handle early stopping and exceptions due to failed
   parallel processing (e.g. timeouts).
 
-* Explore options for implement the parallel support in native code to
-  further minimize the overhead.
+* Explore options for implementing the parallel support in native code
+  in order to further minimize any overhead.
 
 * Sometimes the overhead of parallel processing is greater than the
   gain, e.g. for small data objects.  Add size options/thresholds to
