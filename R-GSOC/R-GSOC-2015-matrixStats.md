@@ -176,7 +176,7 @@ The overall objectives of this project and the matrixStats package is
 to provide the larger research community and the industry with an
 awesome and reliable tool.
 
-Examples of tasks, challenges and goals:
+Examples of tasks, challenges and goals (some may be optional):
 
 * Implement support for optional arguments 'rows' and 'cols' (and
   'idxs' for vector functions) to existing matrixStats function both
