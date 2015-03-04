@@ -244,13 +244,13 @@ for this project.
 
 * Easy: To be added.
 
-* Medium: Demonstrate knowledge on how to use C/C++ in R packages,
-  e.g. show how you used it in a existing R package of yours.
-  Alternatively, add [C-level
+* Medium: Add [C-level
   support](https://github.com/HenrikBengtsson/matrixStats/blob/master/src/rowVars.c)
   for argument `center` to `colVars()` and `rowVars()`, because
   [currently](https://github.com/HenrikBengtsson/matrixStats/blob/master/R/rowVars.R#L55-L89)
   the calculations are done in plain R whenever `center` is given.
+  Alternatively, demonstrate your knowledge on using C/C++ in R
+  packages by show how you used it in one of your own R packages.
   
 * Hard: Begin work on the project.
 
