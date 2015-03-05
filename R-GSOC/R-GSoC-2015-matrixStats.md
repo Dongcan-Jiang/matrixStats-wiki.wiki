@@ -265,9 +265,13 @@ required or very highly recommended:
 
 ## Skill tests
 
-Students, please post results (links) of the below tests. Doing more
-tests and more difficult tests makes you more likely to be selected
-for this project.
+Students, please send us results (links) of the below tests.  
+Doing more tests and more difficult tests makes you more likely 
+to be selected for this project.
+These tests serves also as means for you (and us) to get a feeling
+for whether this project is a good match for you.  The more of the
+tests that understand and attack/solve, the more confident you can
+be that you will be able to deliver on this project.
 
 1. Easy: _Git and R package creation_  
    - Fork the [matrixStats repository](https://github.com/HenrikBengtsson/matrixStats) and
@@ -284,8 +288,8 @@ for this project.
 </pre>
 
 3. Easy: _Miscellaneous_
-   - Suggest improvements (other tasks or goals) that you think this project could gain from.  We would love to hear the now and throughout the project.
-   - If you have developed your own R package that uses C/C++ code and that you are proud of, please share it with us.
+   - If you have a idea on how to improve this project or matrixStats, we would love to hear about it.
+   - If you have developed your own R package that uses C/C++ code (or other related code) which you are proud of, please don't hesitate to share it with us.
 
 4. Medium: _R programming_
    - Using your `rowMins_R()` function above, verify that you get correct results for: 
