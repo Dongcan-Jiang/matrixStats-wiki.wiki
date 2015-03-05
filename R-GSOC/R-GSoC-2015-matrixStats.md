@@ -41,13 +41,14 @@ packages ([R Studio CRAN logs]).
 
 The idea of this project is to extend the matrixStats package with mechanisms for calculating matrixStats summaries and statistics
 
-1. on a subset of data (e.g. rows or columns), and
-2. in parallel.
+1. on a subset of data (e.g. rows or columns),
+2. grouped calculations on subsets, and
+2. chunked parallel processing.
 
 This will allow for further speed up with an even smaller memory
 footprint in use cases commonly seen by end users as well as package
 developers.  Support for subsetted calculations provides a natural
-framework for processing chunks of data in parallel.
+framework for processing data in groups as well as in parallel.
 
 The following proof-of-concept examples illustrate what the outcome of this
 project may be.
@@ -55,6 +56,10 @@ project may be.
 Calculations on a subset of rows and columns:
 
     y <- colVars(X, rows = -1:20, cols = 101:400)
+
+Grouped calculations by columns:
+
+    ## FIXME: Add example on what grouped calculations could look like.
 
 Chunked parallel processing:
 
@@ -127,6 +132,10 @@ e.g.
     y <- weightedMean(x, w = w, idxs = 201:400)
 
 Note that here subsetting is applied to two objects.
+
+### Grouped calculations
+
+FIXME: To add.
 
 ### Parallel processing
 
