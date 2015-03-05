@@ -126,6 +126,7 @@ e.g.
 
     y <- weightedMean(x, w = w, idxs = 201:400)
 
+Note that here subsetting is applied to two objects.
 
 ### Parallel processing
 
