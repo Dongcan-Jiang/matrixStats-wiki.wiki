@@ -56,17 +56,19 @@ project may be.
 Calculations on a subset of rows and columns:
 
     y <- colVars(X, rows = -1:20, cols = 101:400)
+    ## length(y) == length(cols) == 300
 
 Grouped calculations by columns:
 
-    ## FIXME: Add example on what grouped calculations could look like.
+    y <- colVars(X, rows = -1:20, cols = list(1:100, 101:400, 600:799))
+    ## length(y) == length(cols) == 3
 
 Chunked parallel processing:
 
     cl <- parallel::makeForkCluster(nnodes = 4)
     matrixStats::useCluster(cl)
     y <- colVars(X)
-
+    ## length(y) == ncol(X)
 
 ## Details
 
