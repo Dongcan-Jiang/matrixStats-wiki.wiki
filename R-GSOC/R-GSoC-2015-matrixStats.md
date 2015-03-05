@@ -55,8 +55,8 @@ Calculations on a subset of rows and columns:
 
 Row summaries across groups of columns:
 
-    groups <- split(seq(along=factor), factor)
-    y <- sapply(groups, FUN=function(idxs) rowVars(X, rows = -1:20, cols = idxs))
+    colGroups <- split(seq(along=factor), factor)
+    y <- sapply(colGroups, FUN=function(idxs) rowVars(X, cols = idxs))
 
 Chunked parallel processing:
 
