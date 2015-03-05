@@ -262,22 +262,34 @@ for this project.
    - Fork the [matrixStats repository](https://github.com/HenrikBengtsson/matrixStats) and
      build the package and check it with both `R CMD check --as-cran`.
      If possible, also check with `R CMD check --use-valgrind`.
-   - Check out the 'develop' branch and redo the same.  
+   - Check out the 'develop' branch and redo the same.
+
+2. Easy: _Prototyping in R_
+   - Write an R function `rowMins_R()` that takes argument `cols` such that one can call:
+
+    X <- matrix(1:50, nrow = 5, ncol = 10)
+    y <- rowMins_R(X)
+    y <- rowMins_R(X, cols = 6:8)
+
+3. Easy: Miscellaneous
    - Suggest improvements (other tasks or goals) that you think this project could gain from.
    - If you have developed your own R package that uses C/C++ code and that you are proud of, please share it with us.
 
-1. Easy: _Prototyping in R_
-   - Write an R function `rowVars_R()` that takes argument `cols` such that one can call:
+4. Medium: _R programming_
+   - Using your `rowMins_R()` function above, verify that you get correct results for:
+   
+     X <- matrix(1:50, nrow = 5, ncol = 10)
+     factors <- as.factor(c(3,1,1,2,2,1,1,2,3,1))
+     groups <- split(seq(along=factor), factor)
+     Y <- sapply(groups, FUN=function(idxs) rowMins_R(X, cols=idxs))
 
-    y <- rowVars_R(X, cols = 101:400)
-
-2. Medium: _C programming_
+5. Medium: _C programming_
    - Add [C-level support](https://github.com/HenrikBengtsson/matrixStats/blob/master/src/rowVars.c)
      for argument `center` to `colVars()` and `rowVars()`, because
      [currently](https://github.com/HenrikBengtsson/matrixStats/blob/master/R/rowVars.R#L55-L89)
      the calculations are done in plain R whenever `center` is given.
   
-3. Hard: Begin work on the project.
+6. Hard: Begin work on the project.
 
 _2015-03-05: Please note that these tests may change as this project
 proposal is being finalized._
