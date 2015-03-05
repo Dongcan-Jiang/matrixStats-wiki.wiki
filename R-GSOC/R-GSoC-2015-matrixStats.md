@@ -56,7 +56,7 @@ Calculations on a subset of rows and columns:
 Row summaries across groups of columns:
 
     groups <- split(seq(along=factor), factor)
-    y <- sapply(groups, FUN=function(idxs) colVars(X, rows = -1:20, cols = idxs))
+    y <- sapply(groups, FUN=function(idxs) rowVars(X, rows = -1:20, cols = idxs))
 
 Chunked parallel processing:
 
