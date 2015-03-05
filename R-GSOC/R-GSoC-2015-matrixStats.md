@@ -49,7 +49,7 @@ footprint in use cases commonly seen by end users as well as package
 developers.  Support for subsetted calculations provides a natural
 framework for processing chunks of data in parallel.
 
-The following two proof-of-concept examples illustrate what the outcome of this
+The following proof-of-concept examples illustrate what the outcome of this
 project may be.
 
 Calculations on a subset of rows and columns:
