@@ -245,11 +245,14 @@ required or very highly recommended:
   existing [native
   code](https://github.com/HenrikBengtsson/matrixStats/tree/master/src)
   is needed.
-* Know how to use [valgrind](http://valgrind.org/).
 * Experience with
-  [GitHub](https://github.com/HenrikBengtsson/matrixStats) and
-  [Travis CI](https://travis-ci.org/HenrikBengtsson/matrixStats)
-  is a major advantage.
+  [GitHub](https://github.com/HenrikBengtsson/matrixStats)
+  is a major advantage, especially since it will be how you 
+  will access existing code and share your code.
+* If you already know how to use [valgrind](http://valgrind.org/),
+  that will also be a major advantage.  If not, you will most likely
+  learn how to use it since it is a very useful tool for validating
+  C code.
 
 
 ## Skill tests
@@ -261,8 +264,8 @@ for this project.
 1. Easy: _Git and R package creation_  
    - Fork the [matrixStats repository](https://github.com/HenrikBengtsson/matrixStats) and
      build the package and check it with both `R CMD check --as-cran`.
-     If possible, also check with `R CMD check --use-valgrind`.
    - Check out the 'develop' branch and redo the same.
+   - If possible, also check with `R CMD check --use-valgrind`.
 
 2. Easy: _Prototyping in R_
    - Write an R function `rowMins_R()` that takes argument `cols` such that one can call:
