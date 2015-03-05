@@ -258,22 +258,21 @@ Students, please post results (links) of the below tests. Doing more
 tests and more difficult tests makes you more likely to be selected
 for this project.
 
-* Easy: Fork the [matrixStats
-  repository](https://github.com/HenrikBengtsson/matrixStats) and
-  build the package and check it with both `R CMD check --as-cran`
-  and `R CMD check --use-valgrind`.  Check out the 'develop' branch
-  and redo the same.  Suggest improvements (other tasks or goals) that
-  you think this project could gain from.
-  If you have developed your own R package that uses C/C++ code and
-  that you are proud of, please share it with us.
+1. Easy: _Git and R package creation_  
+   - Fork the [matrixStats repository](https://github.com/HenrikBengtsson/matrixStats) and
+     build the package and check it with both `R CMD check --as-cran`.
+     If possible, also check with `R CMD check --use-valgrind`.
+   - Check out the 'develop' branch and redo the same.  
+   - Suggest improvements (other tasks or goals) that you think this project could gain from.
+   - If you have developed your own R package that uses C/C++ code and that you are proud of, please share it with us.
 
-* Medium: Add [C-level
-  support](https://github.com/HenrikBengtsson/matrixStats/blob/master/src/rowVars.c)
-  for argument `center` to `colVars()` and `rowVars()`, because
-  [currently](https://github.com/HenrikBengtsson/matrixStats/blob/master/R/rowVars.R#L55-L89)
-  the calculations are done in plain R whenever `center` is given.
+2. Medium: _C programming_
+   - Add [C-level support](https://github.com/HenrikBengtsson/matrixStats/blob/master/src/rowVars.c)
+     for argument `center` to `colVars()` and `rowVars()`, because
+     [currently](https://github.com/HenrikBengtsson/matrixStats/blob/master/R/rowVars.R#L55-L89)
+     the calculations are done in plain R whenever `center` is given.
   
-* Hard: Begin work on the project.
+3. Hard: Begin work on the project.
 
 _2015-03-05: Please note that these tests may change as this project
 proposal is being finalized._
