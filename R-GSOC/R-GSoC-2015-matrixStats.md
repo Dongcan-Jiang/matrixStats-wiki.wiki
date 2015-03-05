@@ -277,22 +277,24 @@ for this project.
 
 2. Easy: _Prototyping in R_
    - Write an R function `rowMins_R()` that takes argument `cols` such that one can call:
-
+<pre>
     X <- matrix(1:50, nrow = 5, ncol = 10)
     y <- rowMins_R(X)
     y <- rowMins_R(X, cols = 6:8)
+</pre>
 
 3. Easy: _Miscellaneous_
    - Suggest improvements (other tasks or goals) that you think this project could gain from.  We would love to hear the now and throughout the project.
    - If you have developed your own R package that uses C/C++ code and that you are proud of, please share it with us.
 
 4. Medium: _R programming_
-   - Using your `rowMins_R()` function above, verify that you get correct results for:
-   
+   - Using your `rowMins_R()` function above, verify that you get correct results for: 
+<pre>
      X <- matrix(1:50, nrow = 5, ncol = 10)
      factors <- as.factor(c(3,1,1,2,2,1,1,2,3,1))
      groups <- split(seq(along=factor), factor)
      Y <- sapply(groups, FUN=function(idxs) rowMins_R(X, cols=idxs))
+</pre>
 
 5. Medium: _C programming_
    - Add [C-level support](https://github.com/HenrikBengtsson/matrixStats/blob/master/src/rowVars.c)
