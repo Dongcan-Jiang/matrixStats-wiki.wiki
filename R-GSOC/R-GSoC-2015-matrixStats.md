@@ -93,6 +93,10 @@ The first goal of this project is to extend the API by adding
    
     y <- matrixStats::colMins(X, cols = 101:400)
 
+as well as
+
+    y <- matrixStats::rowMins(X, rows = -(1:20), cols = 101:400)
+
 This way the subsetting can instead be done internally and
 "on-the-fly" by native code.
 
@@ -175,12 +179,13 @@ Other parallel and distributed backends such as [BiocParallel] and
 
 
 ### Summaries by groups
-Grouped calculations by columns:
 
-    y <- colVars(X, rows = -1:20, cols = list(1:100, 101:400, 601:800))
-    ## length(y) == length(unlist(cols)) == 600
+Finding the minimal value of each row across groups of columns:
 
-FIXME: To add.
+    colGroups <- list(A=1:100, B=101:400, C=601:800)
+    Y <- sapply(colGroups, FUN=function(idxs) rowMins(X, cols=idxs))
+
+FIXME: Add more.
 
 
 ## Tasks and challenges
