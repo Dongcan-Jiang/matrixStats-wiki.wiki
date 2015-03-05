@@ -29,8 +29,7 @@ There are no known projects with the same goals as the matrixStats
 package, except from some individual functions that are part of larger
 packages scattered across CRAN and Bioconductor.  In contrast, the
 matrixStats package focuses on providing a light-weight and
-cross-platform solution that is straightforward to install with a
-minimal amount of package dependencies.
+cross-platform solution that is straightforward to use and install (with a minimal amount of package dependencies).
 The matrixStats package was created in 2007 and released on CRAN in
 2009, it is well tested ([96% code coverage]), currently used by 55
 CRAN and Bioconductor packages, and among the top-2% most installed
