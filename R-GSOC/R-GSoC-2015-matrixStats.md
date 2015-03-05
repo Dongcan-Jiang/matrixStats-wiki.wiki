@@ -213,12 +213,15 @@ Examples of tasks, challenges and goals (some may be optional):
   Explore the possibility to tune (estimate and set) these thresholds
   automatically for the R setup currently running.
 
-* Write [unit tests](https://github.com/HenrikBengtsson/matrixStats/tree/master/tests) for common cases as well as corner cases (e.g. single-element
+* Write [unit tests](https://github.com/HenrikBengtsson/matrixStats/tree/master/tests) 
+  for common cases as well as corner cases (e.g. single-element
   objects, missing values, and integer-overflow calculations).
 
 * Write [benchmark reports](https://github.com/HenrikBengtsson/matrixStats/tree/master/inst/benchmarking).
 
 * Embrace bug reports and reproducible research.
+
+* Never be afraid to ask questions or propose alternative ideas/solutions - we all learn from asking questions and doing mistakes and behind every great idea is set of failed ideas.
 
 * Pay attention to, and maybe even engage with, the ["official" efforts in R and Bioconductor](http://blog.revolutionanalytics.com/2015/02/the-hp-workshop-on-distributed-computing-in-r.html) on parallel and distributed processing in R.
 
@@ -274,8 +277,8 @@ for this project.
     y <- rowMins_R(X)
     y <- rowMins_R(X, cols = 6:8)
 
-3. Easy: Miscellaneous
-   - Suggest improvements (other tasks or goals) that you think this project could gain from.
+3. Easy: _Miscellaneous_
+   - Suggest improvements (other tasks or goals) that you think this project could gain from.  We would love to hear the now and throughout the project.
    - If you have developed your own R package that uses C/C++ code and that you are proud of, please share it with us.
 
 4. Medium: _R programming_
