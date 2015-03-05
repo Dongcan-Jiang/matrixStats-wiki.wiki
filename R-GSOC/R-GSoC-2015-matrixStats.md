@@ -4,7 +4,7 @@ Below is a project proposal for the [R Project's participation in the
 Google Summer of Code 2015](https://github.com/rstats-gsoc/gsoc2015).
 The application **deadline for students is on [March 27, 2015](https://github.com/rstats-gsoc/gsoc2015/wiki)**.
 
-_2015-03-03: Although this document is under development, don't
+_2015-03-05: Although this document is under development, don't
 hesitate to contact us (the mentors) already now if you're
 interested in participating in this GSoC project._
 
@@ -217,9 +217,11 @@ Examples of tasks, challenges and goals (some may be optional):
 
 ## Mentors
 
-Any interested students should get in touch with Henrik Bengtsson
-(<henrik.bengtsson@ucsf.edu>) or ??? as soon as possible so we can
-begin work on a more precise project proposal with specific goals and
+Any interested students should get in touch with
+Henrik Bengtsson (<henrik.bengtsson@ucsf.edu>) or 
+Héctor Corrada Bravo (<hcorrada@umiacs.umd.edu>)
+as soon as possible so we can begin work on a more precise project
+proposal with specific goals and
 [target completion dates](https://github.com/rstats-gsoc/gsoc2015/wiki).
 
 
@@ -263,7 +265,7 @@ for this project.
   
 * Hard: Begin work on the project.
 
-_2015-03-03: Please note that these tests may change as this project
+_2015-03-05: Please note that these tests may change as this project
 proposal is being finalized._
 
 
