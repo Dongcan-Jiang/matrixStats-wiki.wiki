@@ -41,14 +41,10 @@ packages ([R Studio CRAN logs]).
 
 The idea of this project is to extend the matrixStats package with mechanisms for calculating matrixStats summaries and statistics
 
-1. on a subset of data (e.g. rows or columns),
-2. grouped calculations on subsets, and
+1. on a subset of data (e.g. rows or columns), and
 2. chunked parallel processing.
 
-This will allow for further speed up with an even smaller memory
-footprint in use cases commonly seen by end users as well as package
-developers.  Support for subsetted calculations provides a natural
-framework for processing data in groups as well as in parallel.
+Efficient processing of data in subsets will boost the performance of some use cases commonly seen by end users as well as developers.  Furthermore, support for subsetted calculations provides a natural framework for processing data in parallel.
 
 The following proof-of-concept examples illustrate what the outcome of this
 project may be.
@@ -56,19 +52,17 @@ project may be.
 Calculations on a subset of rows and columns:
 
     y <- colVars(X, rows = -1:20, cols = 101:400)
-    ## length(y) == length(cols) == 300
 
-Grouped calculations by columns:
+Row summaries across groups of columns:
 
-    y <- colVars(X, rows = -1:20, cols = list(1:100, 101:400, 601:800))
-    ## length(y) == length(unlist(cols)) == 600
+    groups <- split(seq(along=factor), factor)
+    y <- sapply(groups, FUN=function(idxs) colVars(X, rows = -1:20, cols = idxs))
 
 Chunked parallel processing:
 
     cl <- parallel::makeForkCluster(nnodes = 4)
     matrixStats::useCluster(cl)
     y <- colVars(X)
-    ## length(y) == ncol(X)
 
 ## Details
 
@@ -135,10 +129,6 @@ e.g.
 
 Note that here subsetting is applied to two objects.
 
-### Grouped calculations
-
-FIXME: To add.
-
 ### Parallel processing
 
 The [parallel] package has been part of the core R distribution
@@ -182,6 +172,15 @@ immediate performance boost without the need for modifications/updates.
 
 Other parallel and distributed backends such as [BiocParallel] and
 [BatchJobs] may also be considered.
+
+
+### Summaries by groups
+Grouped calculations by columns:
+
+    y <- colVars(X, rows = -1:20, cols = list(1:100, 101:400, 601:800))
+    ## length(y) == length(unlist(cols)) == 600
+
+FIXME: To add.
 
 
 ## Tasks and challenges
