@@ -266,6 +266,11 @@ for this project.
    - Suggest improvements (other tasks or goals) that you think this project could gain from.
    - If you have developed your own R package that uses C/C++ code and that you are proud of, please share it with us.
 
+1. Easy: _Prototyping in R_
+   - Write an R function `rowVars_R()` that takes argument `cols` such that one can call:
+
+    y <- rowVars_R(X, cols = 101:400)
+
 2. Medium: _C programming_
    - Add [C-level support](https://github.com/HenrikBengtsson/matrixStats/blob/master/src/rowVars.c)
      for argument `center` to `colVars()` and `rowVars()`, because
