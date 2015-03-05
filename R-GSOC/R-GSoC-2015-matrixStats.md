@@ -60,8 +60,8 @@ Calculations on a subset of rows and columns:
 
 Grouped calculations by columns:
 
-    y <- colVars(X, rows = -1:20, cols = list(1:100, 101:400, 600:799))
-    ## length(y) == length(cols) == 3
+    y <- colVars(X, rows = -1:20, cols = list(1:100, 101:400, 601:800))
+    ## length(y) == length(unlist(cols)) == 600
 
 Chunked parallel processing:
 
