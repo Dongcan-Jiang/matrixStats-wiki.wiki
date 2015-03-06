@@ -110,7 +110,7 @@ afterward:
 	    colMins(X_S),
 	    colMins(X)[101:400],
 	    colMins(X[, 101:400]),
-	    apply=apply(X[, 101:400], MARGIN = 2L, FUN = min)
+            "apply()+min()"=apply(X[, 101:400], MARGIN = 2L, FUN = min)
 	)
     print(stats)
     Unit: microseconds
@@ -118,7 +118,7 @@ afterward:
               colMins(X_S)   335.3   347.6   429   406.5   419.8   684.4
        colMins(X)[101:400]  3540.4  3707.7  4006  3723.5  3794.1  6610.8
      colMins(X[, 101:400])  5822.0  6060.1  7453  6267.6  9121.8 12733.8
-                     apply 11914.3 14266.5 17614 15178.5 17035.9 92841.3
+             apply()+min() 11914.3 14266.5 17614 15178.5 17035.9 92841.3
 
 This shows that the potential speedup in this particular case is at
 least 10 times compared with current `colMins()` and about 40 times
