@@ -272,6 +272,7 @@ this project.
     y <- rowMins_R(X)
     y <- rowMins_R(X, cols = 6:8)
 </pre>
+   Demonstrate that the output is correct.
 
 3. Easy: _Miscellaneous_
    - If you have a idea on how to improve this project or matrixStats, we would love to hear about it.
