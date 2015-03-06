@@ -173,8 +173,8 @@ The latter, referred to as "implicit parallel process", would provide
 any existing code and packages already using matrixStats with an
 immediate performance boost without the need for modifications/updates.
 
-Other parallel and distributed backends such as [BiocParallel] and
-[BatchJobs] may also be considered.
+~~Other parallel and distributed backends such as [BiocParallel] and
+[BatchJobs] may also be considered.~~
 
 
 ### Summaries by groups
