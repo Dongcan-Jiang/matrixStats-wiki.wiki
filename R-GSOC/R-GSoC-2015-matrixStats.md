@@ -251,9 +251,9 @@ required or very highly recommended:
 ## Skill tests
 
 Students, please send us results (links) of the below tests.
-Doing more tests and more difficult tests makes you more likely 
-to be selected for this project.
-These tests also serves as means for you (and us) to get a feeling
+You are not required to do all tests, but doing more tests and more
+difficult tests makes you more likely to be selected for this project.
+Also, these tests also serves as means for you (and us) to get a feeling
 for whether this project is a good match for you.  The more of the
 tests that you understand and try to attack and even solve, the
 more confident you can be that you will be able to deliver on
