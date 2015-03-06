@@ -250,13 +250,14 @@ required or very highly recommended:
 
 ## Skill tests
 
-Students, please send us results (links) of the below tests.  
+Students, please send us results (links) of the below tests.
 Doing more tests and more difficult tests makes you more likely 
 to be selected for this project.
-These tests serves also as means for you (and us) to get a feeling
+These tests also serves as means for you (and us) to get a feeling
 for whether this project is a good match for you.  The more of the
-tests that understand and attack/solve, the more confident you can
-be that you will be able to deliver on this project.
+tests that you understand and try to attack and even solve, the
+more confident you can be that you will be able to deliver on
+this project.
 
 1. Easy: _Git and R package creation_  
    - Fork the [matrixStats repository](https://github.com/HenrikBengtsson/matrixStats) and
