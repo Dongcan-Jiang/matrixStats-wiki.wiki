@@ -288,10 +288,10 @@ this project.
 </pre>
 
 5. Medium/Hard: _C programming_
-   - Add [C-level support](https://github.com/HenrikBengtsson/matrixStats/blob/master/src/rowVars.c)
-     for argument `center` to `colVars()` and `rowVars()`, because
-     [currently](https://github.com/HenrikBengtsson/matrixStats/blob/master/R/rowVars.R#L55-L89)
-     the calculations are done in plain R whenever `center` is given.
+   - Add C-level support to `weightedVar(x, w)`, because
+     [currently](https://github.com/HenrikBengtsson/matrixStats/blob/master/R/weightedVar.R#L60-L140)
+     it calculates the weighted variance of vector `x` using plain. The `weightedMean()`[] function with its [high-level](https://github.com/HenrikBengtsson/matrixStats/blob/master/src/weightedMean.c) and [low-level](https://github.com/HenrikBengtsson/matrixStats/blob/master/src/weightedMean_TYPE-template.h) C functions could be useful to use as a template.
+
   
 6. Hard: Begin work on the project.
 
