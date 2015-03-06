@@ -143,15 +143,13 @@ data chunks in parallel, e.g.
     library('matrixStats')
     library('parallel')
     X <- matrix(rnorm(1e6), ncol = 1000, nrow = 1000)
-	y <- local({
-        cl <- makeForkCluster(nnodes = 4L)
-	    on.exit(stopCluster(cl))
-	    subsets <- splitIndices(ncol(X), ncl = 4L)
-	    y <- parLapply(cl, subsets, fun = function(cols) {
-	        matrixStats::colMins(X, cols = cols)
-        })
-        Reduce(c, y)
+    cl <- makeForkCluster(nnodes = 4L)
+    subsets <- splitIndices(ncol(X), ncl = 4L)
+    y <- parLapply(cl, subsets, fun = function(cols) {
+	matrixStats::colMins(X, cols = cols)
     })
+    y <- Reduce(c, y)
+    stopCluster(cl)
 
 The second goals of this project is to simplify this and allow for
 calls such as:
