@@ -211,7 +211,7 @@ Examples of tasks, challenges and goals (some may be optional):
 
 * Embrace bug reports and reproducible research.
 
-* Never be afraid to ask questions or propose alternative ideas/solutions - we all learn from asking questions and doing mistakes and behind every great idea is set of failed ideas.
+* Never be afraid to ask questions or propose alternative ideas/solutions - we all learn from asking questions and doing mistakes and behind every great idea there is a large number of failed ideas.
 
 * Pay attention to, and maybe even engage with, the ["official" efforts in R and Bioconductor](http://blog.revolutionanalytics.com/2015/02/the-hp-workshop-on-distributed-computing-in-r.html) on parallel and distributed processing in R.
 
