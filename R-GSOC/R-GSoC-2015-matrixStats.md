@@ -107,11 +107,11 @@ afterward:
     X <- matrix(rnorm(1e6), ncol = 1000, nrow = 1000)
     X_S <- X[, 101:400]  ## Emulate planned subsetting
     stats <- microbenchmark::microbenchmark(
-            colMins(X_S),
-            colMins(X)[101:400],
-            colMins(X[, 101:400]),
-            "apply()+min()"=apply(X[, 101:400], MARGIN = 2L, FUN = min)
-          )
+                 colMins(X_S),
+                 colMins(X)[101:400],
+                 colMins(X[, 101:400]),
+                 "apply()+min()"=apply(X[, 101:400], MARGIN = 2L, FUN = min)
+             )
     print(stats)
     Unit: microseconds
                       expr     min      lq  mean  median      uq     max
