@@ -132,6 +132,7 @@ e.g.
 
 Note that here subsetting is applied to two objects.
 
+
 ### Parallel processing
 
 The [parallel] package has been part of the core R distribution
@@ -170,19 +171,6 @@ processing is used or not, e.g.
 The latter, referred to as "implicit parallel process", would provide
 any existing code and packages already using matrixStats with an
 immediate performance boost without the need for modifications/updates.
-
-~~Other parallel and distributed backends such as [BiocParallel] and
-[BatchJobs] may also be considered.~~
-
-
-### Summaries by groups
-
-Finding the minimal value of each row across groups of columns:
-
-    colGroups <- list(A=1:100, B=101:400, C=601:800)
-    Y <- sapply(colGroups, FUN=function(idxs) rowMins(X, cols=idxs))
-
-FIXME: Add more.
 
 
 ## Tasks and challenges
@@ -289,7 +277,7 @@ be that you will be able to deliver on this project.
    - If you have developed your own R package that uses C/C++ code (or other related code) which you are proud of, please don't hesitate to share it with us.
 
 4. Medium: _R programming_
-   - Using your `rowMins_R()` function above, verify that you get correct results for: 
+   - Using your `rowMins_R()` function above, verify that you can find the row mins for each set of columns ("groups") of a matrix: 
 <pre>
      X <- matrix(1:50, nrow = 5, ncol = 10)
      factors <- as.factor(c(3,1,1,2,2,1,1,2,3,1))
