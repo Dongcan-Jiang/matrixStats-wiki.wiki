@@ -121,7 +121,7 @@ afterward:
                      apply 11914.3 14266.5 17614 15178.5 17035.9 92841.3
 
 This shows that the potential speedup in this particular case is at
-least 10 times compared with current `colMins()` and at least 40 times
+least 10 times compared with current `colMins()` and about 40 times
 compared with the traditional `apply() + min()` approach.  If these
 calculations are done 10,000s of times (e.g. across human gene expressions or in bootstrap analyses), then the overall processing time saved with the proposed methods will be substantial.
 
