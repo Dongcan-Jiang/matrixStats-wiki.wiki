@@ -200,26 +200,26 @@ Examples of tasks, challenges and goals (some may be optional):
   at the R level and the C level.  This needs to be done in a way such
   that overhead added is kept at a minimum also when subsetting is not
   performed. 
+
+* Write [unit tests](https://github.com/HenrikBengtsson/matrixStats/tree/master/tests) 
+  for common cases as well as corner cases (e.g. single-element
+  objects, missing values, and integer-overflow calculations).  Correctness of the calculations of matrixStats is critical for users.
   
 * Implement support for chunked parallel processing.  Overhead added
   should be kept at a minimum, also in the case when parallel
   processing is not used.
   
-* Consider how to handle early stopping and exceptions due to failed
-  parallel processing (e.g. timeouts).
-
 * Explore options for implementing the parallel support in native code
   in order to further minimize any overhead.
+
+* Consider how to handle early stopping and exceptions due to failed
+  parallel processing (e.g. timeouts).
 
 * Sometimes the overhead of parallel processing is greater than the
   gain, e.g. for small data objects.  Add size options/thresholds to
   control when parallel processing should be skipped.
   Explore the possibility to tune (estimate and set) these thresholds
   automatically for the R setup currently running.
-
-* Write [unit tests](https://github.com/HenrikBengtsson/matrixStats/tree/master/tests) 
-  for common cases as well as corner cases (e.g. single-element
-  objects, missing values, and integer-overflow calculations).
 
 * Write [benchmark reports](https://github.com/HenrikBengtsson/matrixStats/tree/master/inst/benchmarking).
 
