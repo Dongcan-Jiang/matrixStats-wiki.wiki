@@ -287,7 +287,7 @@ this project.
      Y <- sapply(groups, FUN=function(idxs) rowMins_R(X, cols=idxs))
 </pre>
 
-5. Medium: _C programming_
+5. Medium/Hard: _C programming_
    - Add [C-level support](https://github.com/HenrikBengtsson/matrixStats/blob/master/src/rowVars.c)
      for argument `center` to `colVars()` and `rowVars()`, because
      [currently](https://github.com/HenrikBengtsson/matrixStats/blob/master/R/rowVars.R#L55-L89)
