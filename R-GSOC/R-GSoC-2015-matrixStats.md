@@ -290,8 +290,8 @@ this project.
 5. Medium/Hard: _C programming_
    - Implement `weightedVar(x, w)` in C, because
      [currently](https://github.com/HenrikBengtsson/matrixStats/blob/master/R/weightedVar.R#L60-L140)
-     it calculates the weighted variance of vector `x` using plain R. 
-     You might find it helpful to use the [`weightedMean()`](https://github.com/HenrikBengtsson/matrixStats/blob/master/R/weightedMean.R) function, with its [high-level](https://github.com/HenrikBengtsson/matrixStats/blob/master/src/weightedMean.c) and [low-level](https://github.com/HenrikBengtsson/matrixStats/blob/master/src/weightedMean_TYPE-template.h) C functions, as a template and modify accordingly.
+     it calculates the weighted variance of vector `x` using plain R. Demonstrate its correctness.  
+     _Hint:_ You might find it helpful to use the [`weightedMean()`](https://github.com/HenrikBengtsson/matrixStats/blob/master/R/weightedMean.R) function, with its [high-level](https://github.com/HenrikBengtsson/matrixStats/blob/master/src/weightedMean.c) and [low-level](https://github.com/HenrikBengtsson/matrixStats/blob/master/src/weightedMean_TYPE-template.h) C functions, as a template and modify accordingly.
   
 6. Hard: Begin work on the project.
 
