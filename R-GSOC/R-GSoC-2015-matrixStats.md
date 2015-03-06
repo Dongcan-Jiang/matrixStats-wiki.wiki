@@ -229,7 +229,7 @@ Examples of tasks, challenges and goals (some may be optional):
 
 * Pay attention to, and maybe even engage with, the ["official" efforts in R and Bioconductor](http://blog.revolutionanalytics.com/2015/02/the-hp-workshop-on-distributed-computing-in-r.html) on parallel and distributed processing in R.
 
-* Have fun!
+* Learn new things and have fun!
 
 
 ## Mentors
