@@ -168,7 +168,7 @@ processing is used or not, e.g.
 	yc <- colMins(X)
 	yr <- rowMins(X)
 
-The latter, referred to as "implicit parallel process", would provide
+The latter, referred to as "implicit parallel processing", would provide
 any existing code and packages already using matrixStats with an
 immediate performance boost without the need for modifications/updates.
 
