@@ -43,7 +43,7 @@ The idea of this project is to extend the matrixStats package with mechanisms fo
 1. on a subset of data (e.g. rows or columns), and
 2. chunked parallel processing.
 
-Efficient processing of data in subsets will boost the performance of some use cases commonly seen by end users as well as developers.  Furthermore, support for subsetted calculations provides a natural framework for processing data in parallel.  Also, which one on the "skill tests" (at the end) illustrates, subsetted calculations are useful for calculating summaries across groups of rows or columns.
+Efficient processing of data in subsets will boost the performance of some use cases commonly seen by end users as well as developers.  Furthermore, support for subsetted calculations provides a natural framework for processing data in parallel.  As one of the below examples illustrate, subsetted calculations are useful for calculating summaries across groups of rows or columns.
 
 The following proof-of-concept examples illustrate what the outcome of this
 project may be.
