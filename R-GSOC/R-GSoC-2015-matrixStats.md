@@ -274,7 +274,7 @@ this project.
 </pre>
    Demonstrate that the output is correct.
 
-3. Easy: _Miscellaneous_
+3. Easy/Medium: _Miscellaneous_
    - If you have a idea on how to improve this project or matrixStats, we would love to hear about it.
    - If you have developed your own R package that uses C/C++ code (or other related code) which you are proud of, please don't hesitate to share it with us.
 
@@ -286,6 +286,7 @@ this project.
      groups <- split(seq(along=factor), factor)
      Y <- sapply(groups, FUN=function(idxs) rowMins_R(X, cols=idxs))
 </pre>
+Demonstrate its correctness.
 
 5. Medium/Hard: _C programming_
    - Implement `weightedVar(x, w)` in C, because
