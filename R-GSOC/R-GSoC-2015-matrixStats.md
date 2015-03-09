@@ -279,10 +279,11 @@ this project.
    - If you have developed your own R package that uses C/C++ code (or other related code) which you are proud of, please don't hesitate to share it with us.
 
 4. Medium: _C programming_
-   - Using the `inline` package add a prototype of your `rowMins_R()` function above, implemented in C.
+   - Using the `inline` package add a prototype of your `rowMins_R()`
+     function above, implemented in C, and name it `rowMins_C()`.
    
 5. Medium: _R programming_
-   - Using your `rowMins_R()` function above, verify that you can find the row mins for a set of column groups of a matrix (similar to one of the example in the 'Project ideas' section):
+   - Using your `rowMins_C()` (or `rowMins_R()`) function above, verify that you can find the row mins for a set of column groups of a matrix (similar to one of the example in the 'Project ideas' section):
 <pre>
      X <- matrix(1:50, nrow = 5, ncol = 10)
      factors <- as.factor(c(3,1,1,2,2,1,1,2,3,1))
