@@ -278,6 +278,9 @@ this project.
    - If you have a idea on how to improve this project or matrixStats, we would love to hear about it.
    - If you have developed your own R package that uses C/C++ code (or other related code) which you are proud of, please don't hesitate to share it with us.
 
+5. Medium: _C programming_
+   - Using the `inline` package add a prototype of your `rowMins_R()` function above, implemented in C.
+   
 4. Medium: _R programming_
    - Using your `rowMins_R()` function above, verify that you can find the row mins for a set of column groups of a matrix (similar to one of the example in the 'Project ideas' section):
 <pre>
