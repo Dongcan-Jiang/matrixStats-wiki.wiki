@@ -4,10 +4,6 @@ Below is a project proposal for the [R Project's participation in the
 Google Summer of Code 2015](https://github.com/rstats-gsoc/gsoc2015).
 The application **deadline for students is on [March 27, 2015](https://github.com/rstats-gsoc/gsoc2015/wiki)**.
 
-_2015-03-05: Although this document is under development, don't
-hesitate to contact us (the mentors) already now if you're
-interested in participating in this GSoC project._
-
 
 ## Background and related work
 The [matrixStats] package provides fast and memory-conservative
@@ -299,9 +295,6 @@ Demonstrate its correctness.
      _Hint:_ You might find it helpful to use the [`weightedMean()`](https://github.com/HenrikBengtsson/matrixStats/blob/master/R/weightedMean.R) function, with its [high-level](https://github.com/HenrikBengtsson/matrixStats/blob/master/src/weightedMean.c) and [low-level](https://github.com/HenrikBengtsson/matrixStats/blob/master/src/weightedMean_TYPE-template.h) C functions, as a template and modify accordingly.
   
 7. Hard: Begin work on the project.
-
-_2015-03-05: Please note that these tests may change as this project
-proposal is being finalized._
 
 
 [matrixStats]: http://cran.r-project.org/package=matrixStats
