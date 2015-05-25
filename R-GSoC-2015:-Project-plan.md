@@ -33,7 +33,7 @@ The project consists of two parts:
 ## Timeline
 
 * 2015-05-25: GSoC: Development begins.
-* 2015-05-25: Milestone T1: Add all Milestones to GitHub.
+* 2015-05-27: Milestone T1: Add all Milestones to GitHub.
 * 2015-05-28: Milestone T2: Continuous Integration using Travis CI.
 * 2015-05-29: Milestone T3: Code coverage using covr and Coveralls.
 
