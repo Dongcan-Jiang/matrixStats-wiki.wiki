@@ -1,4 +1,4 @@
-# Time plan
+# Project plan
 
 The project consists of two parts:
 
