@@ -17,14 +17,14 @@ The project consists of two parts:
 
 1. Milestone A1: Requirement specifications (subsetted computations)
 2. Milestone A2: Tests and R mockup implementation  (subsetted computations)
-3. Milestone A3: C implementation (subsetted computations)
+3. Milestone A3: C implementation and help pages (subsetted computations)
 4. Milestone A4: Package release (subsetted computations)
 
 ### Part B: Multi-core processing
 
 1. Milestone B1: Requirement specifications (multi-core processing)
 2. Milestone B2: Tests and R mockup implementation (multi-core processing)
-3. Milestone B3: C implementation (multi-core processing)
+3. Milestone B3: C implementation and help pages (multi-core processing)
 4. Milestone B4: Milestone B4: Package release (multi-core processing)
 
 
@@ -36,9 +36,9 @@ The project consists of two parts:
 * 2015-05-29: Milestone T3: Code coverage using covr and Coveralls.
 
 ### Part A: Subsetted computations
-* 2015-05-10: Milestone A1: Requirement specification  (subsetted computations).
+* 2015-05-10: Milestone A1: Requirement specification (subsetted computations).
 * 2015-05-xx: Milestone A2: Tests and R mockup implementation (subsetted computations).
-* 2015-06-xx: Milestone A3: C implementation (subsetted computations).
+* 2015-06-xx: Milestone A3: C implementation and help pages (subsetted computations).
 * 2015-06-29: Midterm evaluation code freeze.
 * 2015-07-03: GSoC: Midterm evaluation deadline.
 * 2015-07-05: Milestone A4: Package release (subsetted computations).
@@ -47,7 +47,7 @@ The project consists of two parts:
 * 2015-07-06: Part B of project starts.
 * 2015-07-xx: Milestone B1: Requirement specifications (multi-core processing).
 * 2015-07-xx: Milestone B2: Tests and R mockup implementation (multi-core processing).
-* 2015-08-xx: Milestone B3: C implementation (multi-core processing).
+* 2015-08-xx: Milestone B3: C implementation and help pages (multi-core processing).
 * 2015-08-24: Final evaluation code freeze.
 * 2015-08-28: GSoC: Final evaluation deadline.
 * 2015-08-30: Milestone B4: Package release (multi-core processing).
@@ -69,7 +69,7 @@ Each milestone has corresponding set of deliverables.
 
 Comment: See [.travis.yml](https://github.com/HenrikBengtsson/matrixStats/blob/develop/.travis.yml); should be work out-of-the-box.  Example output at https://travis-ci.org/HenrikBengtsson/matrixStats.
 
-#### Deliverable T3: Code coverage using covr and Coveralls.
+#### Deliverable T3: Code coverage using covr and Coveralls
 1. Run code coverage analysis using [covr] via [`make covr`](https://github.com/HenrikBengtsson/matrixStats/blob/develop/.make/Makefile). 
 2. Setup personal [Coveralls] account and connect to personal GitHub account.
 3. Push to GitHub to build and check package on Travis CI and finally coverage report to Coveralls.  Example output at https://coveralls.io/r/HenrikBengtsson/matrixStats.
@@ -77,16 +77,16 @@ Comment: See [.travis.yml](https://github.com/HenrikBengtsson/matrixStats/blob/d
 ### Part A: Subsetted computations
 Please submit all code deliverables as pull-requests to '[feature/subsetting]' branch of GitHub repository '[HenrikBengtsson/matrixStats]'.
 
-#### Deliverable A1: Requirement specification
+#### Deliverable A1: Requirement specification (subsetted computations)
 1. Google Document '[matrixStats: Subsetted Indexing]'.
 
-#### Deliverable A2: Tests and R mockup implementation
+#### Deliverable A2: Tests and R mockup implementation (subsetted computations)
 1. Fully functional mockup `R/*.R` implementation of subsetting for all functions.
 2. Test scripts in `tests/*.R` for above subsetting functions.
 3. All tests should pass.  Failed cases should be commented out and explained in comments.
 4. Package should build and pass `R CMD check --as-cran` with all OK.
 
-#### Deliverable A3:  C implementation
+#### Deliverable A3:  C implementation and help pages (subsetted computations)
 1. Fully functional `src/*.h` and `src/*.c` implementation of subsetting for all functions.
 2.  All tests should pass.  Failed cases should be commented out and explained in comments.
 4. Package should build and pass `R CMD check --as-cran` with all OK.
@@ -108,7 +108,7 @@ Please submit all code deliverables as pull-requests to '[feature/multicore]' br
 3. All tests should pass.  Failed cases should be commented out and explained in comments.
 4. Package should build and pass `R CMD check --as-cran` with all OK.
 
-#### Deliverable B3: C implementation (multi-core processing)
+#### Deliverable B3: C implementation and help pages (multi-core processing)
 1. Fully functional `src/*.h` and `src/*.c` implementation of subsetting for all functions.
 2.  All tests should pass.  Failed cases should be commented out and explained in comments.
 4. Package should build and pass `R CMD check --as-cran` with all OK.
