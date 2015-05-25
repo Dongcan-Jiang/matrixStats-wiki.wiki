@@ -68,16 +68,25 @@ Each milestone has corresponding set of deliverables.
 1. Setup [GitHub milestones] based on the milestones in Part A and Part B.
 2. Add @HenrikBengtsson and @hcorrada as GitHub collaborators (so they can edit milestones and labels).
 
+Comment: This will make project more efficient and easier to manage.
+
+
 #### Deliverable T2: Continuous Integration using Travis CI
 1. Setup personal [Travis CI] account and connect to personal GitHub account.
 2. Push to GitHub to build and check package on Travis CI.
 
 Comment: See [.travis.yml](https://github.com/HenrikBengtsson/matrixStats/blob/develop/.travis.yml); should be work out-of-the-box.  Example output at https://travis-ci.org/HenrikBengtsson/matrixStats.
 
+Comment: This will make automate testing saving lots of time.
+
+
 #### Deliverable T3: Code coverage using covr and Coveralls
 1. Run code coverage analysis using [covr] via [`make covr`](https://github.com/HenrikBengtsson/matrixStats/blob/develop/.make/Makefile). 
 2. Setup personal [Coveralls] account and connect to personal GitHub account.
 3. Push to GitHub to build and check package on Travis CI and finally coverage report to Coveralls.  Example output at https://coveralls.io/r/HenrikBengtsson/matrixStats.
+
+Comment: This will help us identify pieces of code that is not tested.
+
 
 ### Part A: Subsetted computations
 Please submit all code deliverables as pull-requests to '[feature/subsetting]' branch of GitHub repository '[HenrikBengtsson/matrixStats]'.
@@ -85,14 +94,22 @@ Please submit all code deliverables as pull-requests to '[feature/subsetting]' b
 #### Deliverable A1: Requirement specification (subsetted computations)
 1. Google Document '[matrixStats: Subsetted Indexing]'.
 
+Comment: This will help identify what tests to write.
+
 #### Deliverable A2: Tests and R mockup implementation (subsetted computations)
 1. Fully functional mockup `R/*.R` implementation of subsetting for all functions.
 2. Test scripts in `tests/*.R` for above subsetting functions.
 3. All tests should pass.  Failed cases should be commented out and explained in comments.
 4. Package should build and pass `R CMD check --as-cran` with all OK.
 
+Comment: This will allow us to run tests as soon as possible.  With CI (T2 + T3) we will have a contentiously overview of what works and whenever a bug is introduced it will be detected automatically and momentarily.
+
+
 #### Deliverable A3: Benchmark reports (subsetted computations)
-1. RSP benchmark reports (`inst/benchmarking/*_subset.md.rsp`) for all subsetted functions.
+1. RSP benchmark reports (`inst/benchmarking/*_subset.md.rsp`) for all subsetted functions, e.g. `fcn(x, rows=rows)` versus "manual approach" `fcn(x[rows,,drop=FALSE])`.
+
+Comment: This will help us quantify the improvement relative to the "manual" approach.  At the beginning the mockup (A2) and the manual approach should give similar benchmark results, but with the native implementation (A4) we should see improvements.
+
 
 #### Deliverable A4: C implementation and help pages (subsetted computations)
 1. Fully functional `src/*.h` and `src/*.c` implementation of subsetting for all functions.
@@ -105,6 +122,8 @@ HB will verify/do the following:
 
 1. Package should build and pass `R CMD check --as-cran` with all OK.
 2. Submit package to CRAN.
+
+Comment: Releasing package early has the advantage of getting community feedback sooner.
 
 
 ### Part B: Multi-core processing
