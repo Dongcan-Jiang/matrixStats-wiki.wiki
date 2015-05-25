@@ -1,4 +1,4 @@
-# R-GSoC 2015: Time plan
+# Time plan
 
 The project consists of two parts:
 
