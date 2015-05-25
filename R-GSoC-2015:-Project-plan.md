@@ -110,6 +110,8 @@ Comment: This will allow us to run tests as soon as possible.  With CI (T2 + T3)
 
 Comment: This will help us quantify the improvement relative to the "manual" approach.  At the beginning the mockup (A2) and the manual approach should give similar benchmark results, but with the native implementation (A4) we should see improvements.
 
+Comment: The style of benchmark report [already proposed](https://github.com/Dongcan-Jiang/matrixStats/blob/gsoc-subset/inst/benchmarking/colRowCounts_subset.md.rsp) is good enough.  Later we might extend it with a wider range of subsetting, e.g. 5%, 25%, 50%, 75%, 95%.
+
 
 #### Deliverable A4: C implementation and help pages (subsetted computations)
 1. Fully functional `src/*.h` and `src/*.c` implementation of subsetting for all functions.
