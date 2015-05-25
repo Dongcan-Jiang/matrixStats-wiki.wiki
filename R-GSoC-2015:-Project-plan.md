@@ -39,8 +39,8 @@ The project consists of two parts:
 
 ### Part A: Subsetted computations
 * 2015-05-10: Milestone A1: Requirement specification (subsetted computations).
-* 2015-06-??: Milestone A2: Tests and R mockup implementation (subsetted computations).
-* 2015-06-??: Milestone A3: Benchmark reports (subsetted computations)
+* 2015-06-04: Milestone A2: Tests and R mockup implementation (subsetted computations).
+* 2015-06-10: Milestone A3: Benchmark reports (subsetted computations)
 * 2015-06-24: Milestone A4: C implementation and help pages (subsetted computations).
 * 2015-06-29: Midterm evaluation code freeze.
 * 2015-07-03: GSoC: Midterm evaluation deadline.
@@ -48,10 +48,10 @@ The project consists of two parts:
 
 ### Part B: Multi-core processing
 * 2015-07-06: Part B of project starts.
-* 2015-07-13: Milestone B1: Requirement specifications (multi-core processing).
-* 2015-07-??: Milestone B2: Tests and R mockup implementation (multi-core processing).
-* 2015-06-??: Milestone B3: Benchmark reports (subsetted computations)
-* 2015-08-??: Milestone B4: C implementation and help pages (multi-core processing).
+* 2015-07-10: Milestone B1: Requirement specifications (multi-core processing).
+* 2015-07-17: Milestone B2: Tests and R mockup implementation (multi-core processing).
+* 2015-07-24: Milestone B3: Benchmark reports (multi-core processing).
+* 2015-08-14: Milestone B4: C implementation and help pages (multi-core processing).
 * 2015-08-17: A week of cleanup, tweaks, bug fixes and documentation.
 * 2015-08-24: Final evaluation code freeze.
 * 2015-08-28: GSoC: Final evaluation deadline.
