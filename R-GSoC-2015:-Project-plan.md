@@ -61,7 +61,7 @@ Each milestone has corresponding set of deliverables.
 ### Part T: Tools
 #### Deliverable T1: All milestones on GitHub
 1. Setup [GitHub milestones] based on the milestones in Part A and Part B.
-2. Add @HenrikBengtsson and @hcorrada as GitHub collaborators (so we can edit milestones and labels).
+2. Add @HenrikBengtsson and @hcorrada as GitHub collaborators (so they can edit milestones and labels).
 
 #### Deliverable T2: Continuous Integration using Travis CI
 1. Setup personal [Travis CI] account and connect to personal GitHub account.
