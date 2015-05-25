@@ -16,16 +16,18 @@ The project consists of two parts:
 ### Part A: Subsetted computations
 
 1. Milestone A1: Requirement specifications (subsetted computations)
-2. Milestone A2: Tests and R mockup implementation  (subsetted computations)
-3. Milestone A3: C implementation and help pages (subsetted computations)
-4. Milestone A4: Package release (subsetted computations)
+2. Milestone A2: Tests and R mockup implementation (subsetted computations)
+3. Milestone A3: Benchmark reports (subsetted computations)
+4. Milestone A4: C implementation and help pages (subsetted computations)
+5. Milestone A5: Package release (subsetted computations)
 
 ### Part B: Multi-core processing
 
 1. Milestone B1: Requirement specifications (multi-core processing)
 2. Milestone B2: Tests and R mockup implementation (multi-core processing)
-3. Milestone B3: C implementation and help pages (multi-core processing)
-4. Milestone B4: Milestone B4: Package release (multi-core processing)
+3. Milestone B3: Benchmark reports (multi-core processing)
+4. Milestone B4: C implementation and help pages (multi-core processing)
+5. Milestone B5: Milestone B4: Package release (multi-core processing)
 
 
 ## Timeline
@@ -37,21 +39,23 @@ The project consists of two parts:
 
 ### Part A: Subsetted computations
 * 2015-05-10: Milestone A1: Requirement specification (subsetted computations).
-* 2015-06-08: Milestone A2: Tests and R mockup implementation (subsetted computations).
-* 2015-06-24: Milestone A3: C implementation and help pages (subsetted computations).
+* 2015-06-??: Milestone A2: Tests and R mockup implementation (subsetted computations).
+* 2015-06-??: Milestone A3: Benchmark reports (subsetted computations)
+* 2015-06-24: Milestone A4: C implementation and help pages (subsetted computations).
 * 2015-06-29: Midterm evaluation code freeze.
 * 2015-07-03: GSoC: Midterm evaluation deadline.
-* 2015-07-05: Milestone A4: Package release (subsetted computations).
+* 2015-07-05: Milestone A5: Package release (subsetted computations).
 
 ### Part B: Multi-core processing
 * 2015-07-06: Part B of project starts.
 * 2015-07-13: Milestone B1: Requirement specifications (multi-core processing).
-* 2015-07-22: Milestone B2: Tests and R mockup implementation (multi-core processing).
-* 2015-08-12: Milestone B3: C implementation and help pages (multi-core processing).
+* 2015-07-??: Milestone B2: Tests and R mockup implementation (multi-core processing).
+* 2015-06-??: Milestone B3: Benchmark reports (subsetted computations)
+* 2015-08-??: Milestone B4: C implementation and help pages (multi-core processing).
 * 2015-08-17: A week of cleanup, tweaks, bug fixes and documentation.
 * 2015-08-24: Final evaluation code freeze.
 * 2015-08-28: GSoC: Final evaluation deadline.
-* 2015-08-30: Milestone B4: Package release (multi-core processing).
+* 2015-08-30: Milestone B5: Package release (multi-core processing).
 
 Footnote: (*) Google Summer of Code has some [formal GSoC deadlines] which are labelled as 'GSoC' above.
 
@@ -87,13 +91,16 @@ Please submit all code deliverables as pull-requests to '[feature/subsetting]' b
 3. All tests should pass.  Failed cases should be commented out and explained in comments.
 4. Package should build and pass `R CMD check --as-cran` with all OK.
 
-#### Deliverable A3:  C implementation and help pages (subsetted computations)
+#### Deliverable A3: Benchmark reports (subsetted computations)
+1. RSP benchmark reports (`inst/benchmarking/*_subset.md.rsp`) for all subsetted functions.
+
+#### Deliverable A4: C implementation and help pages (subsetted computations)
 1. Fully functional `src/*.h` and `src/*.c` implementation of subsetting for all functions.
 2. All tests should pass.  Failed cases should be commented out and explained in comments.
 3. All functions should have subsetting documented.
 4. Package should build and pass `R CMD check --as-cran` with all OK.
 
-#### Deliverable A4:  Package release (subsetted computations)
+#### Deliverable A5:  Package release (subsetted computations)
 HB will verify/do the following:
 
 1. Package should build and pass `R CMD check --as-cran` with all OK.
@@ -112,13 +119,16 @@ Please submit all code deliverables as pull-requests to '[feature/multicore]' br
 3. All tests should pass.  Failed cases should be commented out and explained in comments.
 4. Package should build and pass `R CMD check --as-cran` with all OK.
 
-#### Deliverable B3: C implementation and help pages (multi-core processing)
+#### Deliverable B3: Benchmark reports (multi-core processing)
+1. RSP benchmark reports (`inst/benchmarking/*_multicore.md.rsp`) for all functions (whole matrices only; no subsetting needed)
+
+#### Deliverable B4: C implementation and help pages (multi-core processing)
 1. Fully functional `src/*.h` and `src/*.c` implementation of subsetting for all functions.
 2.  All tests should pass.  Failed cases should be commented out and explained in comments.
 3. All functions should have subsetting documented.
 4. Package should build and pass `R CMD check --as-cran` with all OK.
 
-#### Deliverable B4: Package release (multi-core processing)
+#### Deliverable B5: Package release (multi-core processing)
 HB will verify/do the following:
 
 1. Package should build and pass `R CMD check --as-cran` with all OK.
