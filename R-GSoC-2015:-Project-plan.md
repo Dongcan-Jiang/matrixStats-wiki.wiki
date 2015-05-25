@@ -39,9 +39,10 @@ The project consists of two parts:
 
 ### Part A: Subsetted computations
 * 2015-05-10: Milestone A1: Requirement specification (subsetted computations).
-* 2015-06-04: Milestone A2: Tests and R mockup implementation (subsetted computations).
-* 2015-06-10: Milestone A3: Benchmark reports (subsetted computations)
-* 2015-06-24: Milestone A4: C implementation and help pages (subsetted computations).
+* 2015-06-01: Milestone A2: Tests and R mockup implementation (subsetted computations).
+* 2015-06-05: Milestone A3: Benchmark reports (subsetted computations)
+* 2015-06-18: Milestone A4: C implementation and help pages (subsetted computations).
+* 2015-06-22 -- 2015-07-05: DJ has exams.
 * 2015-06-29: Midterm evaluation code freeze.
 * 2015-07-03: GSoC: Midterm evaluation deadline.
 * 2015-07-05: Milestone A5: Package release (subsetted computations).
