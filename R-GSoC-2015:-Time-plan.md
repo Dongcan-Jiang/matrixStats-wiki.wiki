@@ -1,0 +1,129 @@
+# R-GSoC 2015: Time plan
+
+The project consists of two parts:
+
+* Part A: Subsetted computations
+* Part B: Multi-core processing
+
+## Milestones
+
+### Tools
+1. Milestone T1: All Milestones on GitHub.
+2. Milestone T2: Continuous Integration using Travis CI.
+3. Milestone T3: Code coverage using covr and Coveralls.
+
+
+### Part A: Subsetted computations
+
+1. Milestone A1: Requirement specifications (subsetted computations)
+2. Milestone A2: Tests and R mockup implementation  (subsetted computations)
+3. Milestone A3: C implementation (subsetted computations)
+4. Milestone A4: Package release (subsetted computations)
+
+### Part B: Multi-core processing
+
+1. Milestone B1: Requirement specifications (multi-core processing)
+2. Milestone B2: Tests and R mockup implementation (multi-core processing)
+3. Milestone B3: C implementation (multi-core processing)
+4. Milestone B4: Milestone B4: Package release (multi-core processing)
+
+
+## Timeline
+
+* 2015-05-25: GSoC: Development begins.
+* 2015-05-25: Milestone T1: Add all Milestones to GitHub.
+* 2015-05-28: Milestone T2: Continuous Integration using Travis CI.
+* 2015-05-29: Milestone T3: Code coverage using covr and Coveralls.
+
+### Part A: Subsetted computations
+* 2015-05-10: Milestone A1: Requirement specification  (subsetted computations).
+* 2015-05-xx: Milestone A3: Tests and R mockup implementation (subsetted computations).
+* 2015-06-xx: Milestone A4: C implementation (subsetted computations).
+* 2015-06-29: Midterm evaluation code freeze.
+* 2015-07-03: GSoC: Midterm evaluation deadline.
+* 2015-07-05: Milestone A5: Package release (subsetted computations).
+
+### Part B: Multi-core processing
+* 2015-07-06: Part B of project starts.
+* 2015-07-xx: Milestone B1: Requirement specifications (multi-core processing).
+* 2015-07-xx: Milestone B2: Tests and R mockup implementation (multi-core processing).
+* 2015-08-xx: Milestone B3: C implementation (multi-core processing).
+* 2015-08-24: Final evaluation code freeze.
+* 2015-08-28: GSoC: Final evaluation deadline.
+* 2015-08-30: Milestone B4: Package release (multi-core processing).
+
+Footnote: (*) Google Summer of Code has some [formal GSoC deadlines] which are labelled as 'GSoC' above.
+
+
+## Deliverables
+Each milestone has corresponding set of deliverables.
+
+### Part T: Tools
+#### Deliverable T1: All milestones on GitHub
+1. Setup [GitHub milestones] based on the milestones in Part A and Part B.
+2. Add @HenrikBengtsson and @hcorrada as GitHub collaborators (so we can edit milestones and labels).
+
+#### Deliverable T2: Continuous Integration using Travis CI
+1. Setup personal [Travis CI] account and connect to personal GitHub account.
+2. Push to GitHub to build and check package on Travis CI.
+
+Comment: See [.travis.yml](https://github.com/HenrikBengtsson/matrixStats/blob/develop/.travis.yml); should be work out-of-the-box.  Example output at https://travis-ci.org/HenrikBengtsson/matrixStats.
+
+#### Deliverable T3: Code coverage using covr and Coveralls.
+1. Run code coverage analysis using [covr] via `make covr`. 
+2. Setup personal [Coveralls] account and connect to personal GitHub account.
+3. Push to GitHub to build and check package on Travis CI and finally coverage report to Coveralls.  Example output at https://coveralls.io/r/HenrikBengtsson/matrixStats.
+
+### Part A: Subsetted computations
+Please submit all code deliverables as pull-requests to '[feature/subsetting]' branch of GitHub repository '[HenrikBengtsson/matrixStats]'.
+
+#### Deliverable A1: Requirement specification
+1. Google Document '[matrixStats: Subsetted Indexing]'.
+
+#### Deliverable A2: Tests and R mockup implementation
+1. Fully functional mockup `R/*.R` implementation of subsetting for all functions.
+2. Test scripts in `tests/*.R` for above subsetting functions.
+3. All tests should pass.  Failed cases should be commented out and explained in comments.
+4. Package should build and pass `R CMD check --as-cran` with all OK.
+
+#### Deliverable A3:  C implementation
+1. Fully functional `src/*.h` and `src/*.c` implementation of subsetting for all functions.
+2.  All tests should pass.  Failed cases should be commented out and explained in comments.
+4. Package should build and pass `R CMD check --as-cran` with all OK.
+
+#### Deliverable A4:  Package release (subsetted computations)
+1. Package should build and pass `R CMD check --as-cran` with all OK.
+2. Submit package to CRAN.
+
+
+### Part B: Multi-core processing
+Please submit all code deliverables as pull-requests to '[feature/multicore]' branch of GitHub repository '[HenrikBengtsson/matrixStats]'.
+
+#### Deliverable B1: Requirement specifications (multi-core processing)
+1. Google Document 'matrixStats: Multi-core processing'.
+
+#### Deliverable B2: Tests and R mockup implementation (multi-core processing)
+1. Fully functional mockup `R/*.R` implementation of subsetting for all functions.
+2. Test scripts in `tests/*.R` for above subsetting functions.
+3. All tests should pass.  Failed cases should be commented out and explained in comments.
+4. Package should build and pass `R CMD check --as-cran` with all OK.
+
+#### Deliverable B3: C implementation (multi-core processing)
+1. Fully functional `src/*.h` and `src/*.c` implementation of subsetting for all functions.
+2.  All tests should pass.  Failed cases should be commented out and explained in comments.
+4. Package should build and pass `R CMD check --as-cran` with all OK.
+
+#### Deliverable B4: Package release (multi-core processing)
+1. Package should build and pass `R CMD check --as-cran` with all OK.
+2. Submit package to CRAN.
+
+
+
+[formal GSoC deadlines]: http://www.google-melange.com/gsoc/document/show/gsoc_program/google/gsoc2015/help_page
+[GitHub milestones]: https://guides.github.com/features/issues/#filtering
+[matrixStats: Subsetted Indexing]: https://goo.gl/AQf4F2
+[feature/subsetting]: https://github.com/HenrikBengtsson/matrixStats/tree/feature/subsetting
+[HenrikBengtsson/matrixStats]: https://github.com/HenrikBengtsson/matrixStats
+[covr]: http://cran.r-project.org/package=covr
+[Coveralls]: http://coveralls.io
+[Travis CI]: http://travis-ci.org
