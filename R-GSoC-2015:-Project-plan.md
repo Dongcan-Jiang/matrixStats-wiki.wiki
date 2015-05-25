@@ -95,6 +95,7 @@ Please submit all code deliverables as pull-requests to '[feature/subsetting]' b
 
 #### Deliverable A4:  Package release (subsetted computations)
 HB will verify/do the following:
+
 1. Package should build and pass `R CMD check --as-cran` with all OK.
 2. Submit package to CRAN.
 
@@ -119,6 +120,7 @@ Please submit all code deliverables as pull-requests to '[feature/multicore]' br
 
 #### Deliverable B4: Package release (multi-core processing)
 HB will verify/do the following:
+
 1. Package should build and pass `R CMD check --as-cran` with all OK.
 2. Submit package to CRAN.
 
