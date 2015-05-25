@@ -70,7 +70,7 @@ Each milestone has corresponding set of deliverables.
 Comment: See [.travis.yml](https://github.com/HenrikBengtsson/matrixStats/blob/develop/.travis.yml); should be work out-of-the-box.  Example output at https://travis-ci.org/HenrikBengtsson/matrixStats.
 
 #### Deliverable T3: Code coverage using covr and Coveralls.
-1. Run code coverage analysis using [covr] via `make covr`. 
+1. Run code coverage analysis using [covr] via [`make covr`](https://github.com/HenrikBengtsson/matrixStats/blob/develop/.make/Makefile). 
 2. Setup personal [Coveralls] account and connect to personal GitHub account.
 3. Push to GitHub to build and check package on Travis CI and finally coverage report to Coveralls.  Example output at https://coveralls.io/r/HenrikBengtsson/matrixStats.
 
