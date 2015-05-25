@@ -48,7 +48,7 @@ The project consists of two parts:
 * 2015-07-13: Milestone B1: Requirement specifications (multi-core processing).
 * 2015-07-22: Milestone B2: Tests and R mockup implementation (multi-core processing).
 * 2015-08-12: Milestone B3: C implementation and help pages (multi-core processing).
-* 2015-08-17: A week of cleanup, tweaks and documentation.
+* 2015-08-17: A week of cleanup, tweaks, bug fixes and documentation.
 * 2015-08-24: Final evaluation code freeze.
 * 2015-08-28: GSoC: Final evaluation deadline.
 * 2015-08-30: Milestone B4: Package release (multi-core processing).
