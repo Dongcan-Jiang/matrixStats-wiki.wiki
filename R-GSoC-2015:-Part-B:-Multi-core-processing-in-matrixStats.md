@@ -1,1 +1,1 @@
-# R GSoC 2015: Part B: Multi-core processing in matrixStats
+# Multi-core processing in matrixStats
