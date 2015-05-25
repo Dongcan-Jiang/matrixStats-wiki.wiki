@@ -37,11 +37,11 @@ The project consists of two parts:
 
 ### Part A: Subsetted computations
 * 2015-05-10: Milestone A1: Requirement specification  (subsetted computations).
-* 2015-05-xx: Milestone A3: Tests and R mockup implementation (subsetted computations).
-* 2015-06-xx: Milestone A4: C implementation (subsetted computations).
+* 2015-05-xx: Milestone A2: Tests and R mockup implementation (subsetted computations).
+* 2015-06-xx: Milestone A3: C implementation (subsetted computations).
 * 2015-06-29: Midterm evaluation code freeze.
 * 2015-07-03: GSoC: Midterm evaluation deadline.
-* 2015-07-05: Milestone A5: Package release (subsetted computations).
+* 2015-07-05: Milestone A4: Package release (subsetted computations).
 
 ### Part B: Multi-core processing
 * 2015-07-06: Part B of project starts.
