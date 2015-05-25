@@ -88,7 +88,8 @@ Please submit all code deliverables as pull-requests to '[feature/subsetting]' b
 
 #### Deliverable A3:  C implementation and help pages (subsetted computations)
 1. Fully functional `src/*.h` and `src/*.c` implementation of subsetting for all functions.
-2.  All tests should pass.  Failed cases should be commented out and explained in comments.
+2. All tests should pass.  Failed cases should be commented out and explained in comments.
+3. All functions should have subsetting documented.
 4. Package should build and pass `R CMD check --as-cran` with all OK.
 
 #### Deliverable A4:  Package release (subsetted computations)
@@ -111,6 +112,7 @@ Please submit all code deliverables as pull-requests to '[feature/multicore]' br
 #### Deliverable B3: C implementation and help pages (multi-core processing)
 1. Fully functional `src/*.h` and `src/*.c` implementation of subsetting for all functions.
 2.  All tests should pass.  Failed cases should be commented out and explained in comments.
+3. All functions should have subsetting documented.
 4. Package should build and pass `R CMD check --as-cran` with all OK.
 
 #### Deliverable B4: Package release (multi-core processing)
