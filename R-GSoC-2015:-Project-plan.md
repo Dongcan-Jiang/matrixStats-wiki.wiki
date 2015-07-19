@@ -99,7 +99,7 @@ Comment: This will help identify what tests to write.
 
 #### Deliverable A2: Tests and R mockup implementation (subsetted computations)
 1. Fully functional mockup `R/*.R` implementation of subsetting for all functions.
-2. Test scripts in `tests/*.R` for above subsetting functions.
+2. Test scripts in `tests/*_subset.R` for above subsetting functions.
 3. All tests should pass.  Failed cases should be commented out and explained in comments.
 4. Package should build and pass `R CMD check --as-cran` with all OK.
 
@@ -136,18 +136,18 @@ Please submit all code deliverables as pull-requests to '[feature/multicore]' br
 1. Google Document 'matrixStats: Multi-core processing'.
 
 #### Deliverable B2: Tests and R mockup implementation (multi-core processing)
-1. Fully functional mockup `R/*.R` implementation of subsetting for all functions.
-2. Test scripts in `tests/*.R` for above subsetting functions.
+1. Fully functional mockup `R/*.R` implementation of multicore processing for all functions.
+2. Test scripts in `tests/*_parallel.R` for above multicore processing functions.
 3. All tests should pass.  Failed cases should be commented out and explained in comments.
 4. Package should build and pass `R CMD check --as-cran` with all OK.
 
 #### Deliverable B3: Benchmark reports (multi-core processing)
-1. RSP benchmark reports (`inst/benchmarking/*_multicore.md.rsp`) for all functions (whole matrices only; no subsetting needed)
+1. RSP benchmark reports (`inst/benchmarking/*_parallel.md.rsp`) for all functions (whole matrices only; no subsetting needed)
 
 #### Deliverable B4: C implementation and help pages (multi-core processing)
-1. Fully functional `src/*.h` and `src/*.c` implementation of subsetting for all functions.
+1. Fully functional `src/*.h` and `src/*.c` implementation of multicore processing for all (relevant) functions.
 2.  All tests should pass.  Failed cases should be commented out and explained in comments.
-3. All functions should have subsetting documented.
+3. All functions should have multicore processing documented.
 4. Package should build and pass `R CMD check --as-cran` with all OK.
 
 #### Deliverable B5: Package release (multi-core processing)
