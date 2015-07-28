@@ -65,16 +65,16 @@ This report benchmark the performance of colMedians() and rowMedians() against a
 ```r
 > X <- data[["10x10"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   656647 35.1    1168576  62.5  1168576  62.5
-Vcells 12135116 92.6   35610798 271.7 68120027 519.8
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 621546 33.2    1168576 62.5  1168576  62.5
+Vcells 953975  7.3    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colMedians = colMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 2L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   654509 35.0    1168576  62.5  1168576  62.5
-Vcells 12128708 92.6   35610798 271.7 68120027 519.8
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 620209 33.2    1168576 62.5  1168576  62.5
+Vcells 950398  7.3    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowMedians = rowMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 1L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 ```
@@ -83,30 +83,30 @@ _Table: Benchmarking of colMedians() and apply+median() on integer+10x10 data. T
 
 
 
-|expr         |    min|     lq|   mean| median|     uq|    max|
-|:------------|------:|------:|------:|------:|------:|------:|
-|colMedians   | 0.0081| 0.0154| 0.0370| 0.0212| 0.0447| 0.8034|
-|apply+median | 0.4823| 0.5386| 0.7707| 0.7634| 0.8240| 3.2590|
+|   |expr         |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colMedians   | 0.006984| 0.0078645| 0.0102557| 0.0112040| 0.0118055| 0.044047|
+|2  |apply+median | 0.243853| 0.2489140| 0.2528807| 0.2510345| 0.2532420| 0.324372|
 
 
-|expr         |   min|    lq|  mean| median|    uq|   max|
-|:------------|-----:|-----:|-----:|------:|-----:|-----:|
-|colMedians   |  1.00|  1.00|  1.00|   1.00|  1.00| 1.000|
-|apply+median | 59.66| 34.97| 20.81|  36.05| 18.45| 4.056|
+|   |expr         |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colMedians   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000| 1.000000|
+|2  |apply+median | 34.91595| 31.65033| 24.65753| 22.40579| 21.45119| 7.364225|
 _Table: Benchmarking of rowMedians() and apply+median() on integer+10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr         |    min|     lq|   mean| median|     uq|    max|
-|:------------|------:|------:|------:|------:|------:|------:|
-|rowMedians   | 0.0085| 0.0108| 0.0222| 0.0183| 0.0264| 0.0708|
-|apply+median | 0.4862| 0.5018| 0.6106| 0.5216| 0.7383| 1.1772|
+|   |expr         |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowMedians   | 0.007274| 0.0080950| 0.0105920| 0.0097395| 0.0122335| 0.040311|
+|2  |apply+median | 0.242356| 0.2492285| 0.2546413| 0.2513435| 0.2574925| 0.329088|
 
 
-|expr         |  min|    lq|  mean| median| uq|   max|
-|:------------|----:|-----:|-----:|------:|--:|-----:|
-|rowMedians   |  1.0|  1.00|  1.00|   1.00|  1|  1.00|
-|apply+median | 57.4| 46.55| 27.48|  28.52| 28| 16.62|
+|   |expr         |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowMedians   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000| 1.000000|
+|2  |apply+median | 33.31812| 30.78796| 24.04091| 25.80661| 21.04815| 8.163727|
 _Figure: Benchmarking of colMedians() and apply+median() on integer+10x10 data  as well as rowMedians() and apply+median() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMedians,integer,10x10,benchmark.png)
@@ -115,16 +115,16 @@ _Table: Benchmarking of colMedians() and rowMedians() on integer+10x10 data (ori
 
 
 
-|   |expr       |   min|    lq|  mean| median|    uq|    max|
-|:--|:----------|-----:|-----:|-----:|------:|-----:|------:|
-|2  |rowMedians | 8.470| 10.78| 22.22|  18.29| 26.37|  70.83|
-|1  |colMedians | 8.085| 15.40| 37.03|  21.17| 44.66| 803.40|
+|   |expr       |   min|     lq|     mean|  median|      uq|    max|
+|:--|:----------|-----:|------:|--------:|-------:|-------:|------:|
+|2  |rowMedians | 7.274| 8.0950| 10.59200|  9.7395| 12.2335| 40.311|
+|1  |colMedians | 6.984| 7.8645| 10.25572| 11.2040| 11.8055| 44.047|
 
 
-|   |expr       |    min|    lq|  mean| median|    uq|   max|
-|:--|:----------|------:|-----:|-----:|------:|-----:|-----:|
-|2  |rowMedians | 1.0000| 1.000| 1.000|  1.000| 1.000|  1.00|
-|1  |colMedians | 0.9545| 1.429| 1.667|  1.158| 1.693| 11.34|
+|   |expr       |      min|        lq|      mean|   median|        uq|      max|
+|:--|:----------|--------:|---------:|---------:|--------:|---------:|--------:|
+|2  |rowMedians | 1.000000| 1.0000000| 1.0000000| 1.000000| 1.0000000| 1.000000|
+|1  |colMedians | 0.960132| 0.9715256| 0.9682515| 1.150367| 0.9650141| 1.092679|
 _Figure: Benchmarking of colMedians() and rowMedians() on integer+10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMedians_vs_rowMedians,integer,10x10,benchmark.png)
@@ -135,16 +135,16 @@ _Figure: Benchmarking of colMedians() and rowMedians() on integer+10x10 data (or
 ```r
 > X <- data[["100x100"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   654570 35.0    1168576  62.5  1168576  62.5
-Vcells 12129737 92.6   35610798 271.7 68120027 519.8
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 620272 33.2    1168576 62.5  1168576  62.5
+Vcells 951429  7.3    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colMedians = colMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 2L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   654564 35.0    1168576  62.5  1168576  62.5
-Vcells 12134780 92.6   35610798 271.7 68120027 519.8
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 620266 33.2    1168576 62.5  1168576  62.5
+Vcells 956472  7.3    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowMedians = rowMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 1L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 ```
@@ -153,30 +153,30 @@ _Table: Benchmarking of colMedians() and apply+median() on integer+100x100 data.
 
 
 
-|expr         |    min|     lq|  mean| median|     uq|    max|
-|:------------|------:|------:|-----:|------:|------:|------:|
-|colMedians   | 0.1736| 0.2156| 0.254| 0.2575| 0.2741|  1.206|
-|apply+median | 5.1330| 7.7029| 8.683| 7.9037| 8.2165| 41.385|
+|   |expr         |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colMedians   | 0.170513| 0.1746965| 0.1815938| 0.1804245| 0.1854305| 0.224972|
+|2  |apply+median | 2.641507| 2.6776710| 2.8083273| 2.7172525| 2.7738540| 4.924379|
 
 
-|expr         |   min|    lq|  mean| median|    uq|  max|
-|:------------|-----:|-----:|-----:|------:|-----:|----:|
-|colMedians   |  1.00|  1.00|  1.00|   1.00|  1.00|  1.0|
-|apply+median | 29.57| 35.73| 34.19|  30.69| 29.98| 34.3|
+|   |expr         |      min|       lq|     mean|   median|     uq|      max|
+|:--|:------------|--------:|--------:|--------:|--------:|------:|--------:|
+|1  |colMedians   |  1.00000|  1.00000|  1.00000|  1.00000|  1.000|  1.00000|
+|2  |apply+median | 15.49153| 15.32756| 15.46488| 15.06033| 14.959| 21.88885|
 _Table: Benchmarking of rowMedians() and apply+median() on integer+100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr         |    min|     lq|  mean| median|     uq|     max|
-|:------------|------:|------:|-----:|------:|------:|-------:|
-|rowMedians   | 0.1959| 0.2048| 0.260| 0.2625| 0.2983|  0.4415|
-|apply+median | 6.1620| 7.9982| 9.009| 8.5262| 8.9633| 22.8178|
+|   |expr         |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowMedians   | 0.170243| 0.1746915| 0.1865039| 0.1842435| 0.1981735| 0.222342|
+|2  |apply+median | 2.633444| 2.6790955| 2.9077144| 2.7520545| 2.9163285| 7.385667|
 
 
-|expr         |   min|    lq|  mean| median|    uq|   max|
-|:------------|-----:|-----:|-----:|------:|-----:|-----:|
-|rowMedians   |  1.00|  1.00|  1.00|   1.00|  1.00|  1.00|
-|apply+median | 31.45| 39.05| 34.65|  32.48| 30.04| 51.68|
+|   |expr         |      min|       lq|     mean|   median|       uq|     max|
+|:--|:------------|--------:|--------:|--------:|--------:|--------:|-------:|
+|1  |rowMedians   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.0000|
+|2  |apply+median | 15.46874| 15.33615| 15.59064| 14.93705| 14.71604| 33.2176|
 _Figure: Benchmarking of colMedians() and apply+median() on integer+100x100 data  as well as rowMedians() and apply+median() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMedians,integer,100x100,benchmark.png)
@@ -185,16 +185,16 @@ _Table: Benchmarking of colMedians() and rowMedians() on integer+100x100 data (o
 
 
 
-|expr       |   min|    lq| mean| median|    uq|    max|
-|:----------|-----:|-----:|----:|------:|-----:|------:|
-|colMedians | 173.6| 215.6|  254|  257.5| 274.1| 1206.4|
-|rowMedians | 195.9| 204.8|  260|  262.5| 298.3|  441.5|
+|   |expr       |     min|       lq|     mean|   median|       uq|     max|
+|:--|:----------|-------:|--------:|--------:|--------:|--------:|-------:|
+|1  |colMedians | 170.513| 174.6965| 181.5938| 180.4245| 185.4305| 224.972|
+|2  |rowMedians | 170.243| 174.6915| 186.5039| 184.2435| 198.1735| 222.342|
 
 
-|expr       |   min|   lq|  mean| median|    uq|   max|
-|:----------|-----:|----:|-----:|------:|-----:|-----:|
-|colMedians | 1.000| 1.00| 1.000|  1.000| 1.000| 1.000|
-|rowMedians | 1.129| 0.95| 1.024|  1.019| 1.089| 0.366|
+|   |expr       |       min|        lq|     mean|   median|       uq|       max|
+|:--|:----------|---------:|---------:|--------:|--------:|--------:|---------:|
+|1  |colMedians | 1.0000000| 1.0000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|2  |rowMedians | 0.9984165| 0.9999714| 1.027039| 1.021167| 1.068721| 0.9883097|
 _Figure: Benchmarking of colMedians() and rowMedians() on integer+100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMedians_vs_rowMedians,integer,100x100,benchmark.png)
@@ -205,16 +205,16 @@ _Figure: Benchmarking of colMedians() and rowMedians() on integer+100x100 data (
 ```r
 > X <- data[["1000x10"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   654605 35.0    1168576  62.5  1168576  62.5
-Vcells 12129760 92.6   35610798 271.7 68120027 519.8
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 620307 33.2    1168576 62.5  1168576  62.5
+Vcells 951657  7.3    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colMedians = colMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 2L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   654599 35.0    1168576  62.5  1168576  62.5
-Vcells 12134803 92.6   35610798 271.7 68120027 519.8
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 620301 33.2    1168576 62.5  1168576  62.5
+Vcells 956700  7.3    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowMedians = rowMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 1L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 ```
@@ -223,30 +223,30 @@ _Table: Benchmarking of colMedians() and apply+median() on integer+1000x10 data.
 
 
 
-|expr         |    min|    lq|   mean| median|     uq|    max|
-|:------------|------:|-----:|------:|------:|------:|------:|
-|colMedians   | 0.1763| 0.199| 0.2288| 0.2244| 0.2498| 0.4581|
-|apply+median | 1.2091| 1.402| 1.5806| 1.4717| 1.6062| 3.9639|
+|   |expr         |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colMedians   | 0.161222| 0.1663525| 0.1721104| 0.1692290| 0.1724625| 0.253008|
+|2  |apply+median | 0.554798| 0.5704255| 0.6056119| 0.5783425| 0.6095395| 2.172052|
 
 
-|expr         |   min|    lq|  mean| median|    uq|   max|
-|:------------|-----:|-----:|-----:|------:|-----:|-----:|
-|colMedians   | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|apply+median | 6.858| 7.045| 6.907|  6.557| 6.429| 8.653|
+|   |expr         |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colMedians   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |apply+median | 3.441205| 3.429017| 3.518742| 3.417514| 3.534331| 8.584914|
 _Table: Benchmarking of rowMedians() and apply+median() on integer+1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr         |    min|     lq|   mean| median|     uq|    max|
-|:------------|------:|------:|------:|------:|------:|------:|
-|rowMedians   | 0.1886| 0.2006| 0.2319| 0.2387| 0.2491| 0.3792|
-|apply+median | 1.2946| 1.3928| 1.4640| 1.4266| 1.4761| 2.5453|
+|   |expr         |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowMedians   | 0.161463| 0.1641255| 0.1676218| 0.1679260| 0.1692335| 0.206079|
+|2  |apply+median | 0.550690| 0.5585915| 0.5808685| 0.5621305| 0.5685545| 2.130589|
 
 
-|expr         |   min|    lq|  mean| median|    uq|   max|
-|:------------|-----:|-----:|-----:|------:|-----:|-----:|
-|rowMedians   | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|apply+median | 6.863| 6.944| 6.315|  5.977| 5.927| 6.713|
+|   |expr         |      min|       lq|     mean|   median|       uq|     max|
+|:--|:------------|--------:|--------:|--------:|--------:|--------:|-------:|
+|1  |rowMedians   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.0000|
+|2  |apply+median | 3.410627| 3.403441| 3.465352| 3.347489| 3.359586| 10.3387|
 _Figure: Benchmarking of colMedians() and apply+median() on integer+1000x10 data  as well as rowMedians() and apply+median() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMedians,integer,1000x10,benchmark.png)
@@ -255,16 +255,16 @@ _Table: Benchmarking of colMedians() and rowMedians() on integer+1000x10 data (o
 
 
 
-|expr       |   min|    lq|  mean| median|    uq|   max|
-|:----------|-----:|-----:|-----:|------:|-----:|-----:|
-|colMedians | 176.3| 199.0| 228.8|  224.4| 249.8| 458.1|
-|rowMedians | 188.6| 200.6| 231.9|  238.7| 249.1| 379.2|
+|   |expr       |     min|       lq|     mean|  median|       uq|     max|
+|:--|:----------|-------:|--------:|--------:|-------:|--------:|-------:|
+|2  |rowMedians | 161.463| 164.1255| 167.6218| 167.926| 169.2335| 206.079|
+|1  |colMedians | 161.222| 166.3525| 172.1104| 169.229| 172.4625| 253.008|
 
 
-|expr       |  min|    lq|  mean| median|     uq|    max|
-|:----------|----:|-----:|-----:|------:|------:|------:|
-|colMedians | 1.00| 1.000| 1.000|  1.000| 1.0000| 1.0000|
-|rowMedians | 1.07| 1.008| 1.013|  1.063| 0.9969| 0.8277|
+|   |expr       |       min|       lq|     mean|   median|      uq|      max|
+|:--|:----------|---------:|--------:|--------:|--------:|-------:|--------:|
+|2  |rowMedians | 1.0000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.000000|
+|1  |colMedians | 0.9985074| 1.013569| 1.026778| 1.007759| 1.01908| 1.227723|
 _Figure: Benchmarking of colMedians() and rowMedians() on integer+1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMedians_vs_rowMedians,integer,1000x10,benchmark.png)
@@ -275,16 +275,16 @@ _Figure: Benchmarking of colMedians() and rowMedians() on integer+1000x10 data (
 ```r
 > X <- data[["10x1000"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   654643 35.0    1168576  62.5  1168576  62.5
-Vcells 12130362 92.6   35610798 271.7 68120027 519.8
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 620345 33.2    1168576 62.5  1168576  62.5
+Vcells 952237  7.3    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colMedians = colMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 2L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   654637 35.0    1168576  62.5  1168576  62.5
-Vcells 12135405 92.6   35610798 271.7 68120027 519.8
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 620339 33.2    1168576 62.5  1168576  62.5
+Vcells 957280  7.4    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowMedians = rowMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 1L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 ```
@@ -293,30 +293,30 @@ _Table: Benchmarking of colMedians() and apply+median() on integer+10x1000 data.
 
 
 
-|expr         |     min|      lq|    mean|  median|      uq|      max|
-|:------------|-------:|-------:|-------:|-------:|-------:|--------:|
-|colMedians   |  0.2102|  0.2187|  0.2578|  0.2614|  0.2843|   0.3661|
-|apply+median | 46.2210| 58.3153| 68.2105| 66.3304| 73.2646| 122.1813|
+|   |expr         |       min|        lq|       mean|     median|         uq|       max|
+|:--|:------------|---------:|---------:|----------:|----------:|----------:|---------:|
+|1  |colMedians   |  0.184924|  0.195061|  0.2121009|  0.2154865|  0.2276015|  0.254498|
+|2  |apply+median | 22.852847| 23.516696| 24.4214807| 24.2257755| 25.1322605| 30.234431|
 
 
-|expr         |   min|    lq|  mean| median|    uq|   max|
-|:------------|-----:|-----:|-----:|------:|-----:|-----:|
-|colMedians   |   1.0|   1.0|   1.0|    1.0|   1.0|   1.0|
-|apply+median | 219.9| 266.7| 264.6|  253.8| 257.7| 333.7|
+|   |expr         |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colMedians   |   1.0000|   1.0000|   1.0000|   1.0000|   1.0000|   1.0000|
+|2  |apply+median | 123.5797| 120.5607| 115.1409| 112.4236| 110.4222| 118.8003|
 _Table: Benchmarking of rowMedians() and apply+median() on integer+10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr         |     min|      lq|    mean|  median|      uq|      max|
-|:------------|-------:|-------:|-------:|-------:|-------:|--------:|
-|rowMedians   |  0.2102|  0.2152|  0.2588|  0.2645|  0.2733|   0.3588|
-|apply+median | 45.9620| 53.3136| 61.0696| 59.6471| 63.9272| 163.2089|
+|   |expr         |       min|        lq|       mean|     median|         uq|       max|
+|:--|:------------|---------:|---------:|----------:|----------:|----------:|---------:|
+|1  |rowMedians   |  0.187549|  0.194729|  0.2140688|  0.2160905|  0.2313035|  0.269513|
+|2  |apply+median | 22.206156| 23.250626| 24.5397462| 24.0650260| 24.9012250| 68.976081|
 
 
-|expr         |   min|    lq| mean| median|    uq|   max|
-|:------------|-----:|-----:|----:|------:|-----:|-----:|
-|rowMedians   |   1.0|   1.0|    1|    1.0|   1.0|   1.0|
-|apply+median | 218.7| 247.8|  236|  225.5| 233.9| 454.9|
+|   |expr         |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowMedians   |   1.0000|   1.0000|   1.0000|   1.0000|   1.0000|   1.0000|
+|2  |apply+median | 118.4019| 119.3999| 114.6348| 111.3655| 107.6561| 255.9286|
 _Figure: Benchmarking of colMedians() and apply+median() on integer+10x1000 data  as well as rowMedians() and apply+median() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMedians,integer,10x1000,benchmark.png)
@@ -325,16 +325,16 @@ _Table: Benchmarking of colMedians() and rowMedians() on integer+10x1000 data (o
 
 
 
-|expr       |   min|    lq|  mean| median|    uq|   max|
-|:----------|-----:|-----:|-----:|------:|-----:|-----:|
-|colMedians | 210.2| 218.7| 257.8|  261.4| 284.3| 366.1|
-|rowMedians | 210.2| 215.2| 258.8|  264.5| 273.3| 358.8|
+|   |expr       |     min|      lq|     mean|   median|       uq|     max|
+|:--|:----------|-------:|-------:|--------:|--------:|--------:|-------:|
+|1  |colMedians | 184.924| 195.061| 212.1009| 215.4865| 227.6015| 254.498|
+|2  |rowMedians | 187.549| 194.729| 214.0688| 216.0905| 231.3035| 269.513|
 
 
-|expr       | min|     lq|  mean| median|     uq|  max|
-|:----------|---:|------:|-----:|------:|------:|----:|
-|colMedians |   1| 1.0000| 1.000|  1.000| 1.0000| 1.00|
-|rowMedians |   1| 0.9842| 1.004|  1.012| 0.9614| 0.98|
+|   |expr       |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colMedians | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowMedians | 1.014195| 0.998298| 1.009278| 1.002803| 1.016265| 1.058998|
 _Figure: Benchmarking of colMedians() and rowMedians() on integer+10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMedians_vs_rowMedians,integer,10x1000,benchmark.png)
@@ -345,16 +345,16 @@ _Figure: Benchmarking of colMedians() and rowMedians() on integer+10x1000 data (
 ```r
 > X <- data[["100x1000"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   654678 35.0    1168576  62.5  1168576  62.5
-Vcells 12130708 92.6   35610798 271.7 68120027 519.8
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 620380 33.2    1168576 62.5  1168576  62.5
+Vcells 952623  7.3    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colMedians = colMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 2L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   654672   35    1168576  62.5  1168576  62.5
-Vcells 12180751   93   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  620374 33.2    1168576 62.5  1168576  62.5
+Vcells 1002666  7.7    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowMedians = rowMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 1L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 ```
@@ -363,30 +363,30 @@ _Table: Benchmarking of colMedians() and apply+median() on integer+100x1000 data
 
 
 
-|expr         |    min|     lq|   mean| median|     uq|     max|
-|:------------|------:|------:|------:|------:|------:|-------:|
-|colMedians   |  1.637|  2.025|  2.166|  2.139|  2.205|   4.451|
-|apply+median | 55.133| 72.293| 82.732| 79.919| 90.246| 122.047|
+|   |expr         |       min|        lq|      mean|    median|        uq|       max|
+|:--|:------------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |colMedians   |  1.648267|  1.661298|  1.705283|  1.687312|  1.713334|  2.020035|
+|2  |apply+median | 26.653030| 27.240551| 28.619552| 28.293986| 29.658680| 34.574559|
 
 
-|expr         |   min|    lq| mean| median|    uq|   max|
-|:------------|-----:|-----:|----:|------:|-----:|-----:|
-|colMedians   |  1.00|  1.00|  1.0|   1.00|  1.00|  1.00|
-|apply+median | 33.67| 35.71| 38.2|  37.37| 40.92| 27.42|
+|   |expr         |      min|       lq|     mean|   median|      uq|      max|
+|:--|:------------|--------:|--------:|--------:|--------:|-------:|--------:|
+|1  |colMedians   |  1.00000|  1.00000|  1.00000|  1.00000|  1.0000|  1.00000|
+|2  |apply+median | 16.17034| 16.39715| 16.78287| 16.76868| 17.3105| 17.11582|
 _Table: Benchmarking of rowMedians() and apply+median() on integer+100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr         |    min|     lq|   mean| median|     uq|     max|
-|:------------|------:|------:|------:|------:|------:|-------:|
-|rowMedians   |  1.782|  1.813|  1.974|  1.858|  2.094|   2.687|
-|apply+median | 53.285| 67.142| 74.188| 71.343| 77.067| 141.831|
+|   |expr         |       min|        lq|      mean|    median|        uq|       max|
+|:--|:------------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |rowMedians   |  1.677767|  1.702335|  1.743057|  1.735508|  1.753286|  1.953151|
+|2  |apply+median | 26.086716| 27.146016| 28.921263| 28.118564| 29.646539| 77.747824|
 
 
-|expr         |   min|    lq|  mean| median|   uq|   max|
-|:------------|-----:|-----:|-----:|------:|----:|-----:|
-|rowMedians   |  1.00|  1.00|  1.00|    1.0|  1.0|  1.00|
-|apply+median | 29.91| 37.04| 37.58|   38.4| 36.8| 52.79|
+|   |expr         |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowMedians   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
+|2  |apply+median | 15.54847| 15.94634| 16.59226| 16.20192| 16.90913| 39.80636|
 _Figure: Benchmarking of colMedians() and apply+median() on integer+100x1000 data  as well as rowMedians() and apply+median() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMedians,integer,100x1000,benchmark.png)
@@ -395,16 +395,16 @@ _Table: Benchmarking of colMedians() and rowMedians() on integer+100x1000 data (
 
 
 
-|   |expr       |   min|    lq|  mean| median|    uq|   max|
-|:--|:----------|-----:|-----:|-----:|------:|-----:|-----:|
-|2  |rowMedians | 1.782| 1.813| 1.974|  1.858| 2.094| 2.687|
-|1  |colMedians | 1.637| 2.025| 2.166|  2.139| 2.205| 4.451|
+|   |expr       |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colMedians | 1.648267| 1.661298| 1.705283| 1.687312| 1.713334| 2.020035|
+|2  |rowMedians | 1.677767| 1.702335| 1.743057| 1.735508| 1.753286| 1.953151|
 
 
-|   |expr       |   min|    lq|  mean| median|    uq|   max|
-|:--|:----------|-----:|-----:|-----:|------:|-----:|-----:|
-|2  |rowMedians | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|1  |colMedians | 0.919| 1.117| 1.097|  1.151| 1.053| 1.657|
+|   |expr       |      min|       lq|     mean|   median|       uq|       max|
+|:--|:----------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |colMedians | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|2  |rowMedians | 1.017898| 1.024702| 1.022151| 1.028564| 1.023318| 0.9668897|
 _Figure: Benchmarking of colMedians() and rowMedians() on integer+100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMedians_vs_rowMedians,integer,100x1000,benchmark.png)
@@ -415,16 +415,16 @@ _Figure: Benchmarking of colMedians() and rowMedians() on integer+100x1000 data 
 ```r
 > X <- data[["1000x100"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   654715 35.0    1168576  62.5  1168576  62.5
-Vcells 12131126 92.6   35610798 271.7 68120027 519.8
+         used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells 620416 33.2    1168576 62.5  1168576  62.5
+Vcells 953089  7.3    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colMedians = colMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 2L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   654709   35    1168576  62.5  1168576  62.5
-Vcells 12181169   93   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  620410 33.2    1168576 62.5  1168576  62.5
+Vcells 1003132  7.7    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowMedians = rowMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 1L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 ```
@@ -433,30 +433,30 @@ _Table: Benchmarking of colMedians() and apply+median() on integer+1000x100 data
 
 
 
-|expr         |   min|     lq|   mean| median|     uq|    max|
-|:------------|-----:|------:|------:|------:|------:|------:|
-|colMedians   | 1.461|  1.625|  1.804|  1.719|  1.986|  4.044|
-|apply+median | 8.488| 11.622| 12.755| 13.143| 13.749| 20.217|
+|   |expr         |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colMedians   | 1.534427| 1.539222| 1.577281| 1.550787| 1.577299| 1.856156|
+|2  |apply+median | 5.280619| 5.328385| 5.699471| 5.363994| 5.775933| 7.415394|
 
 
-|expr         |  min|    lq|  mean| median|    uq| max|
-|:------------|----:|-----:|-----:|------:|-----:|---:|
-|colMedians   | 1.00| 1.000| 1.000|  1.000| 1.000|   1|
-|apply+median | 5.81| 7.153| 7.069|  7.647| 6.922|   5|
+|   |expr         |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colMedians   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |apply+median | 3.441427| 3.461738| 3.613478| 3.458884| 3.661914| 3.995027|
 _Table: Benchmarking of rowMedians() and apply+median() on integer+1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr         |   min|    lq|   mean| median|     uq|    max|
-|:------------|-----:|-----:|------:|------:|------:|------:|
-|rowMedians   | 1.558| 1.687|  2.105|  1.774|  2.039|  24.85|
-|apply+median | 8.628| 9.586| 12.758| 10.865| 13.259| 139.79|
+|   |expr         |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowMedians   | 1.562431| 1.567132| 1.622600| 1.589755| 1.618284| 3.245973|
+|2  |apply+median | 5.302303| 5.351853| 5.757081| 5.407908| 5.792957| 7.796835|
 
 
-|expr         |   min|    lq| mean| median|    uq|   max|
-|:------------|-----:|-----:|----:|------:|-----:|-----:|
-|rowMedians   | 1.000| 1.000| 1.00|  1.000| 1.000| 1.000|
-|apply+median | 5.537| 5.683| 6.06|  6.124| 6.503| 5.626|
+|   |expr         |      min|       lq|    mean|   median|      uq|      max|
+|:--|:------------|--------:|--------:|-------:|--------:|-------:|--------:|
+|1  |rowMedians   | 1.000000| 1.000000| 1.00000| 1.000000| 1.00000| 1.000000|
+|2  |apply+median | 3.393624| 3.415062| 3.54806| 3.401724| 3.57969| 2.402002|
 _Figure: Benchmarking of colMedians() and apply+median() on integer+1000x100 data  as well as rowMedians() and apply+median() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMedians,integer,1000x100,benchmark.png)
@@ -465,16 +465,16 @@ _Table: Benchmarking of colMedians() and rowMedians() on integer+1000x100 data (
 
 
 
-|expr       |   min|    lq|  mean| median|    uq|    max|
-|:----------|-----:|-----:|-----:|------:|-----:|------:|
-|colMedians | 1.461| 1.625| 1.804|  1.719| 1.986|  4.044|
-|rowMedians | 1.558| 1.687| 2.105|  1.774| 2.039| 24.847|
+|   |expr       |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colMedians | 1.534427| 1.539222| 1.577281| 1.550787| 1.577299| 1.856156|
+|2  |rowMedians | 1.562431| 1.567132| 1.622600| 1.589755| 1.618284| 3.245973|
 
 
-|expr       |   min|    lq|  mean| median|    uq|   max|
-|:----------|-----:|-----:|-----:|------:|-----:|-----:|
-|colMedians | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|rowMedians | 1.067| 1.038| 1.167|  1.032| 1.026| 6.145|
+|   |expr       |     min|       lq|     mean|   median|       uq|      max|
+|:--|:----------|-------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colMedians | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowMedians | 1.01825| 1.018132| 1.028732| 1.025128| 1.025985| 1.748761|
 _Figure: Benchmarking of colMedians() and rowMedians() on integer+1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMedians_vs_rowMedians,integer,1000x100,benchmark.png)
@@ -526,16 +526,16 @@ _Figure: Benchmarking of colMedians() and rowMedians() on integer+1000x100 data 
 ```r
 > X <- data[["10x10"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   654758 35.0    1168576  62.5  1168576  62.5
-Vcells 12247275 93.5   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  620460 33.2    1168576 62.5  1168576  62.5
+Vcells 1069381  8.2    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colMedians = colMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 2L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   654743 35.0    1168576  62.5  1168576  62.5
-Vcells 12247403 93.5   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  620445 33.2    1168576 62.5  1168576  62.5
+Vcells 1069509  8.2    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowMedians = rowMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 1L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 ```
@@ -544,30 +544,30 @@ _Table: Benchmarking of colMedians() and apply+median() on double+10x10 data. Th
 
 
 
-|expr         |    min|     lq|   mean| median|     uq|   max|
-|:------------|------:|------:|------:|------:|------:|-----:|
-|colMedians   | 0.0108| 0.0192| 0.0367| 0.0239| 0.0562| 0.122|
-|apply+median | 0.5151| 0.7622| 0.8520| 0.8042| 0.8981| 1.633|
+|   |expr         |      min|        lq|      mean|    median|       uq|      max|
+|:--|:------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|1  |colMedians   | 0.009571| 0.0106425| 0.0130086| 0.0131185| 0.014715| 0.042158|
+|2  |apply+median | 0.250475| 0.2549170| 0.2595479| 0.2569415| 0.259550| 0.334319|
 
 
-|expr         |   min|   lq|  mean| median|    uq|   max|
-|:------------|-----:|----:|-----:|------:|-----:|-----:|
-|colMedians   |  1.00|  1.0|  1.00|   1.00|  1.00|  1.00|
-|apply+median | 47.78| 39.6| 23.22|  33.69| 15.98| 13.38|
+|   |expr         |     min|       lq|     mean|  median|       uq|      max|
+|:--|:------------|-------:|--------:|--------:|-------:|--------:|--------:|
+|1  |colMedians   |  1.0000|  1.00000|  1.00000|  1.0000|  1.00000| 1.000000|
+|2  |apply+median | 26.1702| 23.95274| 19.95199| 19.5862| 17.63846| 7.930144|
 _Table: Benchmarking of rowMedians() and apply+median() on double+10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr         |    min|     lq|   mean| median|     uq|    max|
-|:------------|------:|------:|------:|------:|------:|------:|
-|rowMedians   | 0.0162| 0.0185| 0.0319| 0.0262| 0.0404| 0.0743|
-|apply+median | 0.7537| 0.7699| 0.8571| 0.7765| 0.9068| 2.1796|
+|   |expr         |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowMedians   | 0.010045| 0.0107695| 0.0131485| 0.0126965| 0.0149035| 0.043259|
+|2  |apply+median | 0.249763| 0.2535755| 0.2582978| 0.2566650| 0.2598130| 0.334520|
 
 
-|expr         |   min|    lq|  mean| median|    uq|   max|
-|:------------|-----:|-----:|-----:|------:|-----:|-----:|
-|rowMedians   |  1.00|  1.00|  1.00|   1.00|  1.00|  1.00|
-|apply+median | 46.62| 41.66| 26.85|  29.66| 22.43| 29.34|
+|   |expr         |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowMedians   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000| 1.000000|
+|2  |apply+median | 24.86441| 23.54571| 19.64472| 20.21541| 17.43302| 7.732957|
 _Figure: Benchmarking of colMedians() and apply+median() on double+10x10 data  as well as rowMedians() and apply+median() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMedians,double,10x10,benchmark.png)
@@ -576,16 +576,16 @@ _Table: Benchmarking of colMedians() and rowMedians() on double+10x10 data (orig
 
 
 
-|expr       |   min|    lq|  mean| median|    uq|   max|
-|:----------|-----:|-----:|-----:|------:|-----:|-----:|
-|colMedians | 10.78| 19.25| 36.69|  23.87| 56.20| 122.0|
-|rowMedians | 16.17| 18.48| 31.92|  26.18| 40.42|  74.3|
+|   |expr       |    min|      lq|     mean|  median|      uq|    max|
+|:--|:----------|------:|-------:|--------:|-------:|-------:|------:|
+|2  |rowMedians | 10.045| 10.7695| 13.14846| 12.6965| 14.9035| 43.259|
+|1  |colMedians |  9.571| 10.6425| 13.00862| 13.1185| 14.7150| 42.158|
 
 
-|expr       | min|   lq| mean| median|     uq|    max|
-|:----------|---:|----:|----:|------:|------:|------:|
-|colMedians | 1.0| 1.00| 1.00|  1.000| 1.0000| 1.0000|
-|rowMedians | 1.5| 0.96| 0.87|  1.097| 0.7192| 0.6088|
+|   |expr       |       min|        lq|      mean|   median|       uq|       max|
+|:--|:----------|---------:|---------:|---------:|--------:|--------:|---------:|
+|2  |rowMedians | 1.0000000| 1.0000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
+|1  |colMedians | 0.9528123| 0.9882074| 0.9893645| 1.033238| 0.987352| 0.9745486|
 _Figure: Benchmarking of colMedians() and rowMedians() on double+10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMedians_vs_rowMedians,double,10x10,benchmark.png)
@@ -596,16 +596,16 @@ _Figure: Benchmarking of colMedians() and rowMedians() on double+10x10 data (ori
 ```r
 > X <- data[["100x100"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   654786 35.0    1168576  62.5  1168576  62.5
-Vcells 12247286 93.5   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  620488 33.2    1168576 62.5  1168576  62.5
+Vcells 1069392  8.2    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colMedians = colMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 2L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   654780 35.0    1168576  62.5  1168576  62.5
-Vcells 12257329 93.6   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  620482 33.2    1168576 62.5  1168576  62.5
+Vcells 1079435  8.3    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowMedians = rowMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 1L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 ```
@@ -614,30 +614,30 @@ _Table: Benchmarking of colMedians() and apply+median() on double+100x100 data. 
 
 
 
-|expr         |    min|     lq|   mean| median|     uq|     max|
-|:------------|------:|------:|------:|------:|------:|-------:|
-|colMedians   | 0.4338| 0.5857| 0.6407| 0.6537| 0.6937|  0.7437|
-|apply+median | 5.2743| 6.9086| 8.1419| 8.4682| 8.8922| 14.8565|
+|   |expr         |      min|       lq|      mean|    median|       uq|      max|
+|:--|:------------|--------:|--------:|---------:|---------:|--------:|--------:|
+|1  |colMedians   | 0.454095| 0.457095| 0.4686454| 0.4615665| 0.469682| 0.561502|
+|2  |apply+median | 2.994076| 3.022626| 3.1993438| 3.0504080| 3.104040| 7.811871|
 
 
-|expr         |   min|   lq|  mean| median|    uq|   max|
-|:------------|-----:|----:|-----:|------:|-----:|-----:|
-|colMedians   |  1.00|  1.0|  1.00|   1.00|  1.00|  1.00|
-|apply+median | 12.16| 11.8| 12.71|  12.96| 12.82| 19.98|
+|   |expr         |      min|       lq|    mean|   median|       uq|      max|
+|:--|:------------|--------:|--------:|-------:|--------:|--------:|--------:|
+|1  |colMedians   | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000|  1.00000|
+|2  |apply+median | 6.593501| 6.612687| 6.82679| 6.608816| 6.608812| 13.91245|
 _Table: Benchmarking of rowMedians() and apply+median() on double+100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr         |    min|     lq|   mean| median|     uq|     max|
-|:------------|------:|------:|------:|------:|------:|-------:|
-|rowMedians   | 0.4319| 0.6026| 0.6746| 0.6858| 0.7253|  0.7899|
-|apply+median | 5.3728| 8.4070| 8.8032| 8.5795| 8.8595| 21.9304|
+|   |expr         |      min|       lq|      mean|   median|        uq|      max|
+|:--|:------------|--------:|--------:|---------:|--------:|---------:|--------:|
+|1  |rowMedians   | 0.453962| 0.457752| 0.4776506| 0.467184| 0.4978245| 0.539566|
+|2  |apply+median | 3.002844| 3.067442| 3.2701470| 3.162351| 3.2782050| 5.777303|
 
 
-|expr         |   min|    lq|  mean| median|    uq|   max|
-|:------------|-----:|-----:|-----:|------:|-----:|-----:|
-|rowMedians   |  1.00|  1.00|  1.00|   1.00|  1.00|  1.00|
-|apply+median | 12.44| 13.95| 13.05|  12.51| 12.22| 27.76|
+|   |expr         |      min|     lq|     mean|   median|       uq|      max|
+|:--|:------------|--------:|------:|--------:|--------:|--------:|--------:|
+|1  |rowMedians   | 1.000000| 1.0000| 1.000000| 1.000000| 1.000000|  1.00000|
+|2  |apply+median | 6.614748| 6.7011| 6.846316| 6.768961| 6.585062| 10.70731|
 _Figure: Benchmarking of colMedians() and apply+median() on double+100x100 data  as well as rowMedians() and apply+median() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMedians,double,100x100,benchmark.png)
@@ -646,16 +646,16 @@ _Table: Benchmarking of colMedians() and rowMedians() on double+100x100 data (or
 
 
 
-|expr       |   min|    lq|  mean| median|    uq|   max|
-|:----------|-----:|-----:|-----:|------:|-----:|-----:|
-|colMedians | 433.8| 585.7| 640.7|  653.7| 693.7| 743.7|
-|rowMedians | 431.9| 602.6| 674.6|  685.8| 725.3| 789.9|
+|   |expr       |     min|      lq|     mean|   median|       uq|     max|
+|:--|:----------|-------:|-------:|--------:|--------:|--------:|-------:|
+|1  |colMedians | 454.095| 457.095| 468.6454| 461.5665| 469.6820| 561.502|
+|2  |rowMedians | 453.962| 457.752| 477.6506| 467.1840| 497.8245| 539.566|
 
 
-|expr       |    min|    lq|  mean| median|    uq|   max|
-|:----------|------:|-----:|-----:|------:|-----:|-----:|
-|colMedians | 1.0000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|rowMedians | 0.9956| 1.029| 1.053|  1.049| 1.046| 1.062|
+|   |expr       |       min|       lq|     mean|   median|       uq|       max|
+|:--|:----------|---------:|--------:|--------:|--------:|--------:|---------:|
+|1  |colMedians | 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|2  |rowMedians | 0.9997071| 1.001437| 1.019215| 1.012171| 1.059918| 0.9609334|
 _Figure: Benchmarking of colMedians() and rowMedians() on double+100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMedians_vs_rowMedians,double,100x100,benchmark.png)
@@ -666,16 +666,16 @@ _Figure: Benchmarking of colMedians() and rowMedians() on double+100x100 data (o
 ```r
 > X <- data[["1000x10"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   654821 35.0    1168576  62.5  1168576  62.5
-Vcells 12247991 93.5   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  620523 33.2    1168576 62.5  1168576  62.5
+Vcells 1070183  8.2    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colMedians = colMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 2L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   654815 35.0    1168576  62.5  1168576  62.5
-Vcells 12258034 93.6   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  620517 33.2    1168576 62.5  1168576  62.5
+Vcells 1080226  8.3    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowMedians = rowMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 1L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 ```
@@ -684,30 +684,30 @@ _Table: Benchmarking of colMedians() and apply+median() on double+1000x10 data. 
 
 
 
-|expr         |    min|     lq|   mean| median|     uq|    max|
-|:------------|------:|------:|------:|------:|------:|------:|
-|colMedians   | 0.4115| 0.5534| 0.5683| 0.5626| 0.5953| 0.9782|
-|apply+median | 1.1664| 1.7569| 1.7738| 1.8324| 1.9048| 3.3938|
+|   |expr         |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colMedians   | 0.440269| 0.4418975| 0.4645398| 0.4452930| 0.4468125| 1.909407|
+|2  |apply+median | 0.859094| 0.8675360| 0.8917568| 0.8711105| 0.8754220| 2.352613|
 
 
-|expr         |   min|    lq|  mean| median|  uq|  max|
-|:------------|-----:|-----:|-----:|------:|---:|----:|
-|colMedians   | 1.000| 1.000| 1.000|  1.000| 1.0| 1.00|
-|apply+median | 2.834| 3.175| 3.121|  3.257| 3.2| 3.47|
+|   |expr         |      min|       lq|     mean|   median|      uq|      max|
+|:--|:------------|--------:|--------:|--------:|--------:|-------:|--------:|
+|1  |colMedians   | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.000000|
+|2  |apply+median | 1.951293| 1.963206| 1.919657| 1.956264| 1.95926| 1.232117|
 _Table: Benchmarking of rowMedians() and apply+median() on double+1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr         |    min|     lq|   mean| median|     uq|    max|
-|:------------|------:|------:|------:|------:|------:|------:|
-|rowMedians   | 0.5266| 0.6061| 0.7037| 0.6338| 0.7047|  2.593|
-|apply+median | 1.7423| 1.9109| 2.3972| 2.0306| 2.1835| 11.630|
+|   |expr         |      min|        lq|      mean|    median|       uq|      max|
+|:--|:------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|1  |rowMedians   | 0.439832| 0.4428760| 0.4530238| 0.4457720| 0.456529| 0.519511|
+|2  |apply+median | 0.860176| 0.8687145| 0.9170464| 0.8727335| 0.894665| 2.352540|
 
 
-|expr         |   min|    lq|  mean| median|    uq|   max|
-|:------------|-----:|-----:|-----:|------:|-----:|-----:|
-|rowMedians   | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|apply+median | 3.308| 3.153| 3.407|  3.204| 3.099| 4.484|
+|   |expr         |      min|      lq|     mean|   median|       uq|      max|
+|:--|:------------|--------:|-------:|--------:|--------:|--------:|--------:|
+|1  |rowMedians   | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |apply+median | 1.955692| 1.96153| 2.024279| 1.957802| 1.959711| 4.528374|
 _Figure: Benchmarking of colMedians() and apply+median() on double+1000x10 data  as well as rowMedians() and apply+median() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMedians,double,1000x10,benchmark.png)
@@ -716,16 +716,16 @@ _Table: Benchmarking of colMedians() and rowMedians() on double+1000x10 data (or
 
 
 
-|expr       |   min|    lq|  mean| median|    uq|    max|
-|:----------|-----:|-----:|-----:|------:|-----:|------:|
-|colMedians | 411.5| 553.4| 568.3|  562.6| 595.3|  978.2|
-|rowMedians | 526.6| 606.1| 703.7|  633.8| 704.7| 2593.4|
+|   |expr       |     min|       lq|     mean|  median|       uq|      max|
+|:--|:----------|-------:|--------:|--------:|-------:|--------:|--------:|
+|1  |colMedians | 440.269| 441.8975| 464.5398| 445.293| 446.8125| 1909.407|
+|2  |rowMedians | 439.832| 442.8760| 453.0238| 445.772| 456.5290|  519.511|
 
 
-|expr       |  min|    lq|  mean| median|    uq|   max|
-|:----------|----:|-----:|-----:|------:|-----:|-----:|
-|colMedians | 1.00| 1.000| 1.000|  1.000| 1.000| 1.000|
-|rowMedians | 1.28| 1.095| 1.238|  1.127| 1.184| 2.651|
+|   |expr       |       min|       lq|      mean|   median|       uq|       max|
+|:--|:----------|---------:|--------:|---------:|--------:|--------:|---------:|
+|1  |colMedians | 1.0000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
+|2  |rowMedians | 0.9990074| 1.002214| 0.9752099| 1.001076| 1.021746| 0.2720798|
 _Figure: Benchmarking of colMedians() and rowMedians() on double+1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMedians_vs_rowMedians,double,1000x10,benchmark.png)
@@ -736,16 +736,16 @@ _Figure: Benchmarking of colMedians() and rowMedians() on double+1000x10 data (o
 ```r
 > X <- data[["10x1000"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   654859 35.0    1168576  62.5  1168576  62.5
-Vcells 12248017 93.5   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  620561 33.2    1168576 62.5  1168576  62.5
+Vcells 1071127  8.2    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colMedians = colMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 2L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   654853 35.0    1168576  62.5  1168576  62.5
-Vcells 12258060 93.6   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  620555 33.2    1168576 62.5  1168576  62.5
+Vcells 1081170  8.3    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowMedians = rowMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 1L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 ```
@@ -754,30 +754,30 @@ _Table: Benchmarking of colMedians() and apply+median() on double+10x1000 data. 
 
 
 
-|expr         |     min|      lq|   mean|  median|      uq|     max|
-|:------------|-------:|-------:|------:|-------:|-------:|-------:|
-|colMedians   |  0.4388|  0.4502|  0.529|  0.4929|  0.5892|  0.7549|
-|apply+median | 47.8101| 58.0928| 64.496| 63.2179| 70.1561| 90.9257|
+|   |expr         |       min|        lq|       mean|    median|        uq|       max|
+|:--|:------------|---------:|---------:|----------:|---------:|---------:|---------:|
+|1  |colMedians   |  0.435772|  0.440541|  0.4603944|  0.463382|  0.473468|  0.527024|
+|2  |apply+median | 22.942568| 24.206448| 25.4928732| 24.901941| 25.693092| 72.312543|
 
 
-|expr         |   min|  lq|  mean| median|    uq|   max|
-|:------------|-----:|---:|-----:|------:|-----:|-----:|
-|colMedians   |   1.0|   1|   1.0|    1.0|   1.0|   1.0|
-|apply+median | 108.9| 129| 121.9|  128.2| 119.1| 120.4|
+|   |expr         |     min|       lq|     mean|   median|       uq|      max|
+|:--|:------------|-------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colMedians   |  1.0000|  1.00000|  1.00000|  1.00000|  1.00000|   1.0000|
+|2  |apply+median | 52.6481| 54.94709| 55.37181| 53.73955| 54.26574| 137.2092|
 _Table: Benchmarking of rowMedians() and apply+median() on double+10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr         |     min|     lq|    mean|  median|      uq|      max|
-|:------------|-------:|------:|-------:|-------:|-------:|--------:|
-|rowMedians   |  0.4388|  0.496|  0.5513|  0.5049|  0.6361|   0.7618|
-|apply+median | 47.3405| 54.822| 62.8189| 59.3231| 66.8636| 167.3271|
+|   |expr         |       min|        lq|       mean|     median|        uq|       max|
+|:--|:------------|---------:|---------:|----------:|----------:|---------:|---------:|
+|1  |rowMedians   |  0.437442|  0.445669|  0.4730609|  0.4706115|  0.481932|  0.866921|
+|2  |apply+median | 23.336729| 24.260230| 25.1484365| 25.0561220| 25.721271| 33.033193|
 
 
-|expr         |   min|    lq|  mean| median|    uq|   max|
-|:------------|-----:|-----:|-----:|------:|-----:|-----:|
-|rowMedians   |   1.0|   1.0|   1.0|    1.0|   1.0|   1.0|
-|apply+median | 107.9| 110.5| 113.9|  117.5| 105.1| 219.6|
+|   |expr         |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowMedians   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
+|2  |apply+median | 53.34817| 54.43553| 53.16109| 53.24163| 53.37116| 38.10404|
 _Figure: Benchmarking of colMedians() and apply+median() on double+10x1000 data  as well as rowMedians() and apply+median() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMedians,double,10x1000,benchmark.png)
@@ -786,16 +786,16 @@ _Table: Benchmarking of colMedians() and rowMedians() on double+10x1000 data (or
 
 
 
-|expr       |   min|    lq|  mean| median|    uq|   max|
-|:----------|-----:|-----:|-----:|------:|-----:|-----:|
-|colMedians | 438.8| 450.2| 529.0|  492.9| 589.2| 754.9|
-|rowMedians | 438.8| 496.0| 551.3|  504.9| 636.1| 761.8|
+|   |expr       |     min|      lq|     mean|   median|      uq|     max|
+|:--|:----------|-------:|-------:|--------:|--------:|-------:|-------:|
+|1  |colMedians | 435.772| 440.541| 460.3944| 463.3820| 473.468| 527.024|
+|2  |rowMedians | 437.442| 445.669| 473.0609| 470.6115| 481.932| 866.921|
 
 
-|expr       | min|    lq|  mean| median|   uq|   max|
-|:----------|---:|-----:|-----:|------:|----:|-----:|
-|colMedians |   1| 1.000| 1.000|  1.000| 1.00| 1.000|
-|rowMedians |   1| 1.102| 1.042|  1.024| 1.08| 1.009|
+|   |expr       |      min|      lq|     mean|   median|       uq|      max|
+|:--|:----------|--------:|-------:|--------:|--------:|--------:|--------:|
+|1  |colMedians | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowMedians | 1.003832| 1.01164| 1.027512| 1.015602| 1.017877| 1.644937|
 _Figure: Benchmarking of colMedians() and rowMedians() on double+10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMedians_vs_rowMedians,double,10x1000,benchmark.png)
@@ -806,16 +806,16 @@ _Figure: Benchmarking of colMedians() and rowMedians() on double+10x1000 data (o
 ```r
 > X <- data[["100x1000"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   654894 35.0    1168576  62.5  1168576  62.5
-Vcells 12248942 93.5   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  620596 33.2    1168576 62.5  1168576  62.5
+Vcells 1071150  8.2    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colMedians = colMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 2L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   654888 35.0    1168576  62.5  1168576  62.5
-Vcells 12348985 94.3   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  620590 33.2    1168576 62.5  1168576  62.5
+Vcells 1171193  9.0    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowMedians = rowMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 1L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 ```
@@ -824,30 +824,30 @@ _Table: Benchmarking of colMedians() and apply+median() on double+100x1000 data.
 
 
 
-|expr         |    min|     lq|   mean| median|    uq|     max|
-|:------------|------:|------:|------:|------:|-----:|-------:|
-|colMedians   |  4.236|  4.308|  5.027|  4.568|  5.78|   6.672|
-|apply+median | 55.728| 66.317| 75.931| 74.960| 84.40| 131.970|
+|   |expr         |       min|       lq|     mean|    median|        uq|       max|
+|:--|:------------|---------:|--------:|--------:|---------:|---------:|---------:|
+|1  |colMedians   |  4.411134|  4.42762|  4.53776|  4.448752|  4.643359|  5.076882|
+|2  |apply+median | 29.426179| 30.51331| 32.75161| 32.651573| 33.451074| 79.479117|
 
 
-|expr         |   min|    lq| mean| median|   uq|   max|
-|:------------|-----:|-----:|----:|------:|----:|-----:|
-|colMedians   |  1.00|  1.00|  1.0|   1.00|  1.0|  1.00|
-|apply+median | 13.15| 15.39| 15.1|  16.41| 14.6| 19.78|
+|   |expr         |      min|       lq|     mean|   median|       uq|     max|
+|:--|:------------|--------:|--------:|--------:|--------:|--------:|-------:|
+|1  |colMedians   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.0000|
+|2  |apply+median | 6.670888| 6.891583| 7.217571| 7.339491| 7.204067| 15.6551|
 _Table: Benchmarking of rowMedians() and apply+median() on double+100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr         |    min|    lq|  mean| median|     uq|     max|
-|:------------|------:|-----:|-----:|------:|------:|-------:|
-|rowMedians   |  4.521|  4.58|  5.42|  5.548|  6.163|   6.752|
-|apply+median | 57.608| 66.22| 72.62| 71.069| 77.162| 106.607|
+|   |expr         |      min|        lq|      mean|    median|       uq|       max|
+|:--|:------------|--------:|---------:|---------:|---------:|--------:|---------:|
+|1  |rowMedians   |  4.49241|  4.549778|  4.649789|  4.598421|  4.65901|  5.345996|
+|2  |apply+median | 30.07372| 30.774233| 32.526984| 32.792813| 33.46254| 38.833939|
 
 
-|expr         |   min|    lq| mean| median|    uq|   max|
-|:------------|-----:|-----:|----:|------:|-----:|-----:|
-|rowMedians   |  1.00|  1.00|  1.0|   1.00|  1.00|  1.00|
-|apply+median | 12.74| 14.46| 13.4|  12.81| 12.52| 15.79|
+|   |expr         |     min|       lq|     mean|  median|       uq|      max|
+|:--|:------------|-------:|--------:|--------:|-------:|--------:|--------:|
+|1  |rowMedians   | 1.00000| 1.000000| 1.000000| 1.00000| 1.000000| 1.000000|
+|2  |apply+median | 6.69434| 6.763898| 6.995368| 7.13132| 7.182328| 7.264117|
 _Figure: Benchmarking of colMedians() and apply+median() on double+100x1000 data  as well as rowMedians() and apply+median() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMedians,double,100x1000,benchmark.png)
@@ -856,16 +856,16 @@ _Table: Benchmarking of colMedians() and rowMedians() on double+100x1000 data (o
 
 
 
-|expr       |   min|    lq|  mean| median|    uq|   max|
-|:----------|-----:|-----:|-----:|------:|-----:|-----:|
-|colMedians | 4.236| 4.308| 5.027|  4.568| 5.780| 6.672|
-|rowMedians | 4.521| 4.580| 5.420|  5.548| 6.163| 6.752|
+|   |expr       |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colMedians | 4.411134| 4.427620| 4.537760| 4.448752| 4.643359| 5.076882|
+|2  |rowMedians | 4.492410| 4.549778| 4.649789| 4.598421| 4.659010| 5.345996|
 
 
-|expr       |   min|    lq|  mean| median|    uq|   max|
-|:----------|-----:|-----:|-----:|------:|-----:|-----:|
-|colMedians | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|rowMedians | 1.067| 1.063| 1.078|  1.215| 1.066| 1.012|
+|   |expr       |      min|      lq|     mean|   median|       uq|      max|
+|:--|:----------|--------:|-------:|--------:|--------:|--------:|--------:|
+|1  |colMedians | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowMedians | 1.018425| 1.02759| 1.024688| 1.033643| 1.003371| 1.053008|
 _Figure: Benchmarking of colMedians() and rowMedians() on double+100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMedians_vs_rowMedians,double,100x1000,benchmark.png)
@@ -876,16 +876,16 @@ _Figure: Benchmarking of colMedians() and rowMedians() on double+100x1000 data (
 ```r
 > X <- data[["1000x100"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   654931 35.0    1168576  62.5  1168576  62.5
-Vcells 12248967 93.5   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  620623 33.2    1168576 62.5  1168576  62.5
+Vcells 1072257  8.2    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colMedians = colMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 2L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   654925 35.0    1168576  62.5  1168576  62.5
-Vcells 12349010 94.3   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  620626 33.2    1168576 62.5  1168576  62.5
+Vcells 1172315  9.0    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowMedians = rowMedians(X, na.rm = FALSE), `apply+median` = apply(X, MARGIN = 1L, 
 +     FUN = median, na.rm = FALSE), unit = "ms")
 ```
@@ -894,30 +894,30 @@ _Table: Benchmarking of colMedians() and apply+median() on double+1000x100 data.
 
 
 
-|expr         |    min|     lq|   mean| median|     uq|   max|
-|:------------|------:|------:|------:|------:|------:|-----:|
-|colMedians   |  3.995|  4.519|  6.009|  5.765|  6.636| 18.78|
-|apply+median | 11.581| 16.535| 18.533| 18.478| 19.977| 34.72|
+|   |expr         |      min|       lq|     mean|   median|        uq|       max|
+|:--|:------------|--------:|--------:|--------:|--------:|---------:|---------:|
+|1  |colMedians   | 4.337441| 4.350027| 4.463521| 4.367913|  4.532222|  4.911941|
+|2  |apply+median | 8.414907| 8.468469| 9.321121| 9.134087| 10.068223| 12.712735|
 
 
-|expr         |   min|    lq|  mean| median|    uq|   max|
-|:------------|-----:|-----:|-----:|------:|-----:|-----:|
-|colMedians   | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|apply+median | 2.899| 3.659| 3.084|  3.205| 3.011| 1.849|
+|   |expr         |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colMedians   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |apply+median | 1.940063| 1.946763| 2.088289| 2.091179| 2.221476| 2.588129|
 _Table: Benchmarking of rowMedians() and apply+median() on double+1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|expr         |    min|     lq|   mean| median|     uq|    max|
-|:------------|------:|------:|------:|------:|------:|------:|
-|rowMedians   |  3.686|  3.968|  4.473|  4.032|  4.651|  7.419|
-|apply+median | 10.706| 11.652| 14.290| 12.639| 15.434| 25.911|
+|   |expr         |      min|       lq|     mean|   median|        uq|      max|
+|:--|:------------|--------:|--------:|--------:|--------:|---------:|--------:|
+|1  |rowMedians   | 4.337073| 4.361364| 4.473128| 4.426124|  4.492773|  5.05960|
+|2  |apply+median | 8.438019| 8.515851| 9.783098| 9.118683| 10.068679| 54.72367|
 
 
-|expr         |   min|    lq|  mean| median|    uq|   max|
-|:------------|-----:|-----:|-----:|------:|-----:|-----:|
-|rowMedians   | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|apply+median | 2.905| 2.937| 3.195|  3.135| 3.319| 3.492|
+|   |expr         |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowMedians   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
+|2  |apply+median | 1.945556| 1.952566| 2.187082| 2.060196| 2.241083| 10.81581|
 _Figure: Benchmarking of colMedians() and apply+median() on double+1000x100 data  as well as rowMedians() and apply+median() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMedians,double,1000x100,benchmark.png)
@@ -926,16 +926,16 @@ _Table: Benchmarking of colMedians() and rowMedians() on double+1000x100 data (o
 
 
 
-|   |expr       |   min|    lq|  mean| median|    uq|    max|
-|:--|:----------|-----:|-----:|-----:|------:|-----:|------:|
-|2  |rowMedians | 3.686| 3.968| 4.473|  4.032| 4.651|  7.419|
-|1  |colMedians | 3.995| 4.519| 6.009|  5.765| 6.636| 18.776|
+|   |expr       |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colMedians | 4.337441| 4.350027| 4.463521| 4.367913| 4.532222| 4.911941|
+|2  |rowMedians | 4.337073| 4.361364| 4.473128| 4.426124| 4.492773| 5.059600|
 
 
-|   |expr       |   min|    lq|  mean| median|    uq|   max|
-|:--|:----------|-----:|-----:|-----:|------:|-----:|-----:|
-|2  |rowMedians | 1.000| 1.000| 1.000|   1.00| 1.000| 1.000|
-|1  |colMedians | 1.084| 1.139| 1.343|   1.43| 1.427| 2.531|
+|   |expr       |       min|       lq|     mean|   median|        uq|      max|
+|:--|:----------|---------:|--------:|--------:|--------:|---------:|--------:|
+|1  |colMedians | 1.0000000| 1.000000| 1.000000| 1.000000| 1.0000000| 1.000000|
+|2  |rowMedians | 0.9999152| 1.002606| 1.002152| 1.013327| 0.9912959| 1.030061|
 _Figure: Benchmarking of colMedians() and rowMedians() on double+1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMedians_vs_rowMedians,double,1000x100,benchmark.png)
@@ -946,38 +946,35 @@ _Figure: Benchmarking of colMedians() and rowMedians() on double+1000x100 data (
 
 ### Session information
 ```r
-R Under development (unstable) (2015-02-27 r67909)
-Platform: x86_64-w64-mingw32/x64 (64-bit)
-Running under: Windows 7 x64 (build 7601) Service Pack 1
+R version 3.2.1 RC (2015-06-10 r68509)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 14.04.2 LTS
 
 locale:
-[1] LC_COLLATE=English_United States.1252 
-[2] LC_CTYPE=English_United States.1252   
-[3] LC_MONETARY=English_United States.1252
-[4] LC_NUMERIC=C                          
-[5] LC_TIME=English_United States.1252    
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 
 attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
-[1] markdown_0.7.7          microbenchmark_1.4-2    matrixStats_0.14.0-9000
-[4] ggplot2_1.0.0           knitr_1.9.3             R.devices_2.13.0       
-[7] R.utils_2.0.0           R.oo_1.19.0             R.methodsS3_1.7.0      
+[1] markdown_0.7.7          microbenchmark_1.4-2    matrixStats_0.14.9-9000
+[4] ggplot2_1.0.1           knitr_1.10.5            R.devices_2.13.0       
+[7] R.utils_2.1.0           R.oo_1.19.0             R.methodsS3_1.7.0      
 
 loaded via a namespace (and not attached):
- [1] Rcpp_0.11.4         splines_3.2.0       MASS_7.3-39        
- [4] munsell_0.4.2       lattice_0.20-30     colorspace_1.2-4   
- [7] R.cache_0.11.1-9000 multcomp_1.3-9      stringr_0.6.2      
-[10] plyr_1.8.1          tools_3.2.0         grid_3.2.0         
-[13] gtable_0.1.2        TH.data_1.0-6       survival_2.38-1    
-[16] digest_0.6.8        R.rsp_0.20.0        reshape2_1.4.1     
-[19] formatR_1.0.3       base64enc_0.1-3     mime_0.2.1         
-[22] evaluate_0.5.7      labeling_0.3        sandwich_2.3-2     
-[25] scales_0.2.4        mvtnorm_1.0-2       zoo_1.7-12         
-[28] Cairo_1.5-6         proto_0.3-10       
+ [1] Rcpp_0.11.6      magrittr_1.5     MASS_7.3-40      munsell_0.4.2   
+ [5] colorspace_1.2-6 R.cache_0.10.0   stringr_1.0.0    highr_0.5       
+ [9] plyr_1.8.2       tools_3.2.1      grid_3.2.1       gtable_0.1.2    
+[13] digest_0.6.8     R.rsp_0.20.0     reshape2_1.4.1   base64enc_0.1-2 
+[17] mime_0.3.1       labeling_0.3     stringi_0.4-1    scales_0.2.4    
+[21] proto_0.3-10    
 ```
-Total processing time was 1.73 mins.
+Total processing time was 37.47 secs.
 
 
 ### Reproducibility
@@ -994,12 +991,12 @@ html <- matrixStats:::benchmark('colMedians')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2015-03-02 17:09:24 (-0800 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2015-07-27 23:45:12 (+0800 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');
  link.rel = 'icon';
- link.href = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAADFBMVEX9/v0AAP/9/v3//wBEQjoBAAAABHRSTlP//wD//gy7CwAAAGJJREFUOI3N0rESwCAIA9Ag///PXdoiBk0HhmbNO49DMETQCexNCSyFgdlGoO5DYOr9ThLgPosA7osIQP0sHuDOog8UI/ALa988wzdwXJRctf4s+d36YPTJ6aMd8ux3+QO4ABTtB85yDAh9AAAAAElFTkSuQmCC"
+ link.href = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAABHVBMVEUAAAAAAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8BAf4CAv0DA/wdHeIeHuEgIN8kJNslJdomJtkoKNc+PsE/P8BAQL9BQb5tbZJvb5BwcI9yco1zc4yVlWqWlmmYmGeZmWaammXm5hnn5xjo6Bfq6hX29gn39wj4+Af//wDuRpPZAAAAX3RSTlMAAQIDCAoLDA0ODyMkJSYnPT4/QEFdX2JjZmdoamtsbnBxcqiqrq+xsrO0tbq8vcvMzc7h4uXn6Ovs+Pn6+////////////////////////////////////////////yKADR0AAAEeSURBVDiNvZNXV8JAEIUXCAEVK/aOXQQ7okQvSFPECvbg/v+f4eScELITiE94n7Jzv5xJZu4K8c/SYuNjQ1ovd3AtbYBkpBMDXezQ6gUcna8EuR9NWkahUqtV8tbTdoT5x1QsNT8l6aNRpMOhQgR3qPTSkrbMJzpuurssUuFVutSgwlzH18/ofanoEciEHWAJKP+ogFkCFhxgH3iXTE0g1fYjV7j+5sBXAZftHqPALfelrALDNhAH6l7gDpiwgUng3gvUgbhvixtgxAbCxh8fKVLAm99vWpMut1TfLLoHpWeBZxV4UEYtlrsta961zdCud91bSqiiRzwwByxS+oYauXVdMAWmTzuhPZkKcJ+kze7lLDeXnOl5NfwvTr/0C8BllPKPvS4yAAAAAElFTkSuQmCC"
  document.getElementsByTagName('head')[0].appendChild(link);
 </script>
 

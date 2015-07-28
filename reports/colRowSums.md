@@ -65,16 +65,16 @@ This report benchmark the performance of colSums() and rowSums() against alterna
 ```r
 > X <- data[["10x10"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   806945 43.1    1442291  77.1  1442291  77.1
-Vcells 12283605 93.8   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  780446 41.7    1442291 77.1  1442291  77.1
+Vcells 1110848  8.5    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colSums = colSums(X, na.rm = FALSE), .colSums = .colSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 2L, FUN = sum, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   805392 43.1    1442291  77.1  1442291  77.1
-Vcells 12279209 93.7   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  779370 41.7    1442291 77.1  1442291  77.1
+Vcells 1108087  8.5    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowSums = rowSums(X, na.rm = FALSE), .rowSums = .rowSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 1L, FUN = sum, na.rm = FALSE), unit = "ms")
 ```
@@ -83,34 +83,34 @@ _Table: Benchmarking of colSums(), .colSums() and apply+sum() on integer+10x10 d
 
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------|------:|------:|------:|------:|------:|------:|
-|2  |.colSums  | 0.0027| 0.0038| 0.0049| 0.0046| 0.0052| 0.0219|
-|1  |colSums   | 0.0054| 0.0067| 0.0101| 0.0092| 0.0106| 0.0604|
-|3  |apply+sum | 0.0562| 0.0589| 0.0732| 0.0601| 0.0860| 0.2637|
+|   |expr      |      min|        lq|      mean|   median|        uq|      max|
+|:--|:---------|--------:|---------:|---------:|--------:|---------:|--------:|
+|2  |.colSums  | 0.001905| 0.0024195| 0.0028700| 0.002695| 0.0031235| 0.015108|
+|1  |colSums   | 0.004196| 0.0048400| 0.0055973| 0.005512| 0.0062010| 0.010564|
+|3  |apply+sum | 0.027786| 0.0291130| 0.0300990| 0.029578| 0.0300625| 0.070997|
 
 
-|   |expr      |   min|    lq|   mean| median|     uq|    max|
-|:--|:---------|-----:|-----:|------:|------:|------:|------:|
-|2  |.colSums  |  1.00|  1.00|  1.000|      1|  1.000|  1.000|
-|1  |colSums   |  2.00|  1.75|  2.083|      2|  2.037|  2.754|
-|3  |apply+sum | 20.86| 15.30| 15.078|     13| 16.552| 12.017|
+|   |expr      |       min|        lq|      mean|    median|       uq|       max|
+|:--|:---------|---------:|---------:|---------:|---------:|--------:|---------:|
+|2  |.colSums  |  1.000000|  1.000000|  1.000000|  1.000000| 1.000000| 1.0000000|
+|1  |colSums   |  2.202625|  2.000413|  1.950265|  2.045269| 1.985273| 0.6992322|
+|3  |apply+sum | 14.585827| 12.032651| 10.487387| 10.975139| 9.624620| 4.6992984|
 _Table: Benchmarking of rowSums(), .rowSums() and apply+sum() on integer+10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------|------:|------:|------:|------:|------:|------:|
-|2  |.rowSums  | 0.0046| 0.0058| 0.0071| 0.0067| 0.0077| 0.0216|
-|1  |rowSums   | 0.0100| 0.0115| 0.0205| 0.0231| 0.0266| 0.0397|
-|3  |apply+sum | 0.0897| 0.1174| 0.1292| 0.1292| 0.1399| 0.3237|
+|   |expr      |      min|       lq|      mean|    median|        uq|      max|
+|:--|:---------|--------:|--------:|---------:|---------:|---------:|--------:|
+|2  |.rowSums  | 0.001709| 0.002214| 0.0024854| 0.0024155| 0.0026635| 0.008122|
+|1  |rowSums   | 0.003767| 0.004523| 0.0050767| 0.0050970| 0.0055300| 0.009547|
+|3  |apply+sum | 0.028035| 0.028871| 0.0304443| 0.0293860| 0.0300055| 0.071541|
 
 
-|   |expr      |    min|    lq|  mean| median|    uq|    max|
-|:--|:---------|------:|-----:|-----:|------:|-----:|------:|
-|2  |.rowSums  |  1.000|  1.00|  1.00|  1.000|  1.00|  1.000|
-|1  |rowSums   |  2.167|  2.00|  2.90|  3.428|  3.45|  1.839|
-|3  |apply+sum | 19.415| 20.33| 18.28| 19.168| 18.17| 15.017|
+|   |expr      |       min|        lq|      mean|    median|        uq|      max|
+|:--|:---------|---------:|---------:|---------:|---------:|---------:|--------:|
+|2  |.rowSums  |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000| 1.000000|
+|1  |rowSums   |  2.204213|  2.042909|  2.042666|  2.110122|  2.076215| 1.175449|
+|3  |apply+sum | 16.404330| 13.040199| 12.249518| 12.165597| 11.265440| 8.808298|
 _Figure: Benchmarking of colSums(), .colSums() and apply+sum() on integer+10x10 data  as well as rowSums(), .rowSums() and apply+sum() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colSums,integer,10x10,benchmark.png)
@@ -119,16 +119,16 @@ _Table: Benchmarking of colSums() and rowSums() on integer+10x10 data (original 
 
 
 
-|expr    |   min|     lq|  mean| median|    uq|   max|
-|:-------|-----:|------:|-----:|------:|-----:|-----:|
-|colSums |  5.39|  6.738| 10.11|   9.24| 10.59| 60.44|
-|rowSums | 10.01| 11.550| 20.50|  23.10| 26.56| 39.65|
+|   |expr    |   min|    lq|    mean| median|    uq|    max|
+|:--|:-------|-----:|-----:|-------:|------:|-----:|------:|
+|2  |rowSums | 3.767| 4.523| 5.07674|  5.097| 5.530|  9.547|
+|1  |colSums | 4.196| 4.840| 5.59730|  5.512| 6.201| 10.564|
 
 
-|expr    |   min|    lq|  mean| median|    uq|    max|
-|:-------|-----:|-----:|-----:|------:|-----:|------:|
-|colSums | 1.000| 1.000| 1.000|    1.0| 1.000| 1.0000|
-|rowSums | 1.857| 1.714| 2.027|    2.5| 2.509| 0.6561|
+|   |expr    |      min|       lq|     mean|  median|       uq|      max|
+|:--|:-------|--------:|--------:|--------:|-------:|--------:|--------:|
+|2  |rowSums | 1.000000| 1.000000| 1.000000| 1.00000| 1.000000| 1.000000|
+|1  |colSums | 1.113884| 1.070086| 1.102538| 1.08142| 1.121338| 1.106526|
 _Figure: Benchmarking of colSums() and rowSums() on integer+10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colSums_vs_rowSums,integer,10x10,benchmark.png)
@@ -138,16 +138,16 @@ _Figure: Benchmarking of colSums() and rowSums() on integer+10x10 data (original
 ```r
 > X <- data[["100x100"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   805459 43.1    1442291  77.1  1442291  77.1
-Vcells 12280395 93.7   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  779431 41.7    1442291 77.1  1442291  77.1
+Vcells 1109267  8.5    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colSums = colSums(X, na.rm = FALSE), .colSums = .colSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 2L, FUN = sum, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   805453 43.1    1442291  77.1  1442291  77.1
-Vcells 12285438 93.8   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  779425 41.7    1442291 77.1  1442291  77.1
+Vcells 1114310  8.6    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowSums = rowSums(X, na.rm = FALSE), .rowSums = .rowSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 1L, FUN = sum, na.rm = FALSE), unit = "ms")
 ```
@@ -156,34 +156,34 @@ _Table: Benchmarking of colSums(), .colSums() and apply+sum() on integer+100x100
 
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------|------:|------:|------:|------:|------:|------:|
-|2  |.colSums  | 0.0131| 0.0202| 0.0255| 0.0268| 0.0296| 0.0385|
-|1  |colSums   | 0.0166| 0.0233| 0.0361| 0.0360| 0.0466| 0.0631|
-|3  |apply+sum | 0.3907| 0.4685| 0.6268| 0.6843| 0.7264| 0.8735|
+|   |expr      |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |.colSums  | 0.010696| 0.0110910| 0.0116659| 0.0115080| 0.0122685| 0.014168|
+|1  |colSums   | 0.013150| 0.0139035| 0.0150319| 0.0151885| 0.0157525| 0.031588|
+|3  |apply+sum | 0.223775| 0.2293270| 0.2342633| 0.2325670| 0.2369355| 0.290706|
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|   max|
-|:--|:---------|------:|------:|------:|------:|------:|-----:|
-|2  |.colSums  |  1.000|  1.000|  1.000|  1.000|  1.000|  1.00|
-|1  |colSums   |  1.265|  1.152|  1.417|  1.345|  1.571|  1.64|
-|3  |apply+sum | 29.852| 23.180| 24.608| 25.575| 24.506| 22.69|
+|   |expr      |       min|        lq|      mean|    median|        uq|       max|
+|:--|:---------|---------:|---------:|---------:|---------:|---------:|---------:|
+|2  |.colSums  |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|1  |colSums   |  1.229432|  1.253584|  1.288535|  1.319821|  1.283979|  2.229531|
+|3  |apply+sum | 20.921373| 20.676855| 20.081015| 20.209159| 19.312508| 20.518492|
 _Table: Benchmarking of rowSums(), .rowSums() and apply+sum() on integer+100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------|------:|------:|------:|------:|------:|------:|
-|2  |.rowSums  | 0.0346| 0.0358| 0.0444| 0.0387| 0.0535| 0.0932|
-|1  |rowSums   | 0.0377| 0.0393| 0.0508| 0.0441| 0.0583| 0.0843|
-|3  |apply+sum | 0.3865| 0.4032| 0.5759| 0.4806| 0.7395| 1.6653|
+|   |expr      |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |.rowSums  | 0.027527| 0.0280535| 0.0284713| 0.0282625| 0.0287945| 0.034047|
+|1  |rowSums   | 0.029895| 0.0303975| 0.0312548| 0.0310425| 0.0320555| 0.035645|
+|3  |apply+sum | 0.225077| 0.2288475| 0.2332079| 0.2312005| 0.2348570| 0.296967|
 
 
-|   |expr      |    min|     lq|   mean| median|    uq|    max|
-|:--|:---------|------:|------:|------:|------:|-----:|------:|
-|2  |.rowSums  |  1.000|  1.000|  1.000|  1.000|  1.00|  1.000|
-|1  |rowSums   |  1.089|  1.097|  1.144|  1.139|  1.09|  0.905|
-|3  |apply+sum | 11.155| 11.263| 12.972| 12.423| 13.82| 17.876|
+|   |expr      |      min|       lq|     mean|   median|       uq|      max|
+|:--|:---------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |.rowSums  | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |rowSums   | 1.086025| 1.083555| 1.097767| 1.098364| 1.113251| 1.046935|
+|3  |apply+sum | 8.176590| 8.157538| 8.190989| 8.180469| 8.156315| 8.722266|
 _Figure: Benchmarking of colSums(), .colSums() and apply+sum() on integer+100x100 data  as well as rowSums(), .rowSums() and apply+sum() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colSums,integer,100x100,benchmark.png)
@@ -192,16 +192,16 @@ _Table: Benchmarking of colSums() and rowSums() on integer+100x100 data (origina
 
 
 
-|expr    |   min|    lq|  mean| median|    uq|   max|
-|:-------|-----:|-----:|-----:|------:|-----:|-----:|
-|colSums | 16.55| 23.29| 36.10|  35.99| 46.58| 63.13|
-|rowSums | 37.73| 39.27| 50.77|  44.08| 58.32| 84.31|
+|   |expr    |    min|      lq|     mean|  median|      uq|    max|
+|:--|:-------|------:|-------:|--------:|-------:|-------:|------:|
+|1  |colSums | 13.150| 13.9035| 15.03193| 15.1885| 15.7525| 31.588|
+|2  |rowSums | 29.895| 30.3975| 31.25482| 31.0425| 32.0555| 35.645|
 
 
-|expr    |   min|    lq|  mean| median|    uq|   max|
-|:-------|-----:|-----:|-----:|------:|-----:|-----:|
-|colSums | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|rowSums | 2.279| 1.686| 1.407|  1.225| 1.252| 1.335|
+|   |expr    |      min|      lq|     mean|   median|       uq|      max|
+|:--|:-------|--------:|-------:|--------:|--------:|--------:|--------:|
+|1  |colSums | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowSums | 2.273384| 2.18632| 2.079229| 2.043816| 2.034947| 1.128435|
 _Figure: Benchmarking of colSums() and rowSums() on integer+100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colSums_vs_rowSums,integer,100x100,benchmark.png)
@@ -211,16 +211,16 @@ _Figure: Benchmarking of colSums() and rowSums() on integer+100x100 data (origin
 ```r
 > X <- data[["1000x10"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   805499 43.1    1442291  77.1  1442291  77.1
-Vcells 12280634 93.7   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  779467 41.7    1442291 77.1  1442291  77.1
+Vcells 1109504  8.5    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colSums = colSums(X, na.rm = FALSE), .colSums = .colSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 2L, FUN = sum, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   805493 43.1    1442291  77.1  1442291  77.1
-Vcells 12285677 93.8   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  779461 41.7    1442291 77.1  1442291  77.1
+Vcells 1114547  8.6    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowSums = rowSums(X, na.rm = FALSE), .rowSums = .rowSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 1L, FUN = sum, na.rm = FALSE), unit = "ms")
 ```
@@ -229,34 +229,34 @@ _Table: Benchmarking of colSums(), .colSums() and apply+sum() on integer+1000x10
 
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------|------:|------:|------:|------:|------:|------:|
-|2  |.colSums  | 0.0123| 0.0142| 0.0196| 0.0154| 0.0264| 0.0520|
-|1  |colSums   | 0.0154| 0.0169| 0.0272| 0.0208| 0.0341| 0.0893|
-|3  |apply+sum | 0.2329| 0.2398| 0.3221| 0.3087| 0.3917| 0.4639|
+|   |expr      |      min|        lq|      mean|    median|       uq|      max|
+|:--|:---------|--------:|---------:|---------:|---------:|--------:|--------:|
+|2  |.colSums  | 0.010211| 0.0106735| 0.0112641| 0.0109330| 0.011811| 0.021577|
+|1  |colSums   | 0.012655| 0.0133100| 0.0142441| 0.0136455| 0.015283| 0.019424|
+|3  |apply+sum | 0.123591| 0.1248130| 0.1267173| 0.1256805| 0.127006| 0.169830|
 
 
-|   |expr      |   min|     lq|   mean| median|     uq|   max|
-|:--|:---------|-----:|------:|------:|------:|------:|-----:|
-|2  |.colSums  |  1.00|  1.000|  1.000|   1.00|  1.000| 1.000|
-|1  |colSums   |  1.25|  1.189|  1.389|   1.35|  1.292| 1.718|
-|3  |apply+sum | 18.90| 16.837| 16.470|  20.05| 14.853| 8.926|
+|   |expr      |      min|        lq|      mean|    median|        uq|       max|
+|:--|:---------|--------:|---------:|---------:|---------:|---------:|---------:|
+|2  |.colSums  |  1.00000|  1.000000|  1.000000|  1.000000|  1.000000| 1.0000000|
+|1  |colSums   |  1.23935|  1.247014|  1.264554|  1.248102|  1.293963| 0.9002178|
+|3  |apply+sum | 12.10371| 11.693727| 11.249637| 11.495518| 10.753196| 7.8708810|
 _Table: Benchmarking of rowSums(), .rowSums() and apply+sum() on integer+1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------|------:|------:|------:|------:|------:|------:|
-|2  |.rowSums  | 0.0462| 0.0527| 0.0548| 0.0543| 0.0560| 0.0912|
-|1  |rowSums   | 0.0535| 0.0602| 0.0667| 0.0643| 0.0729| 0.1109|
-|3  |apply+sum | 0.3703| 0.4092| 0.4386| 0.4296| 0.4746| 0.6433|
+|   |expr      |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |.rowSums  | 0.031583| 0.0322775| 0.0326017| 0.0325765| 0.0329390| 0.034995|
+|1  |rowSums   | 0.034195| 0.0348595| 0.0358864| 0.0360150| 0.0366115| 0.049960|
+|3  |apply+sum | 0.138281| 0.1395395| 0.1419608| 0.1408380| 0.1426975| 0.180859|
 
 
-|   |expr      |   min|    lq|  mean| median|    uq|   max|
-|:--|:---------|-----:|-----:|-----:|------:|-----:|-----:|
-|2  |.rowSums  | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|1  |rowSums   | 1.158| 1.142| 1.218|  1.184| 1.302| 1.215|
-|3  |apply+sum | 8.017| 7.759| 8.007|  7.915| 8.474| 7.051|
+|   |expr      |      min|       lq|     mean|   median|       uq|      max|
+|:--|:---------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |.rowSums  | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |rowSums   | 1.082703| 1.079994| 1.100752| 1.105552| 1.111494| 1.427633|
+|3  |apply+sum | 4.378336| 4.323120| 4.354402| 4.323301| 4.332175| 5.168138|
 _Figure: Benchmarking of colSums(), .colSums() and apply+sum() on integer+1000x10 data  as well as rowSums(), .rowSums() and apply+sum() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colSums,integer,1000x10,benchmark.png)
@@ -265,16 +265,16 @@ _Table: Benchmarking of colSums() and rowSums() on integer+1000x10 data (origina
 
 
 
-|expr    |   min|    lq|  mean| median|    uq|    max|
-|:-------|-----:|-----:|-----:|------:|-----:|------:|
-|colSums | 15.40| 16.94| 27.16|  20.79| 34.07|  89.31|
-|rowSums | 53.51| 60.25| 66.75|  64.29| 72.95| 110.87|
+|   |expr    |    min|      lq|     mean|  median|      uq|    max|
+|:--|:-------|------:|-------:|--------:|-------:|-------:|------:|
+|1  |colSums | 12.655| 13.3100| 14.24409| 13.6455| 15.2830| 19.424|
+|2  |rowSums | 34.195| 34.8595| 35.88637| 36.0150| 36.6115| 49.960|
 
 
-|expr    |   min|    lq|  mean| median|    uq|   max|
-|:-------|-----:|-----:|-----:|------:|-----:|-----:|
-|colSums | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|rowSums | 3.475| 3.557| 2.458|  3.093| 2.141| 1.241|
+|   |expr    |      min|       lq|     mean|   median|      uq|      max|
+|:--|:-------|--------:|--------:|--------:|--------:|-------:|--------:|
+|1  |colSums | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.000000|
+|2  |rowSums | 2.702094| 2.619046| 2.519387| 2.639332| 2.39557| 2.572076|
 _Figure: Benchmarking of colSums() and rowSums() on integer+1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colSums_vs_rowSums,integer,1000x10,benchmark.png)
@@ -284,16 +284,16 @@ _Figure: Benchmarking of colSums() and rowSums() on integer+1000x10 data (origin
 ```r
 > X <- data[["10x1000"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   805529 43.1    1442291  77.1  1442291  77.1
-Vcells 12281209 93.7   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  779505 41.7    1442291 77.1  1442291  77.1
+Vcells 1110191  8.5    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colSums = colSums(X, na.rm = FALSE), .colSums = .colSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 2L, FUN = sum, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   805523 43.1    1442291  77.1  1442291  77.1
-Vcells 12286252 93.8   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  779499 41.7    1442291 77.1  1442291  77.1
+Vcells 1115234  8.6    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowSums = rowSums(X, na.rm = FALSE), .rowSums = .rowSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 1L, FUN = sum, na.rm = FALSE), unit = "ms")
 ```
@@ -302,34 +302,34 @@ _Table: Benchmarking of colSums(), .colSums() and apply+sum() on integer+10x1000
 
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------|------:|------:|------:|------:|------:|------:|
-|2  |.colSums  | 0.0146| 0.0281| 0.0339| 0.0308| 0.0448| 0.0508|
-|1  |colSums   | 0.0173| 0.0360| 0.0490| 0.0474| 0.0653| 0.1293|
-|3  |apply+sum | 1.9190| 3.4055| 3.3434| 3.5893| 3.7106| 6.7436|
+|   |expr      |      min|        lq|      mean|    median|       uq|      max|
+|:--|:---------|--------:|---------:|---------:|---------:|--------:|--------:|
+|2  |.colSums  | 0.013101| 0.0141025| 0.0149741| 0.0147825| 0.015379| 0.025247|
+|1  |colSums   | 0.015680| 0.0172385| 0.0186999| 0.0182490| 0.020042| 0.029427|
+|3  |apply+sum | 1.109673| 1.1658890| 1.2511494| 1.2258660| 1.268926| 2.689299|
 
 
-|   |expr      |     min|      lq|   mean|  median|     uq|     max|
-|:--|:---------|-------:|-------:|------:|-------:|------:|-------:|
-|2  |.colSums  |   1.000|   1.000|  1.000|   1.000|  1.000|   1.000|
-|1  |colSums   |   1.184|   1.281|  1.446|   1.538|  1.455|   2.545|
-|3  |apply+sum | 131.169| 121.179| 98.749| 116.544| 82.737| 132.709|
+|   |expr      |       min|        lq|      mean|   median|        uq|        max|
+|:--|:---------|---------:|---------:|---------:|--------:|---------:|----------:|
+|2  |.colSums  |  1.000000|  1.000000|  1.000000|  1.00000|  1.000000|   1.000000|
+|1  |colSums   |  1.196855|  1.222372|  1.248822|  1.23450|  1.303206|   1.165564|
+|3  |apply+sum | 84.701397| 82.672505| 83.554456| 82.92684| 82.510306| 106.519547|
 _Table: Benchmarking of rowSums(), .rowSums() and apply+sum() on integer+10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------|------:|------:|------:|------:|------:|-------:|
-|2  |.rowSums  | 0.0366| 0.0527| 0.0589| 0.0566| 0.0685|  0.0847|
-|1  |rowSums   | 0.0400| 0.0612| 0.0744| 0.0704| 0.0926|  0.1132|
-|3  |apply+sum | 1.9479| 3.4530| 3.4980| 3.6186| 3.7290| 14.4627|
+|   |expr      |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |.rowSums  | 0.028259| 0.0288910| 0.0301374| 0.0296590| 0.0305195| 0.038069|
+|1  |rowSums   | 0.030755| 0.0319235| 0.0336357| 0.0330545| 0.0341020| 0.044949|
+|3  |apply+sum | 1.106041| 1.1465585| 1.2343575| 1.1720680| 1.2119665| 2.737133|
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------|------:|------:|------:|------:|------:|-------:|
-|2  |.rowSums  |  1.000|  1.000|  1.000|  1.000|  1.000|   1.000|
-|1  |rowSums   |  1.095|  1.161|  1.264|  1.245|  1.351|   1.336|
-|3  |apply+sum | 53.261| 65.473| 59.432| 63.945| 54.421| 170.770|
+|   |expr      |       min|        lq|      mean|    median|        uq|       max|
+|:--|:---------|---------:|---------:|---------:|---------:|---------:|---------:|
+|2  |.rowSums  |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|1  |rowSums   |  1.088326|  1.104963|  1.116077|  1.114485|  1.117384|  1.180724|
+|3  |apply+sum | 39.139425| 39.685663| 40.957692| 39.518123| 39.711217| 71.899262|
 _Figure: Benchmarking of colSums(), .colSums() and apply+sum() on integer+10x1000 data  as well as rowSums(), .rowSums() and apply+sum() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colSums,integer,10x1000,benchmark.png)
@@ -338,16 +338,16 @@ _Table: Benchmarking of colSums() and rowSums() on integer+10x1000 data (origina
 
 
 
-|expr    |   min|    lq|  mean| median|    uq|   max|
-|:-------|-----:|-----:|-----:|------:|-----:|-----:|
-|colSums | 17.32| 35.99| 48.97|  47.35| 65.25| 129.3|
-|rowSums | 40.04| 61.21| 74.38|  70.45| 92.58| 113.2|
+|   |expr    |    min|      lq|     mean|  median|     uq|    max|
+|:--|:-------|------:|-------:|--------:|-------:|------:|------:|
+|1  |colSums | 15.680| 17.2385| 18.69994| 18.2490| 20.042| 29.427|
+|2  |rowSums | 30.755| 31.9235| 33.63565| 33.0545| 34.102| 44.949|
 
 
-|expr    |   min|  lq|  mean| median|    uq|   max|
-|:-------|-----:|---:|-----:|------:|-----:|-----:|
-|colSums | 1.000| 1.0| 1.000|  1.000| 1.000| 1.000|
-|rowSums | 2.311| 1.7| 1.519|  1.488| 1.419| 0.875|
+|   |expr    |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colSums | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowSums | 1.961416| 1.851872| 1.798704| 1.811305| 1.701527| 1.527475|
 _Figure: Benchmarking of colSums() and rowSums() on integer+10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colSums_vs_rowSums,integer,10x1000,benchmark.png)
@@ -357,16 +357,16 @@ _Figure: Benchmarking of colSums() and rowSums() on integer+10x1000 data (origin
 ```r
 > X <- data[["100x1000"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   805573 43.1    1442291  77.1  1442291  77.1
-Vcells 12281605 93.8   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  779538 41.7    1442291 77.1  1442291  77.1
+Vcells 1110599  8.5    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colSums = colSums(X, na.rm = FALSE), .colSums = .colSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 2L, FUN = sum, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   805567 43.1    1442291  77.1  1442291  77.1
-Vcells 12331648 94.1   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  779532 41.7    1442291 77.1  1442291  77.1
+Vcells 1160642  8.9    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowSums = rowSums(X, na.rm = FALSE), .rowSums = .rowSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 1L, FUN = sum, na.rm = FALSE), unit = "ms")
 ```
@@ -375,34 +375,34 @@ _Table: Benchmarking of colSums(), .colSums() and apply+sum() on integer+100x100
 
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------|------:|------:|------:|------:|------:|-------:|
-|2  |.colSums  | 0.1136| 0.1509| 0.2103| 0.2237| 0.2543|  0.2872|
-|1  |colSums   | 0.1197| 0.1420| 0.2144| 0.2319| 0.2699|  0.3137|
-|3  |apply+sum | 3.6255| 4.5355| 6.1318| 6.3614| 6.7223| 22.7127|
+|   |expr      |      min|        lq|      mean|    median|       uq|      max|
+|:--|:---------|--------:|---------:|---------:|---------:|--------:|--------:|
+|2  |.colSums  | 0.087690| 0.0883515| 0.1192276| 0.0895890| 0.092392| 2.904384|
+|1  |colSums   | 0.091659| 0.0922550| 0.0959013| 0.0938235| 0.099716| 0.111349|
+|3  |apply+sum | 2.056600| 2.1027505| 2.4018371| 2.1235005| 2.193611| 7.727769|
 
 
-|   |expr      |    min|      lq|  mean| median|     uq|    max|
-|:--|:---------|------:|-------:|-----:|------:|------:|------:|
-|2  |.colSums  |  1.000|  1.0000|  1.00|  1.000|  1.000|  1.000|
-|1  |colSums   |  1.054|  0.9413|  1.02|  1.037|  1.061|  1.093|
-|3  |apply+sum | 31.925| 30.0561| 29.16| 28.442| 26.438| 79.089|
+|   |expr      |       min|        lq|       mean|    median|        uq|       max|
+|:--|:---------|---------:|---------:|----------:|---------:|---------:|---------:|
+|2  |.colSums  |  1.000000|  1.000000|  1.0000000|  1.000000|  1.000000| 1.0000000|
+|1  |colSums   |  1.045262|  1.044182|  0.8043543|  1.047266|  1.079271| 0.0383383|
+|3  |apply+sum | 23.453073| 23.799828| 20.1449691| 23.702692| 23.742434| 2.6607256|
 _Table: Benchmarking of rowSums(), .rowSums() and apply+sum() on integer+100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------|------:|------:|------:|------:|------:|-------:|
-|2  |.rowSums  | 0.3191| 0.3274| 0.4181| 0.4440| 0.4756|  0.6598|
-|1  |rowSums   | 0.3268| 0.3642| 0.4337| 0.4602| 0.4943|  0.5316|
-|3  |apply+sum | 3.6113| 4.6069| 6.6670| 7.0670| 7.7509| 20.4214|
+|   |expr      |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowSums   | 0.258630| 0.2593010| 0.2714417| 0.2652600| 0.2829975| 0.309465|
+|2  |.rowSums  | 0.254867| 0.2561955| 0.2701204| 0.2678965| 0.2851350| 0.303650|
+|3  |apply+sum | 2.084967| 2.1223760| 2.5013553| 2.2437985| 2.3292870| 5.751093|
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------|------:|------:|------:|------:|------:|-------:|
-|2  |.rowSums  |  1.000|  1.000|  1.000|  1.000|  1.000|  1.0000|
-|1  |rowSums   |  1.024|  1.112|  1.037|  1.036|  1.039|  0.8057|
-|3  |apply+sum | 11.316| 14.071| 15.947| 15.915| 16.297| 30.9504|
+|   |expr      |       min|        lq|      mean|   median|       uq|        max|
+|:--|:---------|---------:|---------:|---------:|--------:|--------:|----------:|
+|1  |rowSums   | 1.0000000| 1.0000000| 1.0000000| 1.000000| 1.000000|  1.0000000|
+|2  |.rowSums  | 0.9854503| 0.9880236| 0.9951322| 1.009939| 1.007553|  0.9812095|
+|3  |apply+sum | 8.0615822| 8.1849896| 9.2150741| 8.458865| 8.230769| 18.5839853|
 _Figure: Benchmarking of colSums(), .colSums() and apply+sum() on integer+100x1000 data  as well as rowSums(), .rowSums() and apply+sum() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colSums,integer,100x1000,benchmark.png)
@@ -411,16 +411,16 @@ _Table: Benchmarking of colSums() and rowSums() on integer+100x1000 data (origin
 
 
 
-|expr    |   min|    lq|  mean| median|    uq|   max|
-|:-------|-----:|-----:|-----:|------:|-----:|-----:|
-|colSums | 119.7| 142.0| 214.4|  231.9| 269.9| 313.7|
-|rowSums | 326.8| 364.2| 433.7|  460.2| 494.3| 531.6|
+|   |expr    |     min|      lq|      mean|   median|       uq|     max|
+|:--|:-------|-------:|-------:|---------:|--------:|--------:|-------:|
+|1  |colSums |  91.659|  92.255|  95.90127|  93.8235|  99.7160| 111.349|
+|2  |rowSums | 258.630| 259.301| 271.44169| 265.2600| 282.9975| 309.465|
 
 
-|expr    |  min|    lq|  mean| median|    uq|   max|
-|:-------|----:|-----:|-----:|------:|-----:|-----:|
-|colSums | 1.00| 1.000| 1.000|  1.000| 1.000| 1.000|
-|rowSums | 2.73| 2.564| 2.023|  1.984| 1.832| 1.694|
+|   |expr    |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colSums | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowSums | 2.821654| 2.810699| 2.830429| 2.827224| 2.838035| 2.779235|
 _Figure: Benchmarking of colSums() and rowSums() on integer+100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colSums_vs_rowSums,integer,100x1000,benchmark.png)
@@ -430,16 +430,16 @@ _Figure: Benchmarking of colSums() and rowSums() on integer+100x1000 data (origi
 ```r
 > X <- data[["1000x100"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   805604 43.1    1442291  77.1  1442291  77.1
-Vcells 12282062 93.8   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  779575 41.7    1442291 77.1  1442291  77.1
+Vcells 1111160  8.5    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colSums = colSums(X, na.rm = FALSE), .colSums = .colSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 2L, FUN = sum, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   805598 43.1    1442291  77.1  1442291  77.1
-Vcells 12332105 94.1   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  779569 41.7    1442291 77.1  1442291  77.1
+Vcells 1161203  8.9    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowSums = rowSums(X, na.rm = FALSE), .rowSums = .rowSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 1L, FUN = sum, na.rm = FALSE), unit = "ms")
 ```
@@ -448,34 +448,34 @@ _Table: Benchmarking of colSums(), .colSums() and apply+sum() on integer+1000x10
 
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------|------:|------:|------:|------:|------:|------:|
-|2  |.colSums  | 0.1051| 0.1116| 0.1815| 0.1958| 0.2373| 0.2841|
-|1  |colSums   | 0.1109| 0.1538| 0.2058| 0.2240| 0.2635| 0.3495|
-|3  |apply+sum | 2.0056| 2.6448| 3.0788| 3.0633| 3.7006| 4.4162|
+|   |expr      |      min|        lq|      mean|   median|        uq|      max|
+|:--|:---------|--------:|---------:|---------:|--------:|---------:|--------:|
+|2  |.colSums  | 0.086109| 0.0871315| 0.0891407| 0.087631| 0.0893895| 0.120352|
+|1  |colSums   | 0.090413| 0.0910775| 0.0940619| 0.091885| 0.0941815| 0.144119|
+|3  |apply+sum | 1.058227| 1.0650725| 1.2532743| 1.069928| 1.0983335| 3.011390|
 
 
-|   |expr      |    min|     lq|   mean| median|    uq|   max|
-|:--|:---------|------:|------:|------:|------:|-----:|-----:|
-|2  |.colSums  |  1.000|  1.000|  1.000|  1.000|  1.00|  1.00|
-|1  |colSums   |  1.055|  1.378|  1.134|  1.145|  1.11|  1.23|
-|3  |apply+sum | 19.084| 23.691| 16.966| 15.649| 15.59| 15.54|
+|   |expr      |       min|        lq|      mean|    median|        uq|       max|
+|:--|:---------|---------:|---------:|---------:|---------:|---------:|---------:|
+|2  |.colSums  |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|1  |colSums   |  1.049983|  1.045288|  1.055206|  1.048544|  1.053608|  1.197479|
+|3  |apply+sum | 12.289389| 12.223736| 14.059505| 12.209469| 12.287053| 25.021520|
 _Table: Benchmarking of rowSums(), .rowSums() and apply+sum() on integer+1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------|------:|------:|------:|------:|------:|------:|
-|2  |.rowSums  | 0.3241| 0.4194| 0.4401| 0.4671| 0.4829| 0.5097|
-|1  |rowSums   | 0.3291| 0.4700| 0.4715| 0.4954| 0.5083| 0.5801|
-|3  |apply+sum | 2.0302| 3.2563| 3.6153| 3.7498| 3.9554| 5.1026|
+|   |expr      |      min|        lq|      mean|   median|        uq|      max|
+|:--|:---------|--------:|---------:|---------:|--------:|---------:|--------:|
+|2  |.rowSums  | 0.260297| 0.2609400| 0.2640326| 0.261403| 0.2623990| 0.309608|
+|1  |rowSums   | 0.263708| 0.2642485| 0.2673421| 0.264970| 0.2673085| 0.304275|
+|3  |apply+sum | 1.069348| 1.0780080| 1.2574910| 1.083415| 1.1017170| 2.777312|
 
 
-|   |expr      |   min|    lq|  mean| median|    uq|    max|
-|:--|:---------|-----:|-----:|-----:|------:|-----:|------:|
-|2  |.rowSums  | 1.000| 1.000| 1.000|  1.000| 1.000|  1.000|
-|1  |rowSums   | 1.015| 1.121| 1.071|  1.061| 1.053|  1.138|
-|3  |apply+sum | 6.264| 7.764| 8.214|  8.027| 8.191| 10.011|
+|   |expr      |      min|       lq|     mean|   median|       uq|      max|
+|:--|:---------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |.rowSums  | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |rowSums   | 1.013104| 1.012679| 1.012535| 1.013646| 1.018710| 0.982775|
+|3  |apply+sum | 4.108184| 4.131249| 4.762636| 4.144616| 4.198633| 8.970414|
 _Figure: Benchmarking of colSums(), .colSums() and apply+sum() on integer+1000x100 data  as well as rowSums(), .rowSums() and apply+sum() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colSums,integer,1000x100,benchmark.png)
@@ -484,16 +484,16 @@ _Table: Benchmarking of colSums() and rowSums() on integer+1000x100 data (origin
 
 
 
-|expr    |   min|    lq|  mean| median|    uq|   max|
-|:-------|-----:|-----:|-----:|------:|-----:|-----:|
-|colSums | 110.9| 153.8| 205.8|  224.0| 263.5| 349.5|
-|rowSums | 329.1| 470.0| 471.5|  495.4| 508.3| 580.1|
+|   |expr    |     min|       lq|      mean|  median|       uq|     max|
+|:--|:-------|-------:|--------:|---------:|-------:|--------:|-------:|
+|1  |colSums |  90.413|  91.0775|  94.06186|  91.885|  94.1815| 144.119|
+|2  |rowSums | 263.708| 264.2485| 267.34213| 264.970| 267.3085| 304.275|
 
 
-|expr    |   min|    lq|  mean| median|    uq|  max|
-|:-------|-----:|-----:|-----:|------:|-----:|----:|
-|colSums | 1.000| 1.000| 1.000|  1.000| 1.000| 1.00|
-|rowSums | 2.969| 3.056| 2.291|  2.211| 1.929| 1.66|
+|   |expr    |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colSums | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowSums | 2.916704| 2.901359| 2.842195| 2.883713| 2.838227| 2.111276|
 _Figure: Benchmarking of colSums() and rowSums() on integer+1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colSums_vs_rowSums,integer,1000x100,benchmark.png)
@@ -544,16 +544,16 @@ _Figure: Benchmarking of colSums() and rowSums() on integer+1000x100 data (origi
 ```r
 > X <- data[["10x10"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   805650 43.1    1442291  77.1  1442291  77.1
-Vcells 12397671 94.6   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  779611 41.7    1442291 77.1  1442291  77.1
+Vcells 1226860  9.4    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colSums = colSums(X, na.rm = FALSE), .colSums = .colSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 2L, FUN = sum, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   805635 43.1    1442291  77.1  1442291  77.1
-Vcells 12397799 94.6   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  779605 41.7    1442291 77.1  1442291  77.1
+Vcells 1227003  9.4    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowSums = rowSums(X, na.rm = FALSE), .rowSums = .rowSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 1L, FUN = sum, na.rm = FALSE), unit = "ms")
 ```
@@ -562,34 +562,34 @@ _Table: Benchmarking of colSums(), .colSums() and apply+sum() on double+10x10 da
 
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------|------:|------:|------:|------:|------:|------:|
-|2  |.colSums  | 0.0042| 0.0054| 0.0064| 0.0062| 0.0073| 0.0169|
-|1  |colSums   | 0.0092| 0.0112| 0.0168| 0.0146| 0.0229| 0.0416|
-|3  |apply+sum | 0.0855| 0.0905| 0.1164| 0.1161| 0.1297| 0.2983|
+|   |expr      |      min|        lq|      mean|    median|       uq|      max|
+|:--|:---------|--------:|---------:|---------:|---------:|--------:|--------:|
+|2  |.colSums  | 0.001835| 0.0023575| 0.0027872| 0.0026750| 0.003115| 0.009823|
+|1  |colSums   | 0.004160| 0.0048715| 0.0055245| 0.0054045| 0.006169| 0.009909|
+|3  |apply+sum | 0.027893| 0.0289985| 0.0301609| 0.0295925| 0.030241| 0.071594|
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------|------:|------:|------:|------:|------:|------:|
-|2  |.colSums  |  1.000|  1.000|  1.000|  1.000|  1.000|  1.000|
-|1  |colSums   |  2.181|  2.071|  2.626|  2.375|  3.131|  2.454|
-|3  |apply+sum | 20.175| 16.784| 18.194| 18.840| 17.735| 17.613|
+|   |expr      |      min|        lq|      mean|    median|       uq|      max|
+|:--|:---------|--------:|---------:|---------:|---------:|--------:|--------:|
+|2  |.colSums  |  1.00000|  1.000000|  1.000000|  1.000000| 1.000000| 1.000000|
+|1  |colSums   |  2.26703|  2.066384|  1.982111|  2.020374| 1.980417| 1.008755|
+|3  |apply+sum | 15.20054| 12.300530| 10.821374| 11.062617| 9.708186| 7.288405|
 _Table: Benchmarking of rowSums(), .rowSums() and apply+sum() on double+10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------|------:|------:|------:|------:|------:|------:|
-|2  |.rowSums  | 0.0046| 0.0062| 0.0072| 0.0073| 0.0081| 0.0158|
-|1  |rowSums   | 0.0104| 0.0127| 0.0161| 0.0141| 0.0162| 0.1736|
-|3  |apply+sum | 0.0870| 0.0985| 0.1071| 0.1011| 0.1032| 0.5301|
+|   |expr      |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |.rowSums  | 0.001792| 0.0022880| 0.0025045| 0.0024480| 0.0026260| 0.005815|
+|1  |rowSums   | 0.003969| 0.0046550| 0.0052356| 0.0052530| 0.0056235| 0.011444|
+|3  |apply+sum | 0.028411| 0.0294445| 0.0306228| 0.0299985| 0.0306080| 0.072636|
 
 
-|   |expr      |   min|     lq|   mean| median|    uq|   max|
-|:--|:---------|-----:|------:|------:|------:|-----:|-----:|
-|2  |.rowSums  |  1.00|  1.000|  1.000|  1.000|  1.00|  1.00|
-|1  |rowSums   |  2.25|  2.062|  2.236|  1.921|  2.00| 11.00|
-|3  |apply+sum | 18.83| 15.998| 14.859| 13.814| 12.76| 33.58|
+|   |expr      |       min|        lq|      mean|    median|       uq|       max|
+|:--|:---------|---------:|---------:|---------:|---------:|--------:|---------:|
+|2  |.rowSums  |  1.000000|  1.000000|  1.000000|  1.000000|  1.00000|  1.000000|
+|1  |rowSums   |  2.214844|  2.034528|  2.090476|  2.145833|  2.14147|  1.968014|
+|3  |apply+sum | 15.854353| 12.869100| 12.227002| 12.254289| 11.65575| 12.491144|
 _Figure: Benchmarking of colSums(), .colSums() and apply+sum() on double+10x10 data  as well as rowSums(), .rowSums() and apply+sum() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colSums,double,10x10,benchmark.png)
@@ -598,16 +598,16 @@ _Table: Benchmarking of colSums() and rowSums() on double+10x10 data (original a
 
 
 
-|   |expr    |   min|    lq|  mean| median|    uq|    max|
-|:--|:-------|-----:|-----:|-----:|------:|-----:|------:|
-|2  |rowSums | 10.39| 12.70| 16.12|  14.05| 16.17| 173.62|
-|1  |colSums |  9.24| 11.16| 16.80|  14.63| 22.91|  41.58|
+|   |expr    |   min|     lq|    mean| median|     uq|    max|
+|:--|:-------|-----:|------:|-------:|------:|------:|------:|
+|2  |rowSums | 3.969| 4.6550| 5.23564| 5.2530| 5.6235| 11.444|
+|1  |colSums | 4.160| 4.8715| 5.52446| 5.4045| 6.1690|  9.909|
 
 
-|   |expr    |   min|     lq|  mean| median|    uq|    max|
-|:--|:-------|-----:|------:|-----:|------:|-----:|------:|
-|2  |rowSums | 1.000| 1.0000| 1.000|  1.000| 1.000| 1.0000|
-|1  |colSums | 0.889| 0.8788| 1.042|  1.041| 1.417| 0.2395|
+|   |expr    |      min|       lq|     mean|   median|       uq|       max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |rowSums | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|1  |colSums | 1.048123| 1.046509| 1.055164| 1.028841| 1.097004| 0.8658686|
 _Figure: Benchmarking of colSums() and rowSums() on double+10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colSums_vs_rowSums,double,10x10,benchmark.png)
@@ -617,16 +617,16 @@ _Figure: Benchmarking of colSums() and rowSums() on double+10x10 data (original 
 ```r
 > X <- data[["100x100"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   805675 43.1    1442291  77.1  1442291  77.1
-Vcells 12398411 94.6   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  779647 41.7    1442291 77.1  1442291  77.1
+Vcells 1227690  9.4    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colSums = colSums(X, na.rm = FALSE), .colSums = .colSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 2L, FUN = sum, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   805669 43.1    1442291  77.1  1442291  77.1
-Vcells 12408454 94.7   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  779641 41.7    1442291 77.1  1442291  77.1
+Vcells 1237733  9.5    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowSums = rowSums(X, na.rm = FALSE), .rowSums = .rowSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 1L, FUN = sum, na.rm = FALSE), unit = "ms")
 ```
@@ -635,34 +635,34 @@ _Table: Benchmarking of colSums(), .colSums() and apply+sum() on double+100x100 
 
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------|------:|------:|------:|------:|------:|------:|
-|2  |.colSums  | 0.0108| 0.0129| 0.0179| 0.0160| 0.0189| 0.1251|
-|1  |colSums   | 0.0146| 0.0206| 0.0271| 0.0246| 0.0318| 0.0597|
-|3  |apply+sum | 0.3934| 0.4706| 0.6029| 0.6608| 0.7074| 1.2523|
+|   |expr      |      min|        lq|      mean|   median|        uq|      max|
+|:--|:---------|--------:|---------:|---------:|--------:|---------:|--------:|
+|2  |.colSums  | 0.009457| 0.0100415| 0.0106070| 0.010449| 0.0110220| 0.014552|
+|1  |colSums   | 0.012368| 0.0130510| 0.0141525| 0.014083| 0.0147680| 0.032843|
+|3  |apply+sum | 0.230297| 0.2336050| 0.2680988| 0.239207| 0.2430135| 2.991474|
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------|------:|------:|------:|------:|------:|-------:|
-|2  |.colSums  |  1.000|  1.000|  1.000|  1.000|  1.000|  1.0000|
-|1  |colSums   |  1.357|  1.597|  1.511|  1.542|  1.684|  0.4769|
-|3  |apply+sum | 36.499| 36.488| 33.598| 41.359| 37.499| 10.0092|
+|   |expr      |       min|        lq|      mean|    median|        uq|        max|
+|:--|:---------|---------:|---------:|---------:|---------:|---------:|----------:|
+|2  |.colSums  |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|   1.000000|
+|1  |colSums   |  1.307814|  1.299706|  1.334257|  1.347784|  1.339866|   2.256941|
+|3  |apply+sum | 24.352014| 23.263955| 25.275596| 22.892813| 22.048040| 205.571330|
 _Table: Benchmarking of rowSums(), .rowSums() and apply+sum() on double+100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------|------:|------:|------:|------:|------:|------:|
-|2  |.rowSums  | 0.0262| 0.0273| 0.0314| 0.0293| 0.0341| 0.0758|
-|1  |rowSums   | 0.0293| 0.0316| 0.0398| 0.0354| 0.0448| 0.0758|
-|3  |apply+sum | 0.3896| 0.4154| 0.5039| 0.4825| 0.5243| 0.7976|
+|   |expr      |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |.rowSums  | 0.027439| 0.0281155| 0.0284921| 0.0283635| 0.0287465| 0.035246|
+|1  |rowSums   | 0.029808| 0.0305905| 0.0315108| 0.0312210| 0.0321340| 0.037932|
+|3  |apply+sum | 0.230598| 0.2353190| 0.2706525| 0.2403990| 0.2455270| 3.040013|
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|   max|
-|:--|:---------|------:|------:|------:|------:|------:|-----:|
-|2  |.rowSums  |  1.000|  1.000|  1.000|   1.00|  1.000|  1.00|
-|1  |rowSums   |  1.118|  1.155|  1.265|   1.21|  1.316|  1.00|
-|3  |apply+sum | 14.882| 15.197| 16.030|  16.49| 15.390| 10.52|
+|   |expr      |      min|       lq|     mean|   median|       uq|       max|
+|:--|:---------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |.rowSums  | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|1  |rowSums   | 1.086337| 1.088030| 1.105948| 1.100746| 1.117840|  1.076207|
+|3  |apply+sum | 8.404023| 8.369725| 9.499200| 8.475646| 8.541109| 86.251291|
 _Figure: Benchmarking of colSums(), .colSums() and apply+sum() on double+100x100 data  as well as rowSums(), .rowSums() and apply+sum() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colSums,double,100x100,benchmark.png)
@@ -671,16 +671,16 @@ _Table: Benchmarking of colSums() and rowSums() on double+100x100 data (original
 
 
 
-|expr    |   min|    lq|  mean| median|    uq|   max|
-|:-------|-----:|-----:|-----:|------:|-----:|-----:|
-|colSums | 14.63| 20.60| 27.11|  24.64| 31.76| 59.67|
-|rowSums | 29.26| 31.57| 39.77|  35.42| 44.85| 75.84|
+|   |expr    |    min|      lq|     mean| median|     uq|    max|
+|:--|:-------|------:|-------:|--------:|------:|------:|------:|
+|1  |colSums | 12.368| 13.0510| 14.15249| 14.083| 14.768| 32.843|
+|2  |rowSums | 29.808| 30.5905| 31.51081| 31.221| 32.134| 37.932|
 
 
-|expr    | min|    lq|  mean| median|    uq|   max|
-|:-------|---:|-----:|-----:|------:|-----:|-----:|
-|colSums |   1| 1.000| 1.000|  1.000| 1.000| 1.000|
-|rowSums |   2| 1.533| 1.467|  1.438| 1.412| 1.271|
+|   |expr    |      min|      lq|     mean|   median|       uq|      max|
+|:--|:-------|--------:|-------:|--------:|--------:|--------:|--------:|
+|1  |colSums | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowSums | 2.410091| 2.34392| 2.226521| 2.216928| 2.175921| 1.154949|
 _Figure: Benchmarking of colSums() and rowSums() on double+100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colSums_vs_rowSums,double,100x100,benchmark.png)
@@ -690,16 +690,16 @@ _Figure: Benchmarking of colSums() and rowSums() on double+100x100 data (origina
 ```r
 > X <- data[["1000x10"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   805715 43.1    1442291  77.1  1442291  77.1
-Vcells 12399215 94.6   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  779683 41.7    1442291 77.1  1442291  77.1
+Vcells 1228567  9.4    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colSums = colSums(X, na.rm = FALSE), .colSums = .colSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 2L, FUN = sum, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   805709 43.1    1442291  77.1  1442291  77.1
-Vcells 12409258 94.7   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  779677 41.7    1442291 77.1  1442291  77.1
+Vcells 1238610  9.5    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowSums = rowSums(X, na.rm = FALSE), .rowSums = .rowSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 1L, FUN = sum, na.rm = FALSE), unit = "ms")
 ```
@@ -708,34 +708,34 @@ _Table: Benchmarking of colSums(), .colSums() and apply+sum() on double+1000x10 
 
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------|------:|------:|------:|------:|------:|------:|
-|2  |.colSums  | 0.0123| 0.0169| 0.0186| 0.0181| 0.0200| 0.0262|
-|1  |colSums   | 0.0154| 0.0239| 0.0274| 0.0250| 0.0296| 0.1032|
-|3  |apply+sum | 0.2314| 0.3178| 0.3969| 0.4188| 0.4675| 0.5832|
+|   |expr      |      min|        lq|      mean|   median|        uq|      max|
+|:--|:---------|--------:|---------:|---------:|--------:|---------:|--------:|
+|2  |.colSums  | 0.009975| 0.0106305| 0.0113273| 0.010948| 0.0118640| 0.021974|
+|1  |colSums   | 0.012721| 0.0134160| 0.0148047| 0.013904| 0.0153705| 0.053304|
+|3  |apply+sum | 0.130720| 0.1325965| 0.1513293| 0.133760| 0.1352455| 1.761510|
 
 
-|   |expr      |   min|     lq|  mean| median|     uq|    max|
-|:--|:---------|-----:|------:|-----:|------:|------:|------:|
-|2  |.colSums  |  1.00|  1.000|  1.00|  1.000|  1.000|  1.000|
-|1  |colSums   |  1.25|  1.409|  1.47|  1.383|  1.481|  3.941|
-|3  |apply+sum | 18.78| 18.760| 21.28| 23.148| 23.354| 22.279|
+|   |expr      |       min|        lq|      mean|    median|        uq|       max|
+|:--|:---------|---------:|---------:|---------:|---------:|---------:|---------:|
+|2  |.colSums  |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|
+|1  |colSums   |  1.275288|  1.262029|  1.306986|  1.270004|  1.295558|  2.425776|
+|3  |apply+sum | 13.104762| 12.473214| 13.359663| 12.217757| 11.399654| 80.163375|
 _Table: Benchmarking of rowSums(), .rowSums() and apply+sum() on double+1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------|------:|------:|------:|------:|------:|------:|
-|2  |.rowSums  | 0.0373| 0.0393| 0.0451| 0.0412| 0.0427| 0.2776|
-|1  |rowSums   | 0.0443| 0.0483| 0.0571| 0.0572| 0.0616| 0.0947|
-|3  |apply+sum | 0.3838| 0.4054| 0.4440| 0.4329| 0.4602| 1.2080|
+|   |expr      |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |.rowSums  | 0.028959| 0.0309235| 0.0314002| 0.0313630| 0.0317750| 0.036305|
+|1  |rowSums   | 0.032700| 0.0334810| 0.0347331| 0.0346110| 0.0351575| 0.048823|
+|3  |apply+sum | 0.142533| 0.1449080| 0.1652696| 0.1464245| 0.1487395| 1.908305|
 
 
-|   |expr      |    min|    lq|  mean| median|     uq|    max|
-|:--|:---------|------:|-----:|-----:|------:|------:|------:|
-|2  |.rowSums  |  1.000|  1.00| 1.000|  1.000|  1.000| 1.0000|
-|1  |rowSums   |  1.186|  1.23| 1.265|  1.388|  1.441| 0.3412|
-|3  |apply+sum | 10.278| 10.32| 9.840| 10.509| 10.770| 4.3523|
+|   |expr      |      min|       lq|     mean|   median|       uq|       max|
+|:--|:---------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |.rowSums  | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|1  |rowSums   | 1.129183| 1.082704| 1.106140| 1.103562| 1.106452|  1.344801|
+|3  |apply+sum | 4.921890| 4.686015| 5.263326| 4.668702| 4.681023| 52.563146|
 _Figure: Benchmarking of colSums(), .colSums() and apply+sum() on double+1000x10 data  as well as rowSums(), .rowSums() and apply+sum() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colSums,double,1000x10,benchmark.png)
@@ -744,16 +744,16 @@ _Table: Benchmarking of colSums() and rowSums() on double+1000x10 data (original
 
 
 
-|expr    |   min|    lq|  mean| median|    uq|   max|
-|:-------|-----:|-----:|-----:|------:|-----:|-----:|
-|colSums | 15.40| 23.87| 27.41|  25.02| 29.64| 103.2|
-|rowSums | 44.27| 48.31| 57.09|  57.17| 61.59|  94.7|
+|   |expr    |    min|     lq|     mean| median|      uq|    max|
+|:--|:-------|------:|------:|--------:|------:|-------:|------:|
+|1  |colSums | 12.721| 13.416| 14.80466| 13.904| 15.3705| 53.304|
+|2  |rowSums | 32.700| 33.481| 34.73306| 34.611| 35.1575| 48.823|
 
 
-|expr    |   min|    lq|  mean| median|    uq|    max|
-|:-------|-----:|-----:|-----:|------:|-----:|------:|
-|colSums | 1.000| 1.000| 1.000|  1.000| 1.000| 1.0000|
-|rowSums | 2.875| 2.024| 2.083|  2.285| 2.078| 0.9179|
+|   |expr    |      min|       lq|    mean|   median|       uq|      max|
+|:--|:-------|--------:|--------:|-------:|--------:|--------:|--------:|
+|1  |colSums | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000| 1.000000|
+|2  |rowSums | 2.570553| 2.495602| 2.34609| 2.489284| 2.287336| 0.915935|
 _Figure: Benchmarking of colSums() and rowSums() on double+1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colSums_vs_rowSums,double,1000x10,benchmark.png)
@@ -763,16 +763,16 @@ _Figure: Benchmarking of colSums() and rowSums() on double+1000x10 data (origina
 ```r
 > X <- data[["10x1000"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   805745 43.1    1442291  77.1  1442291  77.1
-Vcells 12399233 94.6   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  779721 41.7    1442291 77.1  1442291  77.1
+Vcells 1228593  9.4    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colSums = colSums(X, na.rm = FALSE), .colSums = .colSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 2L, FUN = sum, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   805739 43.1    1442291  77.1  1442291  77.1
-Vcells 12409276 94.7   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  779715 41.7    1442291 77.1  1442291  77.1
+Vcells 1238636  9.5    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowSums = rowSums(X, na.rm = FALSE), .rowSums = .rowSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 1L, FUN = sum, na.rm = FALSE), unit = "ms")
 ```
@@ -781,34 +781,34 @@ _Table: Benchmarking of colSums(), .colSums() and apply+sum() on double+10x1000 
 
 
 
-|   |expr      |    min|     lq|   mean| median|    uq|    max|
-|:--|:---------|------:|------:|------:|------:|-----:|------:|
-|2  |.colSums  | 0.0119| 0.0139| 0.0262| 0.0210| 0.037| 0.0493|
-|1  |colSums   | 0.0158| 0.0185| 0.0380| 0.0366| 0.052| 0.0951|
-|3  |apply+sum | 1.9937| 2.1394| 3.0565| 3.4386| 3.681| 7.2175|
+|   |expr      |      min|       lq|      mean|    median|        uq|      max|
+|:--|:---------|--------:|--------:|---------:|---------:|---------:|--------:|
+|2  |.colSums  | 0.010014| 0.010746| 0.0118836| 0.0114395| 0.0122525| 0.021991|
+|1  |colSums   | 0.013122| 0.013909| 0.0155095| 0.0148080| 0.0160535| 0.026505|
+|3  |apply+sum | 1.100230| 1.152117| 1.2093126| 1.1706635| 1.1964265| 2.851798|
 
 
-|   |expr      |     min|      lq|    mean|  median|     uq|    max|
-|:--|:---------|-------:|-------:|-------:|-------:|------:|------:|
-|2  |.colSums  |   1.000|   1.000|   1.000|   1.000|  1.000|   1.00|
-|1  |colSums   |   1.323|   1.333|   1.453|   1.743|  1.406|   1.93|
-|3  |apply+sum | 167.059| 154.368| 116.861| 163.891| 99.595| 146.47|
+|   |expr      |        min|         lq|       mean|     median|        uq|        max|
+|:--|:---------|----------:|----------:|----------:|----------:|---------:|----------:|
+|2  |.colSums  |   1.000000|   1.000000|   1.000000|   1.000000|  1.000000|   1.000000|
+|1  |colSums   |   1.310366|   1.294342|   1.305119|   1.294462|  1.310222|   1.205266|
+|3  |apply+sum | 109.869183| 107.213614| 101.763240| 102.335198| 97.647541| 129.680233|
 _Table: Benchmarking of rowSums(), .rowSums() and apply+sum() on double+10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------|------:|------:|------:|------:|------:|------:|
-|2  |.rowSums  | 0.0277| 0.0352| 0.0428| 0.0406| 0.0500| 0.0627|
-|1  |rowSums   | 0.0320| 0.0481| 0.0601| 0.0595| 0.0699| 0.0959|
-|3  |apply+sum | 2.0114| 2.1149| 3.0317| 3.3112| 3.7622| 7.5085|
+|   |expr      |      min|        lq|      mean|    median|        uq|      max|
+|:--|:---------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |.rowSums  | 0.028175| 0.0290705| 0.0301376| 0.0294675| 0.0311455| 0.039557|
+|1  |rowSums   | 0.030761| 0.0317005| 0.0331681| 0.0329620| 0.0336100| 0.046938|
+|3  |apply+sum | 1.086800| 1.1515535| 1.2155725| 1.1820095| 1.2235600| 2.688010|
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------|------:|------:|------:|------:|------:|-------:|
-|2  |.rowSums  |  1.000|  1.000|  1.000|  1.000|  1.000|   1.000|
-|1  |rowSums   |  1.153|  1.366|  1.403|  1.464|  1.396|   1.528|
-|3  |apply+sum | 72.566| 60.042| 70.808| 81.529| 75.175| 119.660|
+|   |expr      |       min|       lq|      mean|    median|        uq|       max|
+|:--|:---------|---------:|--------:|---------:|---------:|---------:|---------:|
+|2  |.rowSums  |  1.000000|  1.00000|  1.000000|  1.000000|  1.000000|  1.000000|
+|1  |rowSums   |  1.091784|  1.09047|  1.100553|  1.118588|  1.079129|  1.186592|
+|3  |apply+sum | 38.573203| 39.61244| 40.334018| 40.112310| 39.285290| 67.952828|
 _Figure: Benchmarking of colSums(), .colSums() and apply+sum() on double+10x1000 data  as well as rowSums(), .rowSums() and apply+sum() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colSums,double,10x1000,benchmark.png)
@@ -817,16 +817,16 @@ _Table: Benchmarking of colSums() and rowSums() on double+10x1000 data (original
 
 
 
-|expr    |   min|    lq|  mean| median|    uq|   max|
-|:-------|-----:|-----:|-----:|------:|-----:|-----:|
-|colSums | 15.78| 18.48| 38.00|  36.57| 51.97| 95.08|
-|rowSums | 31.95| 48.12| 60.07|  59.48| 69.87| 95.85|
+|   |expr    |    min|      lq|     mean| median|      uq|    max|
+|:--|:-------|------:|-------:|--------:|------:|-------:|------:|
+|1  |colSums | 13.122| 13.9090| 15.50950| 14.808| 16.0535| 26.505|
+|2  |rowSums | 30.761| 31.7005| 33.16809| 32.962| 33.6100| 46.938|
 
 
-|expr    |   min|    lq|  mean| median|    uq|   max|
-|:-------|-----:|-----:|-----:|------:|-----:|-----:|
-|colSums | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|rowSums | 2.024| 2.604| 1.581|  1.626| 1.344| 1.008|
+|   |expr    |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colSums | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowSums | 2.344231| 2.279136| 2.138566| 2.225959| 2.093624| 1.770911|
 _Figure: Benchmarking of colSums() and rowSums() on double+10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colSums_vs_rowSums,double,10x1000,benchmark.png)
@@ -836,16 +836,16 @@ _Figure: Benchmarking of colSums() and rowSums() on double+10x1000 data (origina
 ```r
 > X <- data[["100x1000"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   805789 43.1    1442291  77.1  1442291  77.1
-Vcells 12400190 94.7   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  779754 41.7    1442291 77.1  1442291  77.1
+Vcells 1229647  9.4    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colSums = colSums(X, na.rm = FALSE), .colSums = .colSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 2L, FUN = sum, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   805783 43.1    1442291  77.1  1442291  77.1
-Vcells 12500233 95.4   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  779748 41.7    1442291 77.1  1442291  77.1
+Vcells 1329690 10.2    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowSums = rowSums(X, na.rm = FALSE), .rowSums = .rowSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 1L, FUN = sum, na.rm = FALSE), unit = "ms")
 ```
@@ -854,34 +854,34 @@ _Table: Benchmarking of colSums(), .colSums() and apply+sum() on double+100x1000
 
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------|------:|------:|------:|------:|------:|-------:|
-|2  |.colSums  | 0.0893| 0.1178| 0.1510| 0.1272| 0.1996|  0.2521|
-|1  |colSums   | 0.0962| 0.1263| 0.1671| 0.1453| 0.2239|  0.3626|
-|3  |apply+sum | 3.6232| 6.0942| 6.2943| 6.3165| 6.7892| 25.6360|
+|   |expr      |      min|        lq|      mean|   median|        uq|      max|
+|:--|:---------|--------:|---------:|---------:|--------:|---------:|--------:|
+|2  |.colSums  | 0.076036| 0.0774665| 0.0798331| 0.078533| 0.0808305| 0.094202|
+|1  |colSums   | 0.080693| 0.0818875| 0.0858771| 0.083326| 0.0875185| 0.125964|
+|3  |apply+sum | 2.108947| 2.1614290| 2.7357473| 2.216827| 2.2986675| 6.801433|
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------|------:|------:|------:|------:|------:|-------:|
-|2  |.colSums  |  1.000|  1.000|  1.000|  1.000|  1.000|   1.000|
-|1  |colSums   |  1.078|  1.072|  1.107|  1.142|  1.121|   1.438|
-|3  |apply+sum | 40.569| 51.735| 41.697| 49.647| 34.014| 101.671|
+|   |expr      |       min|       lq|      mean|    median|        uq|       max|
+|:--|:---------|---------:|--------:|---------:|---------:|---------:|---------:|
+|2  |.colSums  |  1.000000|  1.00000|  1.000000|  1.000000|  1.000000|  1.000000|
+|1  |colSums   |  1.061247|  1.05707|  1.075708|  1.061032|  1.082741|  1.337169|
+|3  |apply+sum | 27.736164| 27.90147| 34.268334| 28.227968| 28.438121| 72.200516|
 _Table: Benchmarking of rowSums(), .rowSums() and apply+sum() on double+100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------|------:|------:|------:|------:|------:|-------:|
-|2  |.rowSums  | 0.2387| 0.2812| 0.3175| 0.3282| 0.3515|  0.5663|
-|1  |rowSums   | 0.2460| 0.3118| 0.3485| 0.3574| 0.3848|  0.5001|
-|3  |apply+sum | 3.7791| 6.3063| 6.9822| 6.9763| 7.4048| 28.5705|
+|   |expr      |      min|       lq|      mean|    median|       uq|      max|
+|:--|:---------|--------:|--------:|---------:|---------:|--------:|--------:|
+|2  |.rowSums  | 0.255035| 0.262779| 0.2674528| 0.2637885| 0.271629| 0.310559|
+|1  |rowSums   | 0.258980| 0.266426| 0.2714091| 0.2681870| 0.277091| 0.294700|
+|3  |apply+sum | 2.182533| 2.257716| 2.9042332| 2.3307310| 2.581419| 6.759499|
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------|------:|------:|------:|------:|------:|-------:|
-|2  |.rowSums  |  1.000|  1.000|  1.000|  1.000|  1.000|  1.0000|
-|1  |rowSums   |  1.031|  1.109|  1.098|  1.089|  1.095|  0.8831|
-|3  |apply+sum | 15.834| 22.426| 21.994| 21.258| 21.068| 50.4540|
+|   |expr      |      min|       lq|      mean|   median|       uq|       max|
+|:--|:---------|--------:|--------:|---------:|--------:|--------:|---------:|
+|2  |.rowSums  | 1.000000| 1.000000|  1.000000| 1.000000| 1.000000|  1.000000|
+|1  |rowSums   | 1.015469| 1.013879|  1.014792| 1.016674| 1.020108|  0.948934|
+|3  |apply+sum | 8.557778| 8.591693| 10.858862| 8.835605| 9.503474| 21.765587|
 _Figure: Benchmarking of colSums(), .colSums() and apply+sum() on double+100x1000 data  as well as rowSums(), .rowSums() and apply+sum() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colSums,double,100x1000,benchmark.png)
@@ -890,16 +890,16 @@ _Table: Benchmarking of colSums() and rowSums() on double+100x1000 data (origina
 
 
 
-|expr    |    min|    lq|  mean| median|    uq|   max|
-|:-------|------:|-----:|-----:|------:|-----:|-----:|
-|colSums |  96.24| 126.3| 167.1|  145.3| 223.9| 362.6|
-|rowSums | 245.99| 311.8| 348.5|  357.4| 384.8| 500.1|
+|   |expr    |     min|       lq|      mean|  median|       uq|     max|
+|:--|:-------|-------:|--------:|---------:|-------:|--------:|-------:|
+|1  |colSums |  80.693|  81.8875|  85.87712|  83.326|  87.5185| 125.964|
+|2  |rowSums | 258.980| 266.4260| 271.40910| 268.187| 277.0910| 294.700|
 
 
-|expr    |   min|   lq|  mean| median|    uq|   max|
-|:-------|-----:|----:|-----:|------:|-----:|-----:|
-|colSums | 1.000| 1.00| 1.000|   1.00| 1.000| 1.000|
-|rowSums | 2.556| 2.47| 2.086|   2.46| 1.719| 1.379|
+|   |expr    |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colSums | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowSums | 3.209448| 3.253561| 3.160436| 3.218527| 3.166085| 2.339557|
 _Figure: Benchmarking of colSums() and rowSums() on double+100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colSums_vs_rowSums,double,100x1000,benchmark.png)
@@ -909,16 +909,16 @@ _Figure: Benchmarking of colSums() and rowSums() on double+100x1000 data (origin
 ```r
 > X <- data[["1000x100"]]
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   805820 43.1    1442291  77.1  1442291  77.1
-Vcells 12400209 94.7   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  779791 41.7    1442291 77.1  1442291  77.1
+Vcells 1229672  9.4    2840179 21.7 46931553 358.1
 > colStats <- microbenchmark(colSums = colSums(X, na.rm = FALSE), .colSums = .colSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 2L, FUN = sum, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
-           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells   805814 43.1    1442291  77.1  1442291  77.1
-Vcells 12500252 95.4   35610798 271.7 68120027 519.8
+          used (Mb) gc trigger (Mb) max used  (Mb)
+Ncells  779785 41.7    1442291 77.1  1442291  77.1
+Vcells 1329715 10.2    2840179 21.7 46931553 358.1
 > rowStats <- microbenchmark(rowSums = rowSums(X, na.rm = FALSE), .rowSums = .rowSums(X, m = nrow(X), 
 +     n = ncol(X), na.rm = FALSE), `apply+sum` = apply(X, MARGIN = 1L, FUN = sum, na.rm = FALSE), unit = "ms")
 ```
@@ -927,34 +927,34 @@ _Table: Benchmarking of colSums(), .colSums() and apply+sum() on double+1000x100
 
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------|------:|------:|------:|------:|------:|-------:|
-|2  |.colSums  | 0.1012| 0.1080| 0.1463| 0.1193| 0.1944|  0.3199|
-|1  |colSums   | 0.1078| 0.1272| 0.1731| 0.1517| 0.2331|  0.3218|
-|3  |apply+sum | 2.0183| 2.8562| 3.4913| 3.4213| 3.7648| 13.8918|
+|   |expr      |      min|        lq|      mean|    median|       uq|       max|
+|:--|:---------|--------:|---------:|---------:|---------:|--------:|---------:|
+|2  |.colSums  | 0.085373| 0.0869240| 0.0895129| 0.0885920| 0.090506|  0.102836|
+|1  |colSums   | 0.089162| 0.0916965| 0.0940184| 0.0930865| 0.095760|  0.111610|
+|3  |apply+sum | 1.131480| 1.1563995| 2.1517801| 1.1782555| 1.266831| 62.506872|
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|    max|
-|:--|:---------|------:|------:|------:|------:|------:|------:|
-|2  |.colSums  |  1.000|  1.000|  1.000|  1.000|  1.000|  1.000|
-|1  |colSums   |  1.065|  1.178|  1.183|  1.271|  1.199|  1.006|
-|3  |apply+sum | 19.935| 26.451| 23.861| 28.669| 19.366| 43.426|
+|   |expr      |       min|        lq|      mean|    median|        uq|       max|
+|:--|:---------|---------:|---------:|---------:|---------:|---------:|---------:|
+|2  |.colSums  |  1.000000|  1.000000|  1.000000|  1.000000|  1.000000|   1.00000|
+|1  |colSums   |  1.044382|  1.054904|  1.050334|  1.050733|  1.058051|   1.08532|
+|3  |apply+sum | 13.253371| 13.303570| 24.038782| 13.299796| 13.997205| 607.83064|
 _Table: Benchmarking of rowSums(), .rowSums() and apply+sum() on double+1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr      |    min|     lq|   mean| median|     uq|     max|
-|:--|:---------|------:|------:|------:|------:|------:|-------:|
-|2  |.rowSums  | 0.2437| 0.2510| 0.3148| 0.3199| 0.3549|  0.4030|
-|1  |rowSums   | 0.2498| 0.3049| 0.3506| 0.3493| 0.3923|  0.8454|
-|3  |apply+sum | 2.1534| 3.4057| 4.2447| 4.0776| 4.9155| 14.3457|
+|   |expr      |      min|       lq|      mean|    median|        uq|      max|
+|:--|:---------|--------:|--------:|---------:|---------:|---------:|--------:|
+|2  |.rowSums  | 0.260057| 0.261148| 0.2697548| 0.2624550| 0.2791510| 0.330267|
+|1  |rowSums   | 0.263591| 0.264534| 0.2757404| 0.2689095| 0.2870905| 0.415804|
+|3  |apply+sum | 1.151927| 1.176212| 1.6175446| 1.2013580| 1.6032645| 5.201148|
 
 
-|   |expr      |   min|     lq|   mean| median|     uq|    max|
-|:--|:---------|-----:|------:|------:|------:|------:|------:|
-|2  |.rowSums  | 1.000|  1.000|  1.000|  1.000|  1.000|  1.000|
-|1  |rowSums   | 1.025|  1.215|  1.114|  1.092|  1.105|  2.097|
-|3  |apply+sum | 8.837| 13.569| 13.484| 12.747| 13.849| 35.593|
+|   |expr      |      min|       lq|     mean|   median|       uq|       max|
+|:--|:---------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |.rowSums  | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|1  |rowSums   | 1.013589| 1.012966| 1.022189| 1.024593| 1.028442|  1.258994|
+|3  |apply+sum | 4.429517| 4.504005| 5.996351| 4.577387| 5.743359| 15.748313|
 _Figure: Benchmarking of colSums(), .colSums() and apply+sum() on double+1000x100 data  as well as rowSums(), .rowSums() and apply+sum() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colSums,double,1000x100,benchmark.png)
@@ -963,16 +963,16 @@ _Table: Benchmarking of colSums() and rowSums() on double+1000x100 data (origina
 
 
 
-|expr    |   min|    lq|  mean| median|    uq|   max|
-|:-------|-----:|-----:|-----:|------:|-----:|-----:|
-|colSums | 107.8| 127.2| 173.1|  151.7| 233.1| 321.8|
-|rowSums | 249.8| 304.9| 350.6|  349.3| 392.3| 845.4|
+|   |expr    |     min|       lq|      mean|   median|       uq|     max|
+|:--|:-------|-------:|--------:|---------:|--------:|--------:|-------:|
+|1  |colSums |  89.162|  91.6965|  94.01837|  93.0865|  95.7600| 111.610|
+|2  |rowSums | 263.591| 264.5340| 275.74036| 268.9095| 287.0905| 415.804|
 
 
-|expr    |   min|    lq|  mean| median|    uq|   max|
-|:-------|-----:|-----:|-----:|------:|-----:|-----:|
-|colSums | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|rowSums | 2.318| 2.396| 2.025|  2.303| 1.683| 2.627|
+|   |expr    |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colSums | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowSums | 2.956316| 2.884887| 2.932835| 2.888813| 2.998021| 3.725509|
 _Figure: Benchmarking of colSums() and rowSums() on double+1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colSums_vs_rowSums,double,1000x100,benchmark.png)
@@ -984,39 +984,37 @@ _Figure: Benchmarking of colSums() and rowSums() on double+1000x100 data (origin
 
 ### Session information
 ```r
-R Under development (unstable) (2015-02-27 r67909)
-Platform: x86_64-w64-mingw32/x64 (64-bit)
-Running under: Windows 7 x64 (build 7601) Service Pack 1
+R version 3.2.1 RC (2015-06-10 r68509)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 14.04.2 LTS
 
 locale:
-[1] LC_COLLATE=English_United States.1252 
-[2] LC_CTYPE=English_United States.1252   
-[3] LC_MONETARY=English_United States.1252
-[4] LC_NUMERIC=C                          
-[5] LC_TIME=English_United States.1252    
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 
 attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
-[1] markdown_0.7.7          microbenchmark_1.4-2    matrixStats_0.14.0-9000
-[4] ggplot2_1.0.0           knitr_1.9.3             R.devices_2.13.0       
-[7] R.utils_2.0.0           R.oo_1.19.0             R.methodsS3_1.7.0      
+[1] markdown_0.7.7          microbenchmark_1.4-2    matrixStats_0.14.9-9000
+[4] ggplot2_1.0.1           knitr_1.10.5            R.devices_2.13.0       
+[7] R.utils_2.1.0           R.oo_1.19.0             R.methodsS3_1.7.0      
 
 loaded via a namespace (and not attached):
- [1] Rcpp_0.11.4         BiocGenerics_0.13.6 splines_3.2.0      
- [4] MASS_7.3-39         munsell_0.4.2       lattice_0.20-30    
- [7] colorspace_1.2-4    R.cache_0.11.1-9000 multcomp_1.3-9     
-[10] stringr_0.6.2       plyr_1.8.1          tools_3.2.0        
-[13] parallel_3.2.0      grid_3.2.0          Biobase_2.27.2     
-[16] gtable_0.1.2        TH.data_1.0-6       survival_2.38-1    
-[19] digest_0.6.8        R.rsp_0.20.0        reshape2_1.4.1     
-[22] formatR_1.0.3       base64enc_0.1-3     mime_0.2.1         
-[25] evaluate_0.5.7      labeling_0.3        sandwich_2.3-2     
-[28] scales_0.2.4        mvtnorm_1.0-2       zoo_1.7-12         
-[31] Cairo_1.5-6         proto_0.3-10       
+ [1] Rcpp_0.11.6         magrittr_1.5        BiocGenerics_0.14.0
+ [4] MASS_7.3-40         munsell_0.4.2       colorspace_1.2-6   
+ [7] R.cache_0.10.0      stringr_1.0.0       highr_0.5          
+[10] plyr_1.8.2          tools_3.2.1         parallel_3.2.1     
+[13] grid_3.2.1          Biobase_2.28.0      gtable_0.1.2       
+[16] digest_0.6.8        R.rsp_0.20.0        reshape2_1.4.1     
+[19] base64enc_0.1-2     mime_0.3.1          labeling_0.3       
+[22] stringi_0.4-1       scales_0.2.4        proto_0.3-10       
 ```
-Total processing time was 40.78 secs.
+Total processing time was 11.28 secs.
 
 
 ### Reproducibility
@@ -1033,12 +1031,12 @@ html <- matrixStats:::benchmark('colSums')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2015-03-02 17:22:15 (-0800 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2015-07-27 23:53:17 (+0800 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');
  link.rel = 'icon';
- link.href = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAADFBMVEX9/v0AAP/9/v3//wBEQjoBAAAABHRSTlP//wD//gy7CwAAAGJJREFUOI3N0rESwCAIA9Ag///PXdoiBk0HhmbNO49DMETQCexNCSyFgdlGoO5DYOr9ThLgPosA7osIQP0sHuDOog8UI/ALa988wzdwXJRctf4s+d36YPTJ6aMd8ux3+QO4ABTtB85yDAh9AAAAAElFTkSuQmCC"
+ link.href = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAABHVBMVEUAAAAAAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8BAf4CAv0DA/wdHeIeHuEgIN8kJNslJdomJtkoKNc+PsE/P8BAQL9BQb5tbZJvb5BwcI9yco1zc4yVlWqWlmmYmGeZmWaammXm5hnn5xjo6Bfq6hX29gn39wj4+Af//wDuRpPZAAAAX3RSTlMAAQIDCAoLDA0ODyMkJSYnPT4/QEFdX2JjZmdoamtsbnBxcqiqrq+xsrO0tbq8vcvMzc7h4uXn6Ovs+Pn6+////////////////////////////////////////////yKADR0AAAEeSURBVDiNvZNXV8JAEIUXCAEVK/aOXQQ7okQvSFPECvbg/v+f4eScELITiE94n7Jzv5xJZu4K8c/SYuNjQ1ovd3AtbYBkpBMDXezQ6gUcna8EuR9NWkahUqtV8tbTdoT5x1QsNT8l6aNRpMOhQgR3qPTSkrbMJzpuurssUuFVutSgwlzH18/ofanoEciEHWAJKP+ogFkCFhxgH3iXTE0g1fYjV7j+5sBXAZftHqPALfelrALDNhAH6l7gDpiwgUng3gvUgbhvixtgxAbCxh8fKVLAm99vWpMut1TfLLoHpWeBZxV4UEYtlrsta961zdCud91bSqiiRzwwByxS+oYauXVdMAWmTzuhPZkKcJ+kze7lLDeXnOl5NfwvTr/0C8BllPKPvS4yAAAAAElFTkSuQmCC"
  document.getElementsByTagName('head')[0].appendChild(link);
 </script>
 

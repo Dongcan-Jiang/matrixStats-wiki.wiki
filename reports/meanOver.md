@@ -72,9 +72,9 @@ and
 ```r
 > x <- data[["n=1000"]]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755108  93.8    2637877 140.9  2637877 140.9
-Vcells 18338081 140.0   42812957 326.7 68120027 519.8
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1739297 92.9    2637877 140.9  2637877 140.9
+Vcells 7166953 54.7   45790384 349.4 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, refine = TRUE), meanOver_no_refine = meanOver(x, refine = FALSE), 
 +     mean = mean(x), mean.default = mean.default(x), unit = "ms")
 ```
@@ -83,20 +83,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.defaul
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|4  |mean.default       | 0.0042| 0.0046| 0.0052| 0.0050| 0.0054| 0.0181|
-|1  |meanOver           | 0.0058| 0.0065| 0.0111| 0.0069| 0.0077| 0.3083|
-|2  |meanOver_no_refine | 0.0058| 0.0065| 0.0075| 0.0069| 0.0075| 0.0281|
-|3  |mean               | 0.0119| 0.0135| 0.0172| 0.0142| 0.0152| 0.0789|
+|   |expr               |      min|        lq|      mean|    median|       uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|4  |mean.default       | 0.001924| 0.0020885| 0.0022786| 0.0022590| 0.002425| 0.003231|
+|2  |meanOver_no_refine | 0.003200| 0.0034430| 0.0036983| 0.0036435| 0.003897| 0.004974|
+|1  |meanOver           | 0.003183| 0.0034580| 0.0046628| 0.0036585| 0.003882| 0.102610|
+|3  |mean               | 0.003680| 0.0041870| 0.0047345| 0.0046105| 0.004838| 0.020068|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|    max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|------:|
-|4  |mean.default       | 1.000| 1.000| 1.000|  1.000| 1.000|  1.000|
-|1  |meanOver           | 1.364| 1.417| 2.109|  1.385| 1.429| 17.042|
-|2  |meanOver_no_refine | 1.364| 1.417| 1.431|  1.385| 1.393|  1.553|
-|3  |mean               | 2.818| 2.916| 3.275|  2.846| 2.821|  4.362|
+|   |expr               |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|4  |mean.default       | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|2  |meanOver_no_refine | 1.663202| 1.648552| 1.623005| 1.612882| 1.607010|  1.539462|
+|1  |meanOver           | 1.654366| 1.655734| 2.046304| 1.619522| 1.600825| 31.757970|
+|3  |mean               | 1.912682| 2.004788| 2.077770| 2.040947| 1.995051|  6.211080|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.default() on n=1000+all data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,n=1000,all,benchmark.png)
 
@@ -108,9 +108,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.defau
 [1] 0.2
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755368  93.8    2637877 140.9  2637877 140.9
-Vcells 18339882 140.0   42812957 326.7 68120027 519.8
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1739482 92.9    2637877 140.9  2637877 140.9
+Vcells 7168596 54.7   29305845 223.6 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -120,20 +120,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|1  |meanOver           | 0.0046| 0.0062| 0.0083| 0.0069| 0.0081| 0.1036|
-|2  |meanOver_no_refine | 0.0046| 0.0064| 0.0085| 0.0077| 0.0089| 0.0689|
-|4  |mean.default+[()   | 0.0085| 0.0100| 0.0134| 0.0112| 0.0123| 0.0731|
-|3  |mean+[()           | 0.0185| 0.0216| 0.0256| 0.0243| 0.0266| 0.0778|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |meanOver_no_refine | 0.003105| 0.0034525| 0.0037610| 0.0036810| 0.0040830| 0.004638|
+|1  |meanOver           | 0.003122| 0.0034970| 0.0040506| 0.0038465| 0.0041865| 0.024091|
+|4  |mean.default+[()   | 0.003993| 0.0044635| 0.0047986| 0.0048250| 0.0050940| 0.005839|
+|3  |mean+[()           | 0.006613| 0.0072345| 0.0080783| 0.0079825| 0.0082450| 0.030050|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|    max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|------:|
-|1  |meanOver           | 1.000| 1.000| 1.000|  1.000| 1.000| 1.0000|
-|2  |meanOver_no_refine | 1.000| 1.031| 1.027|  1.111| 1.095| 0.6654|
-|4  |mean.default+[()   | 1.833| 1.625| 1.613|  1.611| 1.524| 0.7063|
-|3  |mean+[()           | 4.000| 3.500| 3.081|  3.500| 3.285| 0.7509|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |meanOver_no_refine | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |meanOver           | 1.005475| 1.012889| 1.076995| 1.044961| 1.025349| 5.194265|
+|4  |mean.default+[()   | 1.285990| 1.292831| 1.275875| 1.310785| 1.247612| 1.258948|
+|3  |mean+[()           | 2.129791| 2.095438| 2.147896| 2.168568| 2.019348| 6.479086|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on integer+n=1000+0.2 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,integer,n=1000,0.2,benchmark.png)
 
@@ -144,9 +144,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 [1] 0.4
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755383  93.8    2637877 140.9  2637877 140.9
-Vcells 18340510 140.0   42812957 326.7 68120027 519.8
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1739497 92.9    2637877 140.9  2637877 140.9
+Vcells 7169224 54.7   23444676 178.9 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -156,20 +156,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|2  |meanOver_no_refine | 0.0050| 0.0065| 0.0073| 0.0069| 0.0079| 0.0135|
-|1  |meanOver           | 0.0046| 0.0065| 0.0075| 0.0073| 0.0081| 0.0289|
-|4  |mean.default+[()   | 0.0104| 0.0123| 0.0141| 0.0127| 0.0135| 0.0724|
-|3  |mean+[()           | 0.0212| 0.0227| 0.0249| 0.0239| 0.0250| 0.0712|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |meanOver           | 0.003282| 0.0036500| 0.0039238| 0.0038620| 0.0042015| 0.004943|
+|2  |meanOver_no_refine | 0.003265| 0.0036440| 0.0040902| 0.0038960| 0.0042095| 0.021544|
+|4  |mean.default+[()   | 0.004582| 0.0050505| 0.0054404| 0.0053250| 0.0055775| 0.013887|
+|3  |mean+[()           | 0.007164| 0.0077155| 0.0083091| 0.0082595| 0.0085750| 0.024006|
 
 
-|   |expr               |    min|    lq|  mean| median|    uq|   max|
-|:--|:------------------|------:|-----:|-----:|------:|-----:|-----:|
-|2  |meanOver_no_refine | 1.0000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|1  |meanOver           | 0.9231| 1.000| 1.028|  1.056| 1.024| 2.143|
-|4  |mean.default+[()   | 2.0769| 1.882| 1.927|  1.833| 1.707| 5.371|
-|3  |mean+[()           | 4.2304| 3.470| 3.399|  3.444| 3.170| 5.285|
+|   |expr               |       min|        lq|     mean|   median|       uq|      max|
+|:--|:------------------|---------:|---------:|--------:|--------:|--------:|--------:|
+|1  |meanOver           | 1.0000000| 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |meanOver_no_refine | 0.9948202| 0.9983562| 1.042395| 1.008804| 1.001904| 4.358487|
+|4  |mean.default+[()   | 1.3960999| 1.3836986| 1.386486| 1.378819| 1.327502| 2.809427|
+|3  |mean+[()           | 2.1828154| 2.1138356| 2.117586| 2.138659| 2.040938| 4.856565|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on integer+n=1000+0.4 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,integer,n=1000,0.4,benchmark.png)
 
@@ -180,9 +180,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 [1] 0.8
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755395  93.8    2637877 140.9  2637877 140.9
-Vcells 18340718 140.0   42812957 326.7 68120027 519.8
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1739509 92.9    2637877 140.9  2637877 140.9
+Vcells 7169432 54.7   23444676 178.9 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -192,20 +192,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|2  |meanOver_no_refine | 0.0065| 0.0077| 0.0087| 0.0085| 0.0092| 0.0289|
-|1  |meanOver           | 0.0065| 0.0077| 0.0089| 0.0085| 0.0092| 0.0254|
-|4  |mean.default+[()   | 0.0154| 0.0169| 0.0189| 0.0177| 0.0187| 0.0724|
-|3  |mean+[()           | 0.0239| 0.0281| 0.0300| 0.0289| 0.0308| 0.0724|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |meanOver           | 0.004157| 0.0046040| 0.0052012| 0.0048975| 0.0053315| 0.022017|
+|2  |meanOver_no_refine | 0.004140| 0.0046455| 0.0049708| 0.0049185| 0.0052350| 0.007428|
+|4  |mean.default+[()   | 0.006643| 0.0071575| 0.0076622| 0.0073580| 0.0077385| 0.015861|
+|3  |mean+[()           | 0.008928| 0.0096545| 0.0104294| 0.0102610| 0.0106480| 0.025447|
 
 
-|   |expr               |   min|   lq|  mean| median|    uq|   max|
-|:--|:------------------|-----:|----:|-----:|------:|-----:|-----:|
-|2  |meanOver_no_refine | 1.000| 1.00| 1.000|  1.000| 1.000| 1.000|
-|1  |meanOver           | 1.000| 1.00| 1.023|  1.000| 1.000| 0.880|
-|4  |mean.default+[()   | 2.353| 2.20| 2.181|  2.091| 2.021| 2.507|
-|3  |mean+[()           | 3.647| 3.65| 3.456|  3.409| 3.333| 2.507|
+|   |expr               |       min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|---------:|--------:|--------:|--------:|--------:|---------:|
+|1  |meanOver           | 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|2  |meanOver_no_refine | 0.9959105| 1.009014| 0.955714| 1.004288| 0.981900| 0.3373757|
+|4  |mean.default+[()   | 1.5980274| 1.554626| 1.473171| 1.502399| 1.451468| 0.7203979|
+|3  |mean+[()           | 2.1477027| 2.096981| 2.005203| 2.095151| 1.997186| 1.1557887|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on integer+n=1000+0.8 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,integer,n=1000,0.8,benchmark.png)
 
@@ -217,9 +217,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 ```r
 > x <- data[["n=10000"]]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755342  93.8    2637877 140.9  2637877 140.9
-Vcells 18340463 140.0   42812957 326.7 68120027 519.8
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1739456 92.9    2637877 140.9  2637877 140.9
+Vcells 7169170 54.7   23444676 178.9 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, refine = TRUE), meanOver_no_refine = meanOver(x, refine = FALSE), 
 +     mean = mean(x), mean.default = mean.default(x), unit = "ms")
 ```
@@ -228,20 +228,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.defaul
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|4  |mean.default       | 0.0108| 0.0116| 0.0156| 0.0119| 0.0214| 0.0504|
-|1  |meanOver           | 0.0150| 0.0158| 0.0195| 0.0166| 0.0243| 0.0543|
-|2  |meanOver_no_refine | 0.0150| 0.0162| 0.0190| 0.0166| 0.0243| 0.0269|
-|3  |mean               | 0.0166| 0.0177| 0.0236| 0.0185| 0.0308| 0.1436|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|4  |mean.default       | 0.009382| 0.0096270| 0.0097974| 0.0098215| 0.0099660| 0.010589|
+|3  |mean               | 0.011399| 0.0117635| 0.0123634| 0.0122980| 0.0125170| 0.029604|
+|1  |meanOver           | 0.013244| 0.0134915| 0.0137290| 0.0136875| 0.0139165| 0.014838|
+|2  |meanOver_no_refine | 0.013296| 0.0135365| 0.0139568| 0.0136995| 0.0138720| 0.032669|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|    max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|------:|
-|4  |mean.default       | 1.000| 1.000| 1.000|  1.000| 1.000| 1.0000|
-|1  |meanOver           | 1.393| 1.367| 1.252|  1.387| 1.135| 1.0763|
-|2  |meanOver_no_refine | 1.393| 1.400| 1.217|  1.387| 1.135| 0.5344|
-|3  |mean               | 1.536| 1.533| 1.514|  1.548| 1.441| 2.8473|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|4  |mean.default       | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|3  |mean               | 1.214986| 1.221928| 1.261898| 1.252151| 1.255970| 2.795731|
+|1  |meanOver           | 1.411639| 1.401423| 1.401279| 1.393626| 1.396398| 1.401266|
+|2  |meanOver_no_refine | 1.417182| 1.406097| 1.424537| 1.394848| 1.391933| 3.085183|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.default() on n=10000+all data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,n=10000,all,benchmark.png)
 
@@ -253,9 +253,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.defau
 [1] 0.2
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755419  93.8    2637877 140.9  2637877 140.9
-Vcells 18341794 140.0   42812957 326.7 68120027 519.8
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1739533 93.0    2637877 140.9  2637877 140.9
+Vcells 7170528 54.8   23444676 178.9 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -265,20 +265,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|1  |meanOver           | 0.0062| 0.0081| 0.0115| 0.0116| 0.0135| 0.0316|
-|2  |meanOver_no_refine | 0.0065| 0.0085| 0.0128| 0.0127| 0.0146| 0.0493|
-|4  |mean.default+[()   | 0.0177| 0.0283| 0.0383| 0.0335| 0.0354| 0.4947|
-|3  |mean+[()           | 0.0258| 0.0316| 0.0636| 0.0456| 0.0485| 1.5518|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |meanOver_no_refine | 0.007271| 0.0076690| 0.0082637| 0.0081710| 0.0087485| 0.009729|
+|1  |meanOver           | 0.007285| 0.0078505| 0.0085356| 0.0083095| 0.0087640| 0.028223|
+|4  |mean.default+[()   | 0.012572| 0.0131340| 0.0135384| 0.0134580| 0.0138635| 0.017074|
+|3  |mean+[()           | 0.015577| 0.0164620| 0.0170119| 0.0169045| 0.0172995| 0.036255|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|    max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|------:|
-|1  |meanOver           | 1.000| 1.000| 1.000|   1.00| 1.000|  1.000|
-|2  |meanOver_no_refine | 1.062| 1.048| 1.107|   1.10| 1.086|  1.561|
-|4  |mean.default+[()   | 2.875| 3.500| 3.317|   2.90| 2.628| 15.670|
-|3  |mean+[()           | 4.187| 3.904| 5.507|   3.95| 3.600| 49.157|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |meanOver_no_refine | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |meanOver           | 1.001926| 1.023667| 1.032903| 1.016950| 1.001772| 2.900915|
+|4  |mean.default+[()   | 1.729061| 1.712609| 1.638294| 1.647044| 1.584672| 1.754959|
+|3  |mean+[()           | 2.142346| 2.146564| 2.058625| 2.068841| 1.977425| 3.726488|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on integer+n=10000+0.2 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,integer,n=10000,0.2,benchmark.png)
 
@@ -289,9 +289,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 [1] 0.4
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755431  93.8    2637877 140.9  2637877 140.9
-Vcells 18343105 140.0   42812957 326.7 68120027 519.8
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1739545 93.0    2637877 140.9  2637877 140.9
+Vcells 7171843 54.8   23444676 178.9 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -301,20 +301,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|2  |meanOver_no_refine | 0.0092| 0.0108| 0.0517| 0.0115| 0.0127| 3.8580|
-|1  |meanOver           | 0.0096| 0.0108| 0.0133| 0.0116| 0.0131| 0.0674|
-|4  |mean.default+[()   | 0.0320| 0.0331| 0.0372| 0.0339| 0.0350| 0.1216|
-|3  |mean+[()           | 0.0397| 0.0416| 0.0505| 0.0427| 0.0443| 0.2244|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |meanOver           | 0.012234| 0.0127735| 0.0134310| 0.0133670| 0.0139485| 0.015020|
+|2  |meanOver_no_refine | 0.012251| 0.0128425| 0.0138329| 0.0137185| 0.0141120| 0.034285|
+|4  |mean.default+[()   | 0.022701| 0.0235260| 0.0246654| 0.0238365| 0.0244130| 0.032730|
+|3  |mean+[()           | 0.025866| 0.0267950| 0.0281770| 0.0274795| 0.0281070| 0.042146|
 
 
-|   |expr               |   min|    lq|   mean| median|    uq|    max|
-|:--|:------------------|-----:|-----:|------:|------:|-----:|------:|
-|2  |meanOver_no_refine | 1.000| 1.000| 1.0000|  1.000| 1.000| 1.0000|
-|1  |meanOver           | 1.042| 1.000| 0.2580|  1.000| 1.030| 0.0175|
-|4  |mean.default+[()   | 3.458| 3.071| 0.7207|  2.933| 2.758| 0.0315|
-|3  |mean+[()           | 4.291| 3.857| 0.9766|  3.700| 3.485| 0.0582|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |meanOver           | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |meanOver_no_refine | 1.001390| 1.005402| 1.029927| 1.026296| 1.011722| 2.282623|
+|4  |mean.default+[()   | 1.855566| 1.841782| 1.836456| 1.783235| 1.750224| 2.179095|
+|3  |mean+[()           | 2.114272| 2.097702| 2.097913| 2.055772| 2.015055| 2.805992|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on integer+n=10000+0.4 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,integer,n=10000,0.4,benchmark.png)
 
@@ -325,9 +325,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 [1] 0.8
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755443  93.8    2637877 140.9  2637877 140.9
-Vcells 18345477 140.0   42812957 326.7 68120027 519.8
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1739557 93.0    2637877 140.9  2637877 140.9
+Vcells 7174223 54.8   23444676 178.9 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -337,20 +337,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|2  |meanOver_no_refine | 0.0162| 0.0189| 0.0262| 0.0273| 0.0316| 0.0427|
-|1  |meanOver           | 0.0158| 0.0198| 0.0266| 0.0279| 0.0325| 0.0427|
-|4  |mean.default+[()   | 0.0604| 0.0637| 0.0929| 0.1039| 0.1153| 0.1574|
-|3  |mean+[()           | 0.0701| 0.0728| 0.1014| 0.1072| 0.1257| 0.2156|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |meanOver_no_refine | 0.022987| 0.0235340| 0.0246024| 0.0244610| 0.0253770| 0.027521|
+|1  |meanOver           | 0.022998| 0.0233765| 0.0247001| 0.0244670| 0.0253125| 0.044659|
+|4  |mean.default+[()   | 0.044436| 0.0451575| 0.0473244| 0.0454710| 0.0460990| 0.063385|
+|3  |mean+[()           | 0.047965| 0.0490765| 0.0510082| 0.0494295| 0.0499690| 0.074682|
 
 
-|   |expr               |    min|    lq|  mean| median|    uq|   max|
-|:--|:------------------|------:|-----:|-----:|------:|-----:|-----:|
-|2  |meanOver_no_refine | 1.0000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|1  |meanOver           | 0.9762| 1.051| 1.017|  1.021| 1.030| 1.000|
-|4  |mean.default+[()   | 3.7379| 3.377| 3.547|  3.803| 3.652| 3.685|
-|3  |mean+[()           | 4.3332| 3.857| 3.871|  3.922| 3.982| 5.045|
+|   |expr               |      min|        lq|     mean|   median|        uq|      max|
+|:--|:------------------|--------:|---------:|--------:|--------:|---------:|--------:|
+|2  |meanOver_no_refine | 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000| 1.000000|
+|1  |meanOver           | 1.000479| 0.9933076| 1.003971| 1.000245| 0.9974583| 1.622724|
+|4  |mean.default+[()   | 1.933093| 1.9188196| 1.923567| 1.858918| 1.8165662| 2.303150|
+|3  |mean+[()           | 2.086614| 2.0853446| 2.073302| 2.020747| 1.9690665| 2.713637|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on integer+n=10000+0.8 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,integer,n=10000,0.8,benchmark.png)
 
@@ -362,9 +362,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 ```r
 > x <- data[["n=100000"]]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755390  93.8    2637877 140.9  2637877 140.9
-Vcells 18345009 140.0   42812957 326.7 68120027 519.8
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1739504 92.9    2637877 140.9  2637877 140.9
+Vcells 7174202 54.8   23444676 178.9 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, refine = TRUE), meanOver_no_refine = meanOver(x, refine = FALSE), 
 +     mean = mean(x), mean.default = mean.default(x), unit = "ms")
 ```
@@ -373,20 +373,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.defaul
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|4  |mean.default       | 0.1024| 0.1419| 0.1695| 0.1777| 0.1952| 0.5736|
-|2  |meanOver_no_refine | 0.1363| 0.1807| 0.2007| 0.2048| 0.2181| 0.3376|
-|1  |meanOver           | 0.1359| 0.1804| 0.1985| 0.2048| 0.2188| 0.3149|
-|3  |mean               | 0.1113| 0.1671| 0.1884| 0.2052| 0.2146| 0.2960|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|4  |mean.default       | 0.085235| 0.0855630| 0.0863960| 0.0859245| 0.0860880| 0.108424|
+|3  |mean               | 0.088236| 0.0886535| 0.0893694| 0.0892135| 0.0894890| 0.103378|
+|1  |meanOver           | 0.114501| 0.1149470| 0.1155879| 0.1151325| 0.1154425| 0.136259|
+|2  |meanOver_no_refine | 0.114610| 0.1149475| 0.1153086| 0.1151820| 0.1155305| 0.118154|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|    max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|------:|
-|4  |mean.default       | 1.000| 1.000| 1.000|  1.000| 1.000| 1.0000|
-|2  |meanOver_no_refine | 1.331| 1.274| 1.184|  1.153| 1.117| 0.5886|
-|1  |meanOver           | 1.327| 1.271| 1.171|  1.153| 1.121| 0.5490|
-|3  |mean               | 1.087| 1.178| 1.111|  1.155| 1.100| 0.5161|
+|   |expr               |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|4  |mean.default       | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|3  |mean               | 1.035208| 1.036120| 1.034415| 1.038278| 1.039506| 0.9534605|
+|1  |meanOver           | 1.343357| 1.343419| 1.337884| 1.339926| 1.340982| 1.2567236|
+|2  |meanOver_no_refine | 1.344635| 1.343425| 1.334652| 1.340502| 1.342005| 1.0897403|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.default() on n=100000+all data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,n=100000,all,benchmark.png)
 
@@ -398,9 +398,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.defau
 [1] 0.2
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755467  93.8    2637877 140.9  2637877 140.9
-Vcells 18351928 140.1   42812957 326.7 68120027 519.8
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1739581 93.0    2637877 140.9  2637877 140.9
+Vcells 7180686 54.8   23444676 178.9 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -410,20 +410,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|expr               |    min|     lq|   mean| median|     uq|    max|
-|:------------------|------:|------:|------:|------:|------:|------:|
-|meanOver           | 0.0408| 0.0458| 0.0584| 0.0535| 0.0708| 0.0997|
-|meanOver_no_refine | 0.0404| 0.0458| 0.0602| 0.0599| 0.0724| 0.1213|
-|mean+[()           | 0.1605| 0.1680| 0.2210| 0.1971| 0.2702| 0.3141|
-|mean.default+[()   | 0.1494| 0.1536| 0.2129| 0.2254| 0.2529| 0.6625|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |meanOver_no_refine | 0.055899| 0.0575605| 0.0604313| 0.0590140| 0.0605185| 0.087955|
+|1  |meanOver           | 0.055649| 0.0576555| 0.0598992| 0.0595620| 0.0611095| 0.067524|
+|4  |mean.default+[()   | 0.108456| 0.1114535| 0.1142620| 0.1131065| 0.1156490| 0.156468|
+|3  |mean+[()           | 0.112931| 0.1163865| 0.1200389| 0.1192890| 0.1211055| 0.155548|
 
 
-|expr               |    min|    lq|  mean| median|    uq|   max|
-|:------------------|------:|-----:|-----:|------:|-----:|-----:|
-|meanOver           | 1.0000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|meanOver_no_refine | 0.9906| 1.000| 1.030|  1.119| 1.022| 1.216|
-|mean+[()           | 3.9339| 3.668| 3.783|  3.683| 3.815| 3.151|
-|mean.default+[()   | 3.6603| 3.353| 3.644|  4.212| 3.571| 6.645|
+|   |expr               |       min|       lq|      mean|   median|       uq|       max|
+|:--|:------------------|---------:|--------:|---------:|--------:|--------:|---------:|
+|2  |meanOver_no_refine | 1.0000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
+|1  |meanOver           | 0.9955276| 1.001650| 0.9911945| 1.009286| 1.009766| 0.7677108|
+|4  |mean.default+[()   | 1.9402136| 1.936284| 1.8907732| 1.916605| 1.910969| 1.7789551|
+|3  |mean+[()           | 2.0202687| 2.021986| 1.9863687| 2.021368| 2.001132| 1.7684953|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on integer+n=100000+0.2 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,integer,n=100000,0.2,benchmark.png)
 
@@ -434,9 +434,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 [1] 0.4
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755479  93.8    2637877 140.9  2637877 140.9
-Vcells 18361936 140.1   42812957 326.7 68120027 519.8
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1739584 93.0    2637877 140.9  2637877 140.9
+Vcells 7191214 54.9   23444676 178.9 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -446,20 +446,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|1  |meanOver           | 0.1116| 0.1265| 0.1393| 0.1315| 0.1432| 0.2845|
-|2  |meanOver_no_refine | 0.1093| 0.1278| 0.1559| 0.1322| 0.1444| 0.8923|
-|4  |mean.default+[()   | 0.3961| 0.4929| 0.5282| 0.4997| 0.5174| 1.3185|
-|3  |mean+[()           | 0.4820| 0.5251| 0.5558| 0.5420| 0.5605| 0.7707|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |meanOver_no_refine | 0.103935| 0.1043745| 0.1077456| 0.1051355| 0.1068425| 0.143685|
+|1  |meanOver           | 0.103958| 0.1045235| 0.1086124| 0.1052215| 0.1151725| 0.131027|
+|4  |mean.default+[()   | 0.206423| 0.2084140| 0.2364378| 0.2096310| 0.2702360| 0.334265|
+|3  |mean+[()           | 0.211153| 0.2136770| 0.2421219| 0.2149610| 0.2770970| 0.329151|
 
 
-|   |expr               |    min|    lq|  mean| median|    uq|   max|
-|:--|:------------------|------:|-----:|-----:|------:|-----:|-----:|
-|1  |meanOver           | 1.0000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|2  |meanOver_no_refine | 0.9793| 1.011| 1.119|  1.006| 1.008| 3.137|
-|4  |mean.default+[()   | 3.5483| 3.898| 3.792|  3.801| 3.613| 4.635|
-|3  |mean+[()           | 4.3172| 4.152| 3.990|  4.123| 3.914| 2.709|
+|   |expr               |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |meanOver_no_refine | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|1  |meanOver           | 1.000221| 1.001428| 1.008045| 1.000818| 1.077965| 0.9119045|
+|4  |mean.default+[()   | 1.986078| 1.996790| 2.194408| 1.993913| 2.529293| 2.3263737|
+|3  |mean+[()           | 2.031587| 2.047215| 2.247162| 2.044609| 2.593509| 2.2907819|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on integer+n=100000+0.4 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,integer,n=100000,0.4,benchmark.png)
 
@@ -470,9 +470,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 [1] 0.8
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755491  93.8    2637877 140.9  2637877 140.9
-Vcells 18382471 140.3   42812957 326.7 68120027 519.8
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1739605 93.0    2637877 140.9  2637877 140.9
+Vcells 7211237 55.1   23444676 178.9 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -482,20 +482,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|1  |meanOver           | 0.1405| 0.1592| 0.2278| 0.1798| 0.2816| 0.5320|
-|2  |meanOver_no_refine | 0.1386| 0.1603| 0.2157| 0.1809| 0.2668| 0.6683|
-|4  |mean.default+[()   | 0.6017| 0.6198| 0.8459| 0.7023| 1.0120| 2.7547|
-|3  |mean+[()           | 0.6202| 0.6513| 0.8479| 0.7172| 1.0742| 1.5279|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |meanOver_no_refine | 0.204213| 0.2047165| 0.2094442| 0.2056415| 0.2079035| 0.232996|
+|1  |meanOver           | 0.203939| 0.2046905| 0.2093174| 0.2058775| 0.2078690| 0.228276|
+|3  |mean+[()           | 0.418162| 0.4209975| 0.4809514| 0.4464065| 0.5413725| 0.563370|
+|4  |mean.default+[()   | 0.410221| 0.4134460| 0.4772111| 0.5199485| 0.5340610| 0.572598|
 
 
-|   |expr               |    min|    lq|   mean| median|     uq|   max|
-|:--|:------------------|------:|-----:|------:|------:|------:|-----:|
-|1  |meanOver           | 1.0000| 1.000| 1.0000|  1.000| 1.0000| 1.000|
-|2  |meanOver_no_refine | 0.9863| 1.007| 0.9469|  1.006| 0.9474| 1.256|
-|4  |mean.default+[()   | 4.2822| 3.894| 3.7139|  3.907| 3.5940| 5.178|
-|3  |mean+[()           | 4.4137| 4.092| 3.7229|  3.989| 3.8147| 2.872|
+|   |expr               |       min|       lq|      mean|   median|        uq|       max|
+|:--|:------------------|---------:|--------:|---------:|--------:|---------:|---------:|
+|2  |meanOver_no_refine | 1.0000000| 1.000000| 1.0000000| 1.000000| 1.0000000| 1.0000000|
+|1  |meanOver           | 0.9986583| 0.999873| 0.9993946| 1.001148| 0.9998341| 0.9797421|
+|3  |mean+[()           | 2.0476757| 2.056490| 2.2963228| 2.170800| 2.6039605| 2.4179385|
+|4  |mean.default+[()   | 2.0087898| 2.019603| 2.2784645| 2.528422| 2.5687927| 2.4575443|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on integer+n=100000+0.8 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,integer,n=100000,0.8,benchmark.png)
 
@@ -507,9 +507,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 ```r
 > x <- data[["n=1000000"]]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755439  93.8    2637877 140.9  2637877 140.9
-Vcells 18382011 140.3   42812957 326.7 68120027 519.8
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1739552 93.0    2637877 140.9  2637877 140.9
+Vcells 7211413 55.1   23444676 178.9 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, refine = TRUE), meanOver_no_refine = meanOver(x, refine = FALSE), 
 +     mean = mean(x), mean.default = mean.default(x), unit = "ms")
 ```
@@ -518,20 +518,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.defaul
 
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|   max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|-----:|
-|4  |mean.default       | 1.183| 1.262| 1.851|  2.019| 2.113| 6.343|
-|3  |mean               | 1.226| 1.647| 1.922|  2.056| 2.156| 3.263|
-|2  |meanOver_no_refine | 1.496| 1.600| 2.176|  2.196| 2.421| 4.950|
-|1  |meanOver           | 1.501| 1.811| 2.146|  2.210| 2.445| 3.594|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|4  |mean.default       | 0.839582| 0.8425275| 0.8735772| 0.8647270| 0.8902450| 0.971527|
+|3  |mean               | 0.842876| 0.8442865| 0.8741896| 0.8682475| 0.8943135| 0.970444|
+|1  |meanOver           | 1.117277| 1.1183720| 1.1559128| 1.1497775| 1.1833695| 1.240517|
+|2  |meanOver_no_refine | 1.117184| 1.1244630| 1.1592087| 1.1498795| 1.1706690| 1.299961|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|    max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|------:|
-|4  |mean.default       | 1.000| 1.000| 1.000|  1.000| 1.000| 1.0000|
-|3  |mean               | 1.037| 1.304| 1.038|  1.019| 1.020| 0.5144|
-|2  |meanOver_no_refine | 1.264| 1.268| 1.176|  1.088| 1.146| 0.7805|
-|1  |meanOver           | 1.268| 1.435| 1.160|  1.095| 1.157| 0.5666|
+|   |expr               |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|4  |mean.default       | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|3  |mean               | 1.003923| 1.002088| 1.000701| 1.004071| 1.004570| 0.9988853|
+|1  |meanOver           | 1.330754| 1.327401| 1.323195| 1.329642| 1.329263| 1.2768734|
+|2  |meanOver_no_refine | 1.330643| 1.334631| 1.326968| 1.329760| 1.314996| 1.3380596|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.default() on n=1000000+all data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,n=1000000,all,benchmark.png)
 
@@ -543,9 +543,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.defau
 [1] 0.2
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755516  93.8    2637877 140.9  2637877 140.9
-Vcells 18443126 140.8   42812957 326.7 68120027 519.8
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1739629 93.0    2637877 140.9  2637877 140.9
+Vcells 7271897 55.5   23444676 178.9 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -555,20 +555,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |    min|    lq|  mean| median|    uq|    max|
-|:--|:------------------|------:|-----:|-----:|------:|-----:|------:|
-|2  |meanOver_no_refine | 0.8946| 1.097| 1.298|  1.191| 1.294|  3.228|
-|1  |meanOver           | 0.8176| 1.068| 1.254|  1.195| 1.279|  3.391|
-|4  |mean.default+[()   | 2.0175| 2.953| 3.710|  3.281| 4.158| 17.903|
-|3  |mean+[()           | 2.0418| 3.133| 3.712|  3.471| 4.202|  9.454|
+|   |expr               |      min|        lq|      mean|   median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|--------:|---------:|--------:|
+|2  |meanOver_no_refine | 0.529438| 0.5432345| 0.5707933| 0.570618| 0.5883670| 0.684645|
+|1  |meanOver           | 0.529629| 0.5503280| 0.5802744| 0.580709| 0.6003215| 0.772332|
+|4  |mean.default+[()   | 1.090905| 1.1026360| 1.2387460| 1.155452| 1.4368690| 1.508640|
+|3  |mean+[()           | 1.116471| 1.1276780| 1.3160932| 1.220916| 1.4627890| 3.106758|
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|   max|
-|:--|:------------------|------:|------:|------:|------:|------:|-----:|
-|2  |meanOver_no_refine | 1.0000| 1.0000| 1.0000|  1.000| 1.0000| 1.000|
-|1  |meanOver           | 0.9139| 0.9733| 0.9662|  1.003| 0.9885| 1.051|
-|4  |mean.default+[()   | 2.2552| 2.6917| 2.8579|  2.755| 3.2139| 5.547|
-|3  |mean+[()           | 2.2823| 2.8559| 2.8590|  2.915| 3.2480| 2.929|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |meanOver_no_refine | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |meanOver           | 1.000361| 1.013058| 1.016610| 1.017684| 1.020318| 1.128077|
+|4  |mean.default+[()   | 2.060496| 2.029761| 2.170218| 2.024914| 2.442131| 2.203536|
+|3  |mean+[()           | 2.108785| 2.075859| 2.305726| 2.139638| 2.486185| 4.537765|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on integer+n=1000000+0.2 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,integer,n=1000000,0.2,benchmark.png)
 
@@ -579,9 +579,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 [1] 0.4
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755528  93.8    2637877 140.9  2637877 140.9
-Vcells 18543134 141.5   42812957 326.7 68120027 519.8
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1739641 93.0    2637877 140.9  2637877 140.9
+Vcells 7371905 56.3   23444676 178.9 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -591,20 +591,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|    max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|------:|
-|1  |meanOver           | 1.048| 1.404| 1.616|  1.562| 1.753|  4.473|
-|2  |meanOver_no_refine | 1.059| 1.377| 1.649|  1.594| 1.768|  4.703|
-|4  |mean.default+[()   | 3.602| 5.168| 6.149|  5.928| 6.573| 22.382|
-|3  |mean+[()           | 3.592| 5.265| 6.269|  6.066| 6.901| 22.139|
+|   |expr               |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |meanOver           | 1.015197| 1.034442| 1.066088| 1.053810| 1.083389|  1.180866|
+|2  |meanOver_no_refine | 1.014694| 1.044202| 1.076861| 1.068111| 1.100640|  1.341796|
+|4  |mean.default+[()   | 2.084904| 2.156725| 2.642467| 2.744201| 2.825198| 11.253571|
+|3  |mean+[()           | 2.118233| 2.228576| 2.741169| 2.776728| 2.898293| 12.376871|
 
 
-|   |expr               |   min|     lq|  mean| median|    uq|   max|
-|:--|:------------------|-----:|------:|-----:|------:|-----:|-----:|
-|1  |meanOver           | 1.000| 1.0000| 1.000|  1.000| 1.000| 1.000|
-|2  |meanOver_no_refine | 1.011| 0.9807| 1.021|  1.020| 1.008| 1.051|
-|4  |mean.default+[()   | 3.439| 3.6805| 3.806|  3.794| 3.749| 5.003|
-|3  |mean+[()           | 3.429| 3.7498| 3.880|  3.882| 3.936| 4.949|
+|   |expr               |       min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|---------:|--------:|--------:|--------:|--------:|---------:|
+|1  |meanOver           | 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|2  |meanOver_no_refine | 0.9995045| 1.009435| 1.010105| 1.013570| 1.015924|  1.136281|
+|4  |mean.default+[()   | 2.0536940| 2.084917| 2.478657| 2.604074| 2.607743|  9.529931|
+|3  |mean+[()           | 2.0865241| 2.154375| 2.571241| 2.634940| 2.675212| 10.481182|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on integer+n=1000000+0.4 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,integer,n=1000000,0.4,benchmark.png)
 
@@ -615,9 +615,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 [1] 0.8
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755540  93.8    2637877 140.9  2637877 140.9
-Vcells 18743142 143.0   42812957 326.7 68120027 519.8
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1739653 93.0    2637877 140.9  2637877 140.9
+Vcells 7572690 57.8   23444676 178.9 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -627,20 +627,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |   min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|-----:|------:|------:|------:|------:|------:|
-|2  |meanOver_no_refine | 1.811|  2.399|  2.848|  2.705|  3.081|  7.971|
-|1  |meanOver           | 1.775|  2.502|  2.873|  2.765|  3.112|  7.638|
-|4  |mean.default+[()   | 7.361| 10.995| 13.259| 12.238| 13.915| 45.206|
-|3  |mean+[()           | 8.352| 11.258| 13.512| 12.358| 13.764| 32.473|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |meanOver_no_refine | 2.034454| 2.056674| 2.123756| 2.096589| 2.201176| 2.311833|
+|1  |meanOver           | 2.034077| 2.049828| 2.117864| 2.101551| 2.155066| 2.406332|
+|4  |mean.default+[()   | 4.166043| 4.267159| 4.517061| 4.318035| 4.543074| 6.723756|
+|3  |mean+[()           | 4.207545| 4.314249| 4.635855| 4.419456| 4.673058| 6.906563|
 
 
-|   |expr               |    min|    lq|  mean| median|    uq|    max|
-|:--|:------------------|------:|-----:|-----:|------:|-----:|------:|
-|2  |meanOver_no_refine | 1.0000| 1.000| 1.000|  1.000| 1.000| 1.0000|
-|1  |meanOver           | 0.9798| 1.043| 1.009|  1.022| 1.010| 0.9582|
-|4  |mean.default+[()   | 4.0642| 4.582| 4.656|  4.524| 4.517| 5.6711|
-|3  |mean+[()           | 4.6115| 4.692| 4.744|  4.568| 4.468| 4.0737|
+|   |expr               |       min|        lq|      mean|   median|        uq|      max|
+|:--|:------------------|---------:|---------:|---------:|--------:|---------:|--------:|
+|2  |meanOver_no_refine | 1.0000000| 1.0000000| 1.0000000| 1.000000| 1.0000000| 1.000000|
+|1  |meanOver           | 0.9998147| 0.9966713| 0.9972253| 1.002367| 0.9790521| 1.040876|
+|4  |mean.default+[()   | 2.0477450| 2.0747870| 2.1269207| 2.059552| 2.0639304| 2.908409|
+|3  |mean+[()           | 2.0681446| 2.0976832| 2.1828564| 2.107927| 2.1229827| 2.987484|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on integer+n=1000000+0.8 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,integer,n=1000000,0.8,benchmark.png)
 
@@ -652,9 +652,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 ```r
 > x <- data[["n=10000000"]]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755487  93.8    2637877 140.9  2637877 140.9
-Vcells 18743428 143.1   42812957 326.7 68120027 519.8
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1739600 93.0    2637877 140.9  2637877 140.9
+Vcells 7572222 57.8   23444676 178.9 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, refine = TRUE), meanOver_no_refine = meanOver(x, refine = FALSE), 
 +     mean = mean(x), mean.default = mean.default(x), unit = "ms")
 ```
@@ -663,20 +663,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.defaul
 
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|   max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|-----:|
-|3  |mean               | 11.66| 13.64| 16.53|  16.70| 19.04| 29.00|
-|4  |mean.default       | 11.59| 14.79| 18.01|  18.03| 20.26| 71.44|
-|1  |meanOver           | 14.62| 16.80| 20.21|  19.92| 22.71| 46.23|
-|2  |meanOver_no_refine | 14.61| 17.62| 20.35|  20.29| 21.61| 62.55|
+|   |expr               |       min|        lq|      mean|    median|        uq|       max|
+|:--|:------------------|---------:|---------:|---------:|---------:|---------:|---------:|
+|4  |mean.default       |  8.569182|  8.583423|  8.797929|  8.618241|  8.969466|  9.573604|
+|3  |mean               |  8.584334|  8.598626|  8.752238|  8.635093|  8.818682|  9.575890|
+|1  |meanOver           | 11.214357| 11.227222| 11.464071| 11.258946| 11.570417| 12.631977|
+|2  |meanOver_no_refine | 11.213419| 11.235425| 11.552482| 11.298236| 11.708617| 12.725589|
 
 
-|   |expr               |    min|    lq|  mean| median|    uq|   max|
-|:--|:------------------|------:|-----:|-----:|------:|-----:|-----:|
-|3  |mean               | 1.0000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|4  |mean.default       | 0.9936| 1.085| 1.090|  1.079| 1.064| 2.464|
-|1  |meanOver           | 1.2532| 1.232| 1.223|  1.193| 1.193| 1.595|
-|2  |meanOver_no_refine | 1.2524| 1.292| 1.232|  1.215| 1.135| 2.157|
+|   |expr               |      min|       lq|      mean|   median|        uq|      max|
+|:--|:------------------|--------:|--------:|---------:|--------:|---------:|--------:|
+|4  |mean.default       | 1.000000| 1.000000| 1.0000000| 1.000000| 1.0000000| 1.000000|
+|3  |mean               | 1.001768| 1.001771| 0.9948066| 1.001955| 0.9831892| 1.000239|
+|1  |meanOver           | 1.308685| 1.308012| 1.3030419| 1.306409| 1.2899784| 1.319459|
+|2  |meanOver_no_refine | 1.308575| 1.308968| 1.3130910| 1.310968| 1.3053863| 1.329237|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.default() on n=10000000+all data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,n=10000000,all,benchmark.png)
 
@@ -688,9 +688,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.defau
 [1] 0.2
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755564  93.8    2637877 140.9  2637877 140.9
-Vcells 19343912 147.6   42812957 326.7 68120027 519.8
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1739677 93.0    2637877 140.9  2637877 140.9
+Vcells 8172706 62.4   23444676 178.9 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -700,20 +700,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |    min|     lq|  mean| median|    uq|    max|
-|:--|:------------------|------:|------:|-----:|------:|-----:|------:|
-|2  |meanOver_no_refine |  8.242|  9.584| 10.30|  10.44| 10.99|  18.00|
-|1  |meanOver           |  8.308|  9.909| 10.53|  10.57| 11.13|  13.65|
-|4  |mean.default+[()   | 25.131| 30.762| 37.96|  33.80| 36.23| 361.61|
-|3  |mean+[()           | 24.721| 30.790| 35.30|  33.84| 36.27|  56.97|
+|   |expr               |       min|        lq|      mean|    median|        uq|        max|
+|:--|:------------------|---------:|---------:|---------:|---------:|---------:|----------:|
+|2  |meanOver_no_refine |  5.677546|  5.693180|  5.807956|  5.709047|  5.853681|   6.316959|
+|1  |meanOver           |  5.670664|  5.695102|  5.803028|  5.712593|  5.835925|   6.472821|
+|3  |mean+[()           | 11.011697| 11.068359| 11.744170| 11.317239| 12.214547|  14.315978|
+|4  |mean.default+[()   | 10.942949| 10.996431| 13.141018| 11.575337| 12.970016| 134.531425|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|     max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|-------:|
-|2  |meanOver_no_refine | 1.000| 1.000| 1.000|  1.000| 1.000|  1.0000|
-|1  |meanOver           | 1.008| 1.034| 1.022|  1.012| 1.012|  0.7581|
-|4  |mean.default+[()   | 3.049| 3.210| 3.685|  3.237| 3.296| 20.0854|
-|3  |mean+[()           | 2.999| 3.212| 3.427|  3.241| 3.300|  3.1644|
+|   |expr               |       min|       lq|      mean|   median|        uq|       max|
+|:--|:------------------|---------:|--------:|---------:|--------:|---------:|---------:|
+|2  |meanOver_no_refine | 1.0000000| 1.000000| 1.0000000| 1.000000| 1.0000000|  1.000000|
+|1  |meanOver           | 0.9987879| 1.000338| 0.9991517| 1.000621| 0.9969668|  1.024674|
+|3  |mean+[()           | 1.9395170| 1.944144| 2.0220833| 1.982334| 2.0866439|  2.266277|
+|4  |mean.default+[()   | 1.9274082| 1.931510| 2.2625894| 2.027543| 2.2157028| 21.296865|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on integer+n=10000000+0.2 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,integer,n=10000000,0.2,benchmark.png)
 
@@ -724,9 +724,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 [1] 0.4
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755576  93.8    2637877 140.9  2637877 140.9
-Vcells 20343920 155.3   42812957 326.7 68120027 519.8
+          used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 1739689   93    2637877 140.9  2637877 140.9
+Vcells 9173632   70   23444676 178.9 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -736,20 +736,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|    max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|------:|
-|1  |meanOver           | 10.48| 13.91| 14.71|  14.69| 15.92|  21.39|
-|2  |meanOver_no_refine | 10.60| 13.40| 14.69|  14.70| 16.47|  19.79|
-|4  |mean.default+[()   | 44.24| 58.43| 68.27|  64.11| 70.99| 392.93|
-|3  |mean+[()           | 43.35| 58.82| 68.62|  64.34| 73.51| 348.81|
+|   |expr               |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |meanOver           | 10.23350| 10.25468| 10.45195| 10.28353| 10.54392|  11.49791|
+|2  |meanOver_no_refine | 10.23196| 10.24999| 10.45713| 10.30019| 10.55325|  11.49397|
+|4  |mean.default+[()   | 21.38465| 22.08319| 25.42989| 23.15403| 23.59638| 144.97114|
+|3  |mean+[()           | 21.52606| 21.84581| 28.07325| 23.40795| 24.09039| 146.60505|
 
 
-|   |expr               |   min|     lq|   mean| median|    uq|     max|
-|:--|:------------------|-----:|------:|------:|------:|-----:|-------:|
-|1  |meanOver           | 1.000| 1.0000| 1.0000|  1.000| 1.000|  1.0000|
-|2  |meanOver_no_refine | 1.012| 0.9633| 0.9983|  1.001| 1.034|  0.9251|
-|4  |mean.default+[()   | 4.222| 4.2008| 4.6408|  4.364| 4.459| 18.3653|
-|3  |mean+[()           | 4.137| 4.2286| 4.6646|  4.379| 4.617| 16.3036|
+|   |expr               |       min|        lq|     mean|   median|       uq|        max|
+|:--|:------------------|---------:|---------:|--------:|--------:|--------:|----------:|
+|1  |meanOver           | 1.0000000| 1.0000000| 1.000000| 1.000000| 1.000000|  1.0000000|
+|2  |meanOver_no_refine | 0.9998498| 0.9995427| 1.000495| 1.001619| 1.000885|  0.9996575|
+|4  |mean.default+[()   | 2.0896718| 2.1534739| 2.433028| 2.251563| 2.237914| 12.6084794|
+|3  |mean+[()           | 2.1034899| 2.1303254| 2.685934| 2.276256| 2.284766| 12.7505845|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on integer+n=10000000+0.4 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,integer,n=10000000,0.4,benchmark.png)
 
@@ -760,9 +760,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 [1] 0.8
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755588  93.8    2637877 140.9  2637877 140.9
-Vcells 22344829 170.5   42812957 326.7 68120027 519.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  1739701 93.0    2637877 140.9  2637877 140.9
+Vcells 11173640 85.3   23444676 178.9 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -772,20 +772,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |   min|    lq|   mean| median|     uq|    max|
-|:--|:------------------|-----:|-----:|------:|------:|------:|------:|
-|2  |meanOver_no_refine | 17.28| 18.17|  21.92|  20.85|  25.31|  30.88|
-|1  |meanOver           | 17.25| 18.22|  21.84|  21.46|  25.21|  30.55|
-|3  |mean+[()           | 81.87| 94.19| 117.78| 106.58| 123.62| 421.72|
-|4  |mean.default+[()   | 82.26| 96.75| 121.88| 115.64| 126.60| 428.60|
+|   |expr               |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |meanOver           | 20.28911| 20.31772| 20.72092| 20.35326| 20.86725|  22.49012|
+|2  |meanOver_no_refine | 20.28758| 20.31995| 20.74291| 20.38156| 20.91304|  23.07464|
+|4  |mean.default+[()   | 42.96375| 44.73163| 48.77035| 46.71695| 47.63192| 165.42404|
+|3  |mean+[()           | 42.91849| 45.20909| 55.31106| 47.08146| 48.10336| 170.58666|
 
 
-|   |expr               |    min|    lq|  mean| median|     uq|     max|
-|:--|:------------------|------:|-----:|-----:|------:|------:|-------:|
-|2  |meanOver_no_refine | 1.0000| 1.000| 1.000|  1.000| 1.0000|  1.0000|
-|1  |meanOver           | 0.9984| 1.003| 0.996|  1.030| 0.9959|  0.9893|
-|3  |mean+[()           | 4.7369| 5.184| 5.372|  5.113| 4.8841| 13.6561|
-|4  |mean.default+[()   | 4.7600| 5.324| 5.559|  5.548| 5.0016| 13.8788|
+|   |expr               |       min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|---------:|--------:|--------:|--------:|--------:|--------:|
+|1  |meanOver           | 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |meanOver_no_refine | 0.9999244| 1.000110| 1.001061| 1.001390| 1.002194| 1.025990|
+|4  |mean.default+[()   | 2.1175764| 2.201608| 2.353676| 2.295305| 2.282616| 7.355408|
+|3  |mean+[()           | 2.1153457| 2.225107| 2.669334| 2.313214| 2.305208| 7.584958|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on integer+n=10000000+0.8 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,integer,n=10000000,0.8,benchmark.png)
 
@@ -831,8 +831,8 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 > x <- data[["n=1000"]]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755535  93.8    2637877 140.9  2637877 140.9
-Vcells 27899861 212.9   51455548 392.6 68120027 519.8
+Ncells  1739648  93.0    2637877 140.9  2637877 140.9
+Vcells 16728672 127.7   28213611 215.3 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, refine = TRUE), meanOver_no_refine = meanOver(x, refine = FALSE), 
 +     mean = mean(x), mean.default = mean.default(x), unit = "ms")
 ```
@@ -841,20 +841,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.defaul
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|4  |mean.default       | 0.0046| 0.0054| 0.0056| 0.0054| 0.0058| 0.0065|
-|2  |meanOver_no_refine | 0.0050| 0.0058| 0.0063| 0.0062| 0.0065| 0.0112|
-|1  |meanOver           | 0.0062| 0.0073| 0.0084| 0.0081| 0.0085| 0.0608|
-|3  |mean               | 0.0123| 0.0135| 0.0153| 0.0146| 0.0154| 0.0747|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|4  |mean.default       | 0.002704| 0.0029495| 0.0030820| 0.0030810| 0.0031940| 0.003509|
+|2  |meanOver_no_refine | 0.002840| 0.0031170| 0.0033534| 0.0032990| 0.0035690| 0.004331|
+|1  |meanOver           | 0.003757| 0.0039645| 0.0043776| 0.0041960| 0.0043965| 0.023257|
+|3  |mean               | 0.004608| 0.0050005| 0.0055067| 0.0053635| 0.0056440| 0.022905|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|    max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|------:|
-|4  |mean.default       | 1.000| 1.000| 1.000|  1.000| 1.000|  1.000|
-|2  |meanOver_no_refine | 1.083| 1.071| 1.122|  1.143| 1.133|  1.706|
-|1  |meanOver           | 1.333| 1.357| 1.501|  1.500| 1.466|  9.292|
-|3  |mean               | 2.667| 2.500| 2.725|  2.714| 2.666| 11.409|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|4  |mean.default       | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |meanOver_no_refine | 1.050296| 1.056789| 1.088066| 1.070756| 1.117408| 1.234255|
+|1  |meanOver           | 1.389423| 1.344126| 1.420360| 1.361895| 1.376487| 6.627814|
+|3  |mean               | 1.704142| 1.695372| 1.786720| 1.740831| 1.767063| 6.527501|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.default() on n=1000+all data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,n=1000,all,benchmark.png)
 
@@ -866,9 +866,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.defau
 [1] 0.2
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755612  93.8    2637877 140.9  2637877 140.9
-Vcells 23900445 182.4   51455548 392.6 68120027 519.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  1739716 93.0    2637877 140.9  2637877 140.9
+Vcells 12730352 97.2   28213611 215.3 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -878,20 +878,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|2  |meanOver_no_refine | 0.0023| 0.0042| 0.0055| 0.0058| 0.0065| 0.0089|
-|1  |meanOver           | 0.0031| 0.0046| 0.0064| 0.0062| 0.0071| 0.0543|
-|4  |mean.default+[()   | 0.0054| 0.0069| 0.0108| 0.0100| 0.0108| 0.1736|
-|3  |mean+[()           | 0.0123| 0.0142| 0.0192| 0.0200| 0.0208| 0.0793|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |meanOver_no_refine | 0.003038| 0.0034625| 0.0037357| 0.0037010| 0.0040085| 0.004438|
+|1  |meanOver           | 0.003184| 0.0036815| 0.0041762| 0.0039145| 0.0042865| 0.021159|
+|4  |mean.default+[()   | 0.003915| 0.0045110| 0.0048354| 0.0048150| 0.0051440| 0.005780|
+|3  |mean+[()           | 0.006803| 0.0075925| 0.0081734| 0.0079465| 0.0083330| 0.031259|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|    max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|------:|
-|2  |meanOver_no_refine | 1.000| 1.000| 1.000|  1.000| 1.000|  1.000|
-|1  |meanOver           | 1.334| 1.091| 1.171|  1.067| 1.088|  6.130|
-|4  |mean.default+[()   | 2.333| 1.636| 1.967|  1.733| 1.647| 19.609|
-|3  |mean+[()           | 5.333| 3.363| 3.495|  3.466| 3.176|  8.957|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |meanOver_no_refine | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |meanOver           | 1.048058| 1.063249| 1.117928| 1.057687| 1.069353| 4.767688|
+|4  |mean.default+[()   | 1.288677| 1.302816| 1.294383| 1.301000| 1.283273| 1.302388|
+|3  |mean+[()           | 2.239302| 2.192780| 2.187931| 2.147122| 2.078832| 7.043488|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on double+n=1000+0.2 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,double,n=1000,0.2,benchmark.png)
 
@@ -902,9 +902,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 [1] 0.4
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755624  93.8    2637877 140.9  2637877 140.9
-Vcells 23900553 182.4   51455548 392.6 68120027 519.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  1739737 93.0    2637877 140.9  2637877 140.9
+Vcells 12730475 97.2   28213611 215.3 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -914,20 +914,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|2  |meanOver_no_refine | 0.0050| 0.0058| 0.0065| 0.0062| 0.0073| 0.0085|
-|1  |meanOver           | 0.0058| 0.0065| 0.0080| 0.0075| 0.0085| 0.0601|
-|4  |mean.default+[()   | 0.0108| 0.0119| 0.0128| 0.0127| 0.0131| 0.0404|
-|3  |mean+[()           | 0.0212| 0.0231| 0.0243| 0.0239| 0.0246| 0.0712|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |meanOver_no_refine | 0.003227| 0.0036385| 0.0040877| 0.0038565| 0.0041855| 0.020736|
+|1  |meanOver           | 0.003720| 0.0040885| 0.0043784| 0.0043000| 0.0046720| 0.005265|
+|4  |mean.default+[()   | 0.004945| 0.0054590| 0.0057678| 0.0056340| 0.0059415| 0.014412|
+|3  |mean+[()           | 0.007309| 0.0080925| 0.0086552| 0.0085375| 0.0088830| 0.024384|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|   max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|-----:|
-|2  |meanOver_no_refine | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|1  |meanOver           | 1.154| 1.133| 1.240|  1.219| 1.158| 7.090|
-|4  |mean.default+[()   | 2.154| 2.066| 1.978|  2.062| 1.790| 4.772|
-|3  |mean+[()           | 4.230| 4.000| 3.749|  3.874| 3.368| 8.408|
+|   |expr               |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |meanOver_no_refine | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|1  |meanOver           | 1.152773| 1.123677| 1.071124| 1.115001| 1.116235| 0.2539062|
+|4  |mean.default+[()   | 1.532383| 1.500344| 1.411036| 1.460910| 1.419544| 0.6950231|
+|3  |mean+[()           | 2.264952| 2.224131| 2.117380| 2.213795| 2.122327| 1.1759259|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on double+n=1000+0.4 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,double,n=1000,0.4,benchmark.png)
 
@@ -938,9 +938,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 [1] 0.8
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755636  93.8    2637877 140.9  2637877 140.9
-Vcells 23901897 182.4   51455548 392.6 68120027 519.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  1739749 93.0    2637877 140.9  2637877 140.9
+Vcells 12730683 97.2   28213611 215.3 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -950,20 +950,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|2  |meanOver_no_refine | 0.0058| 0.0067| 0.0081| 0.0073| 0.0085| 0.0635|
-|1  |meanOver           | 0.0073| 0.0085| 0.0092| 0.0089| 0.0104| 0.0115|
-|4  |mean.default+[()   | 0.0150| 0.0167| 0.0177| 0.0173| 0.0181| 0.0458|
-|3  |mean+[()           | 0.0262| 0.0281| 0.0299| 0.0296| 0.0308| 0.0801|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |meanOver_no_refine | 0.004284| 0.0046200| 0.0051571| 0.0049160| 0.0054240| 0.021553|
+|1  |meanOver           | 0.005266| 0.0056020| 0.0059454| 0.0058630| 0.0063035| 0.006990|
+|4  |mean.default+[()   | 0.007269| 0.0076690| 0.0080694| 0.0079595| 0.0082095| 0.016798|
+|3  |mean+[()           | 0.009650| 0.0104485| 0.0110765| 0.0109450| 0.0113085| 0.026841|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|    max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|------:|
-|2  |meanOver_no_refine | 1.000| 1.000| 1.000|  1.000| 1.000| 1.0000|
-|1  |meanOver           | 1.267| 1.257| 1.137|  1.210| 1.227| 0.1818|
-|4  |mean.default+[()   | 2.600| 2.485| 2.192|  2.368| 2.136| 0.7212|
-|3  |mean+[()           | 4.533| 4.171| 3.699|  4.052| 3.636| 1.2606|
+|   |expr               |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |meanOver_no_refine | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|1  |meanOver           | 1.229225| 1.212554| 1.152852| 1.192636| 1.162150| 0.3243168|
+|4  |mean.default+[()   | 1.696779| 1.659957| 1.564732| 1.619101| 1.513551| 0.7793811|
+|3  |mean+[()           | 2.252568| 2.261580| 2.147832| 2.226404| 2.084900| 1.2453487|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on double+n=1000+0.8 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,double,n=1000,0.8,benchmark.png)
 
@@ -975,9 +975,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 ```r
 > x <- data[["n=10000"]]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755583  93.8    2637877 140.9  2637877 140.9
-Vcells 23901429 182.4   51455548 392.6 68120027 519.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  1739696 93.0    2637877 140.9  2637877 140.9
+Vcells 12730215 97.2   28213611 215.3 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, refine = TRUE), meanOver_no_refine = meanOver(x, refine = FALSE), 
 +     mean = mean(x), mean.default = mean.default(x), unit = "ms")
 ```
@@ -986,20 +986,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.defaul
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|2  |meanOver_no_refine | 0.0131| 0.0179| 0.0191| 0.0185| 0.0192| 0.0697|
-|4  |mean.default       | 0.0208| 0.0269| 0.0274| 0.0277| 0.0281| 0.0470|
-|1  |meanOver           | 0.0227| 0.0327| 0.0337| 0.0339| 0.0350| 0.0377|
-|3  |mean               | 0.0296| 0.0383| 0.0397| 0.0397| 0.0404| 0.0770|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |meanOver_no_refine | 0.010677| 0.0109240| 0.0114708| 0.0111250| 0.0113735| 0.027541|
+|4  |mean.default       | 0.017732| 0.0180275| 0.0183426| 0.0182330| 0.0184285| 0.027135|
+|1  |meanOver           | 0.019061| 0.0193290| 0.0195396| 0.0194845| 0.0197500| 0.020448|
+|3  |mean               | 0.019808| 0.0205220| 0.0210660| 0.0209460| 0.0211885| 0.043157|
 
 
-|   |expr               |   min|    lq|  mean| median|   uq|    max|
-|:--|:------------------|-----:|-----:|-----:|------:|----:|------:|
-|2  |meanOver_no_refine | 1.000| 1.000| 1.000|  1.000| 1.00| 1.0000|
-|4  |mean.default       | 1.588| 1.505| 1.437|  1.500| 1.46| 0.6740|
-|1  |meanOver           | 1.735| 1.828| 1.769|  1.833| 1.82| 0.5414|
-|3  |mean               | 2.265| 2.140| 2.085|  2.146| 2.10| 1.1050|
+|   |expr               |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |meanOver_no_refine | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|4  |mean.default       | 1.660766| 1.650265| 1.599069| 1.638921| 1.620302| 0.9852583|
+|1  |meanOver           | 1.785239| 1.769407| 1.703415| 1.751416| 1.736493| 0.7424567|
+|3  |mean               | 1.855203| 1.878616| 1.836485| 1.882786| 1.862971| 1.5670092|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.default() on n=10000+all data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,n=10000,all,benchmark.png)
 
@@ -1011,9 +1011,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.defau
 [1] 0.2
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755660  93.8    2637877 140.9  2637877 140.9
-Vcells 23902513 182.4   51455548 392.6 68120027 519.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  1739773 93.0    2637877 140.9  2637877 140.9
+Vcells 12732629 97.2   28213611 215.3 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -1023,20 +1023,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|2  |meanOver_no_refine | 0.0104| 0.0116| 0.0131| 0.0131| 0.0142| 0.0181|
-|1  |meanOver           | 0.0158| 0.0166| 0.0186| 0.0177| 0.0191| 0.0832|
-|4  |mean.default+[()   | 0.0343| 0.0381| 0.0393| 0.0393| 0.0404| 0.0462|
-|3  |mean+[()           | 0.0435| 0.0512| 0.0528| 0.0520| 0.0531| 0.1193|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |meanOver_no_refine | 0.007675| 0.0080685| 0.0087578| 0.0088330| 0.0093275| 0.010574|
+|1  |meanOver           | 0.010049| 0.0104640| 0.0112887| 0.0111245| 0.0117465| 0.028356|
+|4  |mean.default+[()   | 0.014997| 0.0157590| 0.0160140| 0.0160315| 0.0162860| 0.017686|
+|3  |mean+[()           | 0.018547| 0.0193655| 0.0200673| 0.0198145| 0.0200930| 0.049020|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|   max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|-----:|
-|2  |meanOver_no_refine | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|1  |meanOver           | 1.519| 1.433| 1.422|  1.353| 1.338| 4.596|
-|4  |mean.default+[()   | 3.296| 3.300| 3.010|  3.000| 2.838| 2.553|
-|3  |mean+[()           | 4.185| 4.433| 4.037|  3.970| 3.729| 6.595|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |meanOver_no_refine | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |meanOver           | 1.309316| 1.296895| 1.288985| 1.259425| 1.259341| 2.681672|
+|4  |mean.default+[()   | 1.954006| 1.953151| 1.828539| 1.814955| 1.746020| 1.672593|
+|3  |mean+[()           | 2.416547| 2.400136| 2.291359| 2.243236| 2.154168| 4.635899|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on double+n=10000+0.2 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,double,n=10000,0.2,benchmark.png)
 
@@ -1047,9 +1047,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 [1] 0.4
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755672  93.8    2637877 140.9  2637877 140.9
-Vcells 23903521 182.4   51455548 392.6 68120027 519.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  1739785 93.0    2637877 140.9  2637877 140.9
+Vcells 12733637 97.2   28213611 215.3 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -1059,20 +1059,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|2  |meanOver_no_refine | 0.0089| 0.0104| 0.0135| 0.0123| 0.0152| 0.0246|
-|1  |meanOver           | 0.0135| 0.0150| 0.0190| 0.0169| 0.0210| 0.0462|
-|4  |mean.default+[()   | 0.0370| 0.0397| 0.0464| 0.0416| 0.0487| 0.1120|
-|3  |mean+[()           | 0.0462| 0.0504| 0.0604| 0.0537| 0.0710| 0.1001|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |meanOver_no_refine | 0.012536| 0.0128910| 0.0136858| 0.0137845| 0.0141750| 0.015479|
+|1  |meanOver           | 0.017025| 0.0173755| 0.0185073| 0.0182390| 0.0188315| 0.040156|
+|4  |mean.default+[()   | 0.026499| 0.0271250| 0.0288893| 0.0274960| 0.0279290| 0.041367|
+|3  |mean+[()           | 0.030056| 0.0306110| 0.0321465| 0.0312295| 0.0316195| 0.051549|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|   max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|-----:|
-|2  |meanOver_no_refine | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|1  |meanOver           | 1.522| 1.444| 1.408|  1.375| 1.380| 1.875|
-|4  |mean.default+[()   | 4.174| 3.814| 3.429|  3.375| 3.202| 4.547|
-|3  |mean+[()           | 5.217| 4.851| 4.462|  4.359| 4.670| 4.062|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |meanOver_no_refine | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |meanOver           | 1.358089| 1.347878| 1.352299| 1.323153| 1.328501| 2.594224|
+|4  |mean.default+[()   | 2.113832| 2.104181| 2.110896| 1.994704| 1.970300| 2.672459|
+|3  |mean+[()           | 2.397575| 2.374602| 2.348888| 2.265552| 2.230653| 3.330254|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on double+n=10000+0.4 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,double,n=10000,0.4,benchmark.png)
 
@@ -1083,9 +1083,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 [1] 0.8
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755684  93.8    2637877 140.9  2637877 140.9
-Vcells 23906836 182.4   51455548 392.6 68120027 519.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  1739797 93.0    2637877 140.9  2637877 140.9
+Vcells 12735645 97.2   28213611 215.3 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -1095,20 +1095,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|2  |meanOver_no_refine | 0.0154| 0.0164| 0.0191| 0.0185| 0.0192| 0.0450|
-|1  |meanOver           | 0.0235| 0.0264| 0.0284| 0.0269| 0.0293| 0.0504|
-|4  |mean.default+[()   | 0.0712| 0.0737| 0.0759| 0.0751| 0.0762| 0.1097|
-|3  |mean+[()           | 0.0808| 0.0839| 0.0883| 0.0851| 0.0874| 0.1936|
+|   |expr               |      min|       lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|--------:|---------:|---------:|---------:|--------:|
+|2  |meanOver_no_refine | 0.024574| 0.025665| 0.0269351| 0.0266330| 0.0273575| 0.048176|
+|1  |meanOver           | 0.034449| 0.035061| 0.0363592| 0.0362950| 0.0372605| 0.039900|
+|4  |mean.default+[()   | 0.055014| 0.057004| 0.0668280| 0.0602235| 0.0773095| 0.084657|
+|3  |mean+[()           | 0.058959| 0.061720| 0.0733095| 0.0799410| 0.0819355| 0.093189|
 
 
-|   |expr               |   min|    lq|  mean| median|   uq|   max|
-|:--|:------------------|-----:|-----:|-----:|------:|----:|-----:|
-|2  |meanOver_no_refine | 1.000| 1.000| 1.000|  1.000| 1.00| 1.000|
-|1  |meanOver           | 1.525| 1.612| 1.488|  1.458| 1.52| 1.120|
-|4  |mean.default+[()   | 4.625| 4.506| 3.983|  4.062| 3.96| 2.436|
-|3  |mean+[()           | 5.250| 5.129| 4.633|  4.604| 4.54| 4.299|
+|   |expr               |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |meanOver_no_refine | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|1  |meanOver           | 1.401847| 1.366102| 1.349884| 1.362783| 1.361985| 0.8282132|
+|4  |mean.default+[()   | 2.238708| 2.221079| 2.481076| 2.261236| 2.825898| 1.7572443|
+|3  |mean+[()           | 2.399243| 2.404831| 2.721712| 3.001577| 2.994992| 1.9343449|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on double+n=10000+0.8 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,double,n=10000,0.8,benchmark.png)
 
@@ -1120,9 +1120,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 ```r
 > x <- data[["n=100000"]]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755631  93.8    2637877 140.9  2637877 140.9
-Vcells 23906368 182.4   51455548 392.6 68120027 519.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  1739744 93.0    2637877 140.9  2637877 140.9
+Vcells 12735177 97.2   28213611 215.3 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, refine = TRUE), meanOver_no_refine = meanOver(x, refine = FALSE), 
 +     mean = mean(x), mean.default = mean.default(x), unit = "ms")
 ```
@@ -1131,20 +1131,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.defaul
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|2  |meanOver_no_refine | 0.1036| 0.1372| 0.1999| 0.2379| 0.2444| 0.2622|
-|4  |mean.default       | 0.2013| 0.2514| 0.2982| 0.3157| 0.3189| 0.7853|
-|3  |mean               | 0.2541| 0.2937| 0.3286| 0.3328| 0.3540| 0.7622|
-|1  |meanOver           | 0.2025| 0.2847| 0.3708| 0.4254| 0.4362| 0.5917|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |meanOver_no_refine | 0.086846| 0.0873670| 0.0879452| 0.0876470| 0.0879865| 0.110416|
+|4  |mean.default       | 0.168471| 0.1688740| 0.1696566| 0.1692050| 0.1693570| 0.191597|
+|1  |meanOver           | 0.170591| 0.1709355| 0.1716246| 0.1711425| 0.1715630| 0.191588|
+|3  |mean               | 0.171537| 0.1724830| 0.1741553| 0.1729505| 0.1731640| 0.201446|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|   max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|-----:|
-|2  |meanOver_no_refine | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|4  |mean.default       | 1.944| 1.832| 1.492|  1.327| 1.305| 2.996|
-|3  |mean               | 2.454| 2.140| 1.644|  1.399| 1.448| 2.908|
-|1  |meanOver           | 1.955| 2.074| 1.855|  1.788| 1.784| 2.257|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |meanOver_no_refine | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|4  |mean.default       | 1.939882| 1.932927| 1.929118| 1.930528| 1.924807| 1.735229|
+|1  |meanOver           | 1.964293| 1.956522| 1.951496| 1.952634| 1.949879| 1.735147|
+|3  |mean               | 1.975186| 1.974235| 1.980270| 1.973262| 1.968075| 1.824428|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.default() on n=100000+all data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,n=100000,all,benchmark.png)
 
@@ -1156,9 +1156,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.defau
 [1] 0.2
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755708  93.8    2637877 140.9  2637877 140.9
-Vcells 23912852 182.5   51455548 392.6 68120027 519.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  1739821 93.0    2637877 140.9  2637877 140.9
+Vcells 12741661 97.3   28213611 215.3 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -1168,20 +1168,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|2  |meanOver_no_refine | 0.0416| 0.0479| 0.0614| 0.0631| 0.0685| 0.0935|
-|1  |meanOver           | 0.0751| 0.1097| 0.1115| 0.1126| 0.1207| 0.2225|
-|4  |mean.default+[()   | 0.1790| 0.2666| 0.2599| 0.2737| 0.2779| 0.3449|
-|3  |mean+[()           | 0.1940| 0.2868| 0.2949| 0.2930| 0.3218| 0.3761|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |meanOver_no_refine | 0.059533| 0.0600415| 0.0619802| 0.0609705| 0.0636700| 0.081732|
+|1  |meanOver           | 0.086827| 0.0873665| 0.0899382| 0.0882885| 0.0924430| 0.118276|
+|4  |mean.default+[()   | 0.129232| 0.1371955| 0.1631986| 0.1780610| 0.1793735| 0.207296|
+|3  |mean+[()           | 0.133712| 0.1421115| 0.1657319| 0.1830585| 0.1848265| 0.192951|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|   max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|-----:|
-|2  |meanOver_no_refine | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|1  |meanOver           | 1.806| 2.289| 1.815|  1.784| 1.761| 2.379|
-|4  |mean.default+[()   | 4.306| 5.562| 4.231|  4.335| 4.056| 3.687|
-|3  |mean+[()           | 4.667| 5.984| 4.801|  4.640| 4.697| 4.021|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |meanOver_no_refine | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |meanOver           | 1.458468| 1.455102| 1.451080| 1.448053| 1.451908| 1.447120|
+|4  |mean.default+[()   | 2.170762| 2.285011| 2.633077| 2.920445| 2.817237| 2.536289|
+|3  |mean+[()           | 2.246015| 2.366888| 2.673949| 3.002411| 2.902882| 2.360777|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on double+n=100000+0.2 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,double,n=100000,0.2,benchmark.png)
 
@@ -1192,9 +1192,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 [1] 0.4
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755720  93.8    2637877 140.9  2637877 140.9
-Vcells 23922860 182.6   51455548 392.6 68120027 519.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  1739833 93.0    2637877 140.9  2637877 140.9
+Vcells 12753261 97.3   28213611 215.3 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -1204,20 +1204,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|2  |meanOver_no_refine | 0.0720| 0.0905| 0.1131| 0.1097| 0.1267| 0.2264|
-|1  |meanOver           | 0.1213| 0.1809| 0.1928| 0.1929| 0.2079| 0.3549|
-|4  |mean.default+[()   | 0.3430| 0.3628| 0.4825| 0.5079| 0.5335| 0.6513|
-|3  |mean+[()           | 0.3576| 0.4970| 0.5381| 0.5463| 0.5784| 0.7399|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |meanOver_no_refine | 0.104087| 0.1059595| 0.1123823| 0.1124675| 0.1146880| 0.146839|
+|1  |meanOver           | 0.148772| 0.1537505| 0.1599400| 0.1607690| 0.1634535| 0.179650|
+|4  |mean.default+[()   | 0.256570| 0.2642380| 0.3063350| 0.3018660| 0.3480415| 0.380917|
+|3  |mean+[()           | 0.262011| 0.2702990| 0.3148842| 0.3427140| 0.3544485| 0.377230|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|   max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|-----:|
-|2  |meanOver_no_refine | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|1  |meanOver           | 1.685| 2.000| 1.705|  1.758| 1.641| 1.568|
-|4  |mean.default+[()   | 4.765| 4.011| 4.266|  4.630| 4.213| 2.878|
-|3  |mean+[()           | 4.968| 5.494| 4.758|  4.979| 4.567| 3.269|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |meanOver_no_refine | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |meanOver           | 1.429304| 1.451031| 1.423178| 1.429471| 1.425201| 1.223449|
+|4  |mean.default+[()   | 2.464957| 2.493764| 2.725829| 2.684029| 3.034681| 2.594113|
+|3  |mean+[()           | 2.517231| 2.550965| 2.801902| 3.047227| 3.090546| 2.569004|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on double+n=100000+0.4 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,double,n=100000,0.4,benchmark.png)
 
@@ -1228,9 +1228,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 [1] 0.8
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755732  93.8    2637877 140.9  2637877 140.9
-Vcells 23942868 182.7   51455548 392.6 68120027 519.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  1739845 93.0    2637877 140.9  2637877 140.9
+Vcells 12773269 97.5   28213611 215.3 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -1240,20 +1240,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|2  |meanOver_no_refine | 0.1444| 0.1979| 0.2238| 0.2125| 0.2371| 0.3415|
-|1  |meanOver           | 0.2306| 0.3563| 0.3830| 0.3653| 0.4254| 0.5401|
-|4  |mean.default+[()   | 0.7206| 0.9990| 1.1829| 1.1248| 1.4053| 1.8043|
-|3  |mean+[()           | 0.7699| 1.1427| 1.2426| 1.1760| 1.4480| 1.7947|
+|   |expr               |      min|        lq|      mean|    median|        uq|      max|
+|:--|:------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |meanOver_no_refine | 0.204359| 0.2062475| 0.2188545| 0.2166670| 0.2283815| 0.253469|
+|1  |meanOver           | 0.293423| 0.2985455| 0.3144971| 0.3101970| 0.3261765| 0.369503|
+|4  |mean.default+[()   | 0.480328| 0.4826435| 0.6307149| 0.6873175| 0.7262920| 0.845722|
+|3  |mean+[()           | 0.486517| 0.4929550| 0.6574135| 0.7128850| 0.7429210| 2.418091|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|   max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|-----:|
-|2  |meanOver_no_refine | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|1  |meanOver           | 1.597| 1.801| 1.711|  1.719| 1.794| 1.582|
-|4  |mean.default+[()   | 4.992| 5.049| 5.286|  5.293| 5.926| 5.284|
-|3  |mean+[()           | 5.333| 5.775| 5.552|  5.534| 6.106| 5.256|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |meanOver_no_refine | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |meanOver           | 1.435821| 1.447511| 1.437015| 1.431676| 1.428209| 1.457784|
+|4  |mean.default+[()   | 2.350413| 2.340118| 2.881891| 3.172230| 3.180170| 3.336590|
+|3  |mean+[()           | 2.380698| 2.390114| 3.003884| 3.290233| 3.252982| 9.539987|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on double+n=100000+0.8 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,double,n=100000,0.8,benchmark.png)
 
@@ -1265,9 +1265,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 ```r
 > x <- data[["n=1000000"]]
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755679  93.8    2637877 140.9  2637877 140.9
-Vcells 23942400 182.7   51455548 392.6 68120027 519.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  1739792 93.0    2637877 140.9  2637877 140.9
+Vcells 12772801 97.5   28213611 215.3 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, refine = TRUE), meanOver_no_refine = meanOver(x, refine = FALSE), 
 +     mean = mean(x), mean.default = mean.default(x), unit = "ms")
 ```
@@ -1276,20 +1276,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.defaul
 
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|   max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|-----:|
-|2  |meanOver_no_refine | 1.534| 1.626| 1.997|  1.787| 2.487| 2.823|
-|4  |mean.default       | 2.913| 3.011| 3.494|  3.458| 4.015| 4.730|
-|3  |mean               | 2.963| 3.022| 3.526|  3.512| 3.797| 4.941|
-|1  |meanOver           | 3.026| 3.114| 3.865|  3.682| 4.667| 6.525|
+|   |expr               |      min|        lq|      mean|   median|       uq|      max|
+|:--|:------------------|--------:|---------:|---------:|--------:|--------:|--------:|
+|2  |meanOver_no_refine | 0.874065| 0.8840865| 0.9237475| 0.899267| 0.959965| 1.002856|
+|3  |mean               | 1.733298| 1.7405125| 1.8110841| 1.754530| 1.892086| 1.964573|
+|1  |meanOver           | 1.735269| 1.7467195| 1.8005730| 1.759310| 1.886951| 1.974549|
+|4  |mean.default       | 1.713870| 1.7204575| 1.8068451| 1.760512| 1.881983| 2.096213|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|   max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|-----:|
-|2  |meanOver_no_refine | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|4  |mean.default       | 1.899| 1.851| 1.750|  1.935| 1.614| 1.675|
-|3  |mean               | 1.931| 1.858| 1.765|  1.965| 1.526| 1.750|
-|1  |meanOver           | 1.972| 1.914| 1.935|  2.060| 1.876| 2.311|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |meanOver_no_refine | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|3  |mean               | 1.983031| 1.968713| 1.960583| 1.951067| 1.970994| 1.958978|
+|1  |meanOver           | 1.985286| 1.975734| 1.949205| 1.956383| 1.965646| 1.968926|
+|4  |mean.default       | 1.960804| 1.946028| 1.955995| 1.957719| 1.960470| 2.090243|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.default() on n=1000000+all data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,n=1000000,all,benchmark.png)
 
@@ -1301,9 +1301,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.defau
 [1] 0.2
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755756  93.8    2637877 140.9  2637877 140.9
-Vcells 24004460 183.2   51455548 392.6 68120027 519.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  1739869   93    2637877 140.9  2637877 140.9
+Vcells 12833285   98   28213611 215.3 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -1313,20 +1313,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|    max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|------:|
-|2  |meanOver_no_refine | 1.490| 1.503| 1.548|  1.519| 1.607|  1.763|
-|1  |meanOver           | 2.892| 2.910| 3.050|  2.970| 3.137|  4.390|
-|3  |mean+[()           | 3.321| 3.415| 3.838|  3.846| 3.966|  5.386|
-|4  |mean.default+[()   | 3.248| 3.638| 4.238|  3.857| 4.267| 23.142|
+|   |expr               |      min|        lq|      mean|    median|       uq|       max|
+|:--|:------------------|--------:|---------:|---------:|---------:|--------:|---------:|
+|2  |meanOver_no_refine | 0.696899| 0.7409435| 0.7678934| 0.7574045| 0.789956|  1.058538|
+|1  |meanOver           | 1.106569| 1.1486750| 1.1925868| 1.1857350| 1.233037|  1.386493|
+|4  |mean.default+[()   | 1.410523| 1.6582045| 2.0043311| 1.9450420| 2.040318| 13.616867|
+|3  |mean+[()           | 1.431738| 1.8859125| 1.9950770| 1.9743585| 2.004637| 12.294560|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|    max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|------:|
-|2  |meanOver_no_refine | 1.000| 1.000| 1.000|  1.000| 1.000|  1.000|
-|1  |meanOver           | 1.941| 1.935| 1.970|  1.955| 1.952|  2.490|
-|3  |mean+[()           | 2.229| 2.271| 2.479|  2.532| 2.468|  3.055|
-|4  |mean.default+[()   | 2.179| 2.420| 2.738|  2.539| 2.655| 13.129|
+|   |expr               |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |meanOver_no_refine | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|1  |meanOver           | 1.587847| 1.550287| 1.553063| 1.565524| 1.560893|  1.309819|
+|4  |mean.default+[()   | 2.023999| 2.237964| 2.610168| 2.568036| 2.582825| 12.863843|
+|3  |mean+[()           | 2.054441| 2.545285| 2.598117| 2.606743| 2.537657| 11.614661|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on double+n=1000000+0.2 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,double,n=1000000,0.2,benchmark.png)
 
@@ -1337,9 +1337,9 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 [1] 0.4
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
-           used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755768  93.8    2637877 140.9  2637877 140.9
-Vcells 24104468 184.0   51455548 392.6 68120027 519.8
+           used (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells  1739881 93.0    2637877 140.9  2637877 140.9
+Vcells 12933293 98.7   28213611 215.3 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -1349,20 +1349,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|    max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|------:|
-|2  |meanOver_no_refine | 1.618| 1.849| 2.013|  2.010| 2.188|  2.754|
-|1  |meanOver           | 3.130| 3.244| 3.761|  3.679| 4.176|  5.046|
-|4  |mean.default+[()   | 5.147| 6.478| 7.745|  7.294| 8.102| 26.860|
-|3  |mean+[()           | 5.175| 6.289| 7.461|  7.433| 8.063| 26.511|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |meanOver_no_refine | 1.117843| 1.142413| 1.193453| 1.184409| 1.223637| 1.326049|
+|1  |meanOver           | 1.670469| 1.693588| 1.761291| 1.745636| 1.811104| 2.123844|
+|4  |mean.default+[()   | 2.517055| 2.565564| 2.805757| 2.630039| 2.764644| 5.019125|
+|3  |mean+[()           | 2.539869| 2.598915| 2.828032| 2.740683| 2.848524| 4.665283|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|   max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|-----:|
-|2  |meanOver_no_refine | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|1  |meanOver           | 1.935| 1.754| 1.868|  1.831| 1.908| 1.832|
-|4  |mean.default+[()   | 3.182| 3.504| 3.847|  3.629| 3.703| 9.752|
-|3  |mean+[()           | 3.199| 3.402| 3.706|  3.698| 3.685| 9.625|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |meanOver_no_refine | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |meanOver           | 1.494368| 1.482466| 1.475794| 1.473846| 1.480100| 1.601633|
+|4  |mean.default+[()   | 2.251707| 2.245741| 2.350957| 2.220550| 2.259367| 3.785022|
+|3  |mean+[()           | 2.272116| 2.274935| 2.369621| 2.313967| 2.327917| 3.518183|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on double+n=1000000+0.4 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,double,n=1000000,0.4,benchmark.png)
 
@@ -1374,8 +1374,8 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755780  93.8    2637877 140.9  2637877 140.9
-Vcells 24304476 185.5   51455548 392.6 68120027 519.8
+Ncells  1739893  93.0    2637877 140.9  2637877 140.9
+Vcells 13133301 100.2   28213611 215.3 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -1385,20 +1385,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|2  |meanOver_no_refine |  2.036|  2.439|  2.734|  2.525|  3.164|  5.757|
-|1  |meanOver           |  3.898|  4.558|  4.845|  4.659|  5.370|  6.740|
-|4  |mean.default+[()   | 10.575| 12.585| 14.210| 13.882| 14.753| 34.128|
-|3  |mean+[()           |  9.552| 11.966| 15.163| 14.100| 15.738| 35.201|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |meanOver_no_refine | 2.043666| 2.056380| 2.099124| 2.068616| 2.114679| 2.332870|
+|1  |meanOver           | 2.957919| 2.975173| 3.035139| 2.986085| 3.057113| 3.364079|
+|4  |mean.default+[()   | 4.871001| 4.925468| 5.336608| 4.970408| 5.201684| 7.526327|
+|3  |mean+[()           | 4.901678| 4.962870| 5.258000| 4.995114| 5.149070| 7.714177|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|   max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|-----:|
-|2  |meanOver_no_refine | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|1  |meanOver           | 1.914| 1.868| 1.772|  1.845| 1.697| 1.171|
-|4  |mean.default+[()   | 5.193| 5.159| 5.197|  5.499| 4.662| 5.928|
-|3  |mean+[()           | 4.691| 4.905| 5.546|  5.585| 4.974| 6.115|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |meanOver_no_refine | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |meanOver           | 1.447359| 1.446801| 1.445908| 1.443518| 1.445663| 1.442035|
+|4  |mean.default+[()   | 2.383462| 2.395212| 2.542303| 2.402770| 2.459799| 3.226209|
+|3  |mean+[()           | 2.398473| 2.413401| 2.504855| 2.414713| 2.434918| 3.306732|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on double+n=1000000+0.8 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,double,n=1000000,0.8,benchmark.png)
 
@@ -1411,8 +1411,8 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 > x <- data[["n=10000000"]]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755727  93.8    2637877 140.9  2637877 140.9
-Vcells 24304008 185.5   51455548 392.6 68120027 519.8
+Ncells  1739840  93.0    2637877 140.9  2637877 140.9
+Vcells 13132833 100.2   28213611 215.3 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, refine = TRUE), meanOver_no_refine = meanOver(x, refine = FALSE), 
 +     mean = mean(x), mean.default = mean.default(x), unit = "ms")
 ```
@@ -1421,20 +1421,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.defaul
 
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|   max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|-----:|
-|2  |meanOver_no_refine | 13.93| 17.13| 17.52|  17.37| 17.62| 22.24|
-|3  |mean               | 26.77| 32.68| 33.47|  33.19| 33.97| 40.75|
-|4  |mean.default       | 26.47| 32.56| 33.43|  33.22| 33.95| 39.02|
-|1  |meanOver           | 26.87| 34.11| 34.84|  34.59| 35.44| 42.24|
+|   |expr               |       min|        lq|      mean|    median|        uq|       max|
+|:--|:------------------|---------:|---------:|---------:|---------:|---------:|---------:|
+|2  |meanOver_no_refine |  8.432789|  8.441807|  8.666817|  8.477308|  8.824769|  9.507336|
+|4  |mean.default       | 16.798985| 16.814611| 17.225298| 16.873772| 17.517292| 18.950739|
+|3  |mean               | 16.821192| 16.838076| 17.261746| 16.887721| 17.328053| 19.058829|
+|1  |meanOver           | 16.833178| 16.857928| 17.396950| 16.925155| 18.091265| 18.958484|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|   max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|-----:|
-|2  |meanOver_no_refine | 1.000| 1.000| 1.000|  1.000| 1.000| 1.000|
-|3  |mean               | 1.921| 1.908| 1.910|  1.911| 1.927| 1.832|
-|4  |mean.default       | 1.900| 1.901| 1.908|  1.913| 1.927| 1.755|
-|1  |meanOver           | 1.928| 1.992| 1.988|  1.991| 2.011| 1.899|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |meanOver_no_refine | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|4  |mean.default       | 1.992103| 1.991826| 1.987500| 1.990464| 1.985014| 1.993275|
+|3  |mean               | 1.994736| 1.994606| 1.991705| 1.992109| 1.963570| 2.004644|
+|1  |meanOver           | 1.996158| 1.996957| 2.007306| 1.996525| 2.050055| 1.994090|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.default() on n=10000000+all data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,n=10000000,all,benchmark.png)
 
@@ -1447,8 +1447,8 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean() and mean.defau
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755804  93.8    2637877 140.9  2637877 140.9
-Vcells 24904492 190.1   51455548 392.6 68120027 519.8
+Ncells  1739917  93.0    2637877 140.9  2637877 140.9
+Vcells 13735248 104.8   28213611 215.3 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -1458,20 +1458,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|    max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|------:|
-|2  |meanOver_no_refine | 12.09| 14.68| 15.10|  14.97| 15.54|  20.88|
-|1  |meanOver           | 23.86| 28.77| 29.09|  29.17| 30.19|  41.48|
-|3  |mean+[()           | 32.97| 39.01| 42.89|  40.24| 43.98|  73.90|
-|4  |mean.default+[()   | 32.41| 38.62| 46.43|  40.40| 45.38| 331.60|
+|   |expr               |       min|       lq|      mean|    median|        uq|        max|
+|:--|:------------------|---------:|--------:|---------:|---------:|---------:|----------:|
+|2  |meanOver_no_refine |  7.468704|  7.49111|  7.627611|  7.520709|  7.632033|   9.270003|
+|1  |meanOver           | 12.129798| 12.16271| 12.380637| 12.217095| 12.545141|  13.522233|
+|4  |mean.default+[()   | 14.578002| 14.65386| 20.362825| 15.118874| 16.598067| 137.557233|
+|3  |mean+[()           | 14.626796| 14.71790| 15.745910| 15.603929| 16.693891|  18.019576|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|    max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|------:|
-|2  |meanOver_no_refine | 1.000| 1.000| 1.000|  1.000| 1.000|  1.000|
-|1  |meanOver           | 1.974| 1.959| 1.926|  1.949| 1.942|  1.987|
-|3  |mean+[()           | 2.728| 2.657| 2.840|  2.689| 2.830|  3.539|
-|4  |mean.default+[()   | 2.682| 2.630| 3.074|  2.699| 2.920| 15.881|
+|   |expr               |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |meanOver_no_refine | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|1  |meanOver           | 1.624083| 1.623620| 1.623134| 1.624461| 1.643748|  1.458709|
+|4  |mean.default+[()   | 1.951878| 1.956167| 2.669620| 2.010299| 2.174790| 14.838963|
+|3  |mean+[()           | 1.958411| 1.964716| 2.064331| 2.074795| 2.187345|  1.943859|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on double+n=10000000+0.2 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,double,n=10000000,0.2,benchmark.png)
 
@@ -1483,8 +1483,8 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755816  93.8    2637877 140.9  2637877 140.9
-Vcells 25904500 197.7   51455548 392.6 68120027 519.8
+Ncells  1739929  93.0    2637877 140.9  2637877 140.9
+Vcells 14735256 112.5   28213611 215.3 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -1494,20 +1494,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|    max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|------:|
-|2  |meanOver_no_refine | 14.26| 17.32| 18.16|  17.77| 18.99|  24.91|
-|1  |meanOver           | 27.51| 32.82| 35.25|  34.42| 36.43|  52.39|
-|4  |mean.default+[()   | 58.12| 69.69| 85.13|  76.38| 88.16| 423.77|
-|3  |mean+[()           | 56.98| 67.69| 84.85|  76.62| 88.58| 375.36|
+|   |expr               |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |meanOver_no_refine | 11.06224| 11.08471| 11.28856| 11.13066| 11.35457|  12.58187|
+|1  |meanOver           | 16.56572| 16.58616| 16.86113| 16.64396| 16.94190|  18.21454|
+|4  |mean.default+[()   | 25.59554| 26.20413| 47.74232| 27.48730| 28.93323| 151.41854|
+|3  |mean+[()           | 25.69339| 26.66621| 41.93598| 27.59692| 28.50310| 152.80452|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|    max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|------:|
-|2  |meanOver_no_refine | 1.000| 1.000| 1.000|  1.000| 1.000|  1.000|
-|1  |meanOver           | 1.929| 1.895| 1.940|  1.937| 1.919|  2.103|
-|4  |mean.default+[()   | 4.075| 4.023| 4.687|  4.299| 4.643| 17.012|
-|3  |mean+[()           | 3.995| 3.908| 4.671|  4.312| 4.665| 15.069|
+|   |expr               |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |meanOver_no_refine | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|1  |meanOver           | 1.497501| 1.496310| 1.493648| 1.495325| 1.492077|  1.447682|
+|4  |mean.default+[()   | 2.313775| 2.363990| 4.229267| 2.469512| 2.548157| 12.034663|
+|3  |mean+[()           | 2.322620| 2.405675| 3.714911| 2.479360| 2.510275| 12.144820|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on double+n=10000000+0.4 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,double,n=10000000,0.4,benchmark.png)
 
@@ -1519,8 +1519,8 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 > idxs <- sort(sample(length(x), size = subset * length(x), replace = FALSE))
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1755828  93.8    2637877 140.9  2637877 140.9
-Vcells 27904508 212.9   51455548 392.6 68120027 519.8
+Ncells  1739941  93.0    2637877 140.9  2637877 140.9
+Vcells 16735264 127.7   33936333 259.0 86222569 657.9
 > stats <- microbenchmark(meanOver = meanOver(x, idxs = idxs, refine = TRUE), meanOver_no_refine = meanOver(x, 
 +     idxs = idxs, refine = FALSE), `mean+[()` = meanOver_R_v1(x, idxs = idxs), `mean.default+[()` = meanOver_R_v2(x, 
 +     idxs = idxs), unit = "ms")
@@ -1530,20 +1530,20 @@ _Table: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.de
 
 
 
-|   |expr               |    min|     lq|   mean| median|     uq|    max|
-|:--|:------------------|------:|------:|------:|------:|------:|------:|
-|2  |meanOver_no_refine |  20.40|  22.76|  23.74|  23.23|  24.16|  31.10|
-|1  |meanOver           |  39.48|  43.97|  45.77|  44.74|  46.49|  60.21|
-|4  |mean.default+[()   | 116.79| 131.13| 169.81| 148.02| 161.03| 589.74|
-|3  |mean+[()           | 117.55| 138.76| 163.17| 149.91| 162.95| 465.92|
+|   |expr               |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |meanOver_no_refine | 20.31421| 20.34804| 20.70324| 20.39975| 20.90351|  23.01127|
+|1  |meanOver           | 29.37959| 29.41635| 29.95977| 29.47287| 30.22291|  33.57299|
+|4  |mean.default+[()   | 51.46473| 52.78437| 79.94180| 54.77004| 57.84917| 175.87626|
+|3  |mean+[()           | 51.10321| 52.89521| 63.92820| 54.86896| 56.05438| 177.42575|
 
 
-|   |expr               |   min|    lq|  mean| median|    uq|    max|
-|:--|:------------------|-----:|-----:|-----:|------:|-----:|------:|
-|2  |meanOver_no_refine | 1.000| 1.000| 1.000|  1.000| 1.000|  1.000|
-|1  |meanOver           | 1.935| 1.932| 1.928|  1.926| 1.924|  1.936|
-|4  |mean.default+[()   | 5.725| 5.761| 7.152|  6.373| 6.666| 18.963|
-|3  |mean+[()           | 5.762| 6.096| 6.872|  6.454| 6.746| 14.982|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |meanOver_no_refine | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |meanOver           | 1.446258| 1.445660| 1.447105| 1.444766| 1.445829| 1.458980|
+|4  |mean.default+[()   | 2.533435| 2.594077| 3.861318| 2.684838| 2.767437| 7.643048|
+|3  |mean+[()           | 2.515639| 2.599524| 3.087835| 2.689687| 2.681577| 7.710384|
 _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.default+[()() on double+n=10000000+0.8 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/meanOver,double,n=10000000,0.8,benchmark.png)
 
@@ -1554,43 +1554,42 @@ _Figure: Benchmarking of meanOver(), meanOver_no_refine(), mean+[()() and mean.d
 
 ### Session information
 ```r
-R Under development (unstable) (2015-02-27 r67909)
-Platform: x86_64-w64-mingw32/x64 (64-bit)
-Running under: Windows 7 x64 (build 7601) Service Pack 1
+R version 3.2.1 RC (2015-06-10 r68509)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 14.04.2 LTS
 
 locale:
-[1] LC_COLLATE=English_United States.1252 
-[2] LC_CTYPE=English_United States.1252   
-[3] LC_MONETARY=English_United States.1252
-[4] LC_NUMERIC=C                          
-[5] LC_TIME=English_United States.1252    
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 
 attached base packages:
 [1] stats     graphics  grDevices utils     datasets  methods   base     
 
 other attached packages:
-[1] markdown_0.7.7          microbenchmark_1.4-2    matrixStats_0.14.0-9000
-[4] ggplot2_1.0.0           knitr_1.9.3             R.devices_2.13.0       
-[7] R.utils_2.0.0           R.oo_1.19.0             R.methodsS3_1.7.0      
+[1] markdown_0.7.7          microbenchmark_1.4-2    matrixStats_0.14.9-9000
+[4] ggplot2_1.0.1           knitr_1.10.5            R.devices_2.13.0       
+[7] R.utils_2.1.0           R.oo_1.19.0             R.methodsS3_1.7.0      
 
 loaded via a namespace (and not attached):
- [1] Rcpp_0.11.4           GenomeInfoDb_1.3.13   formatR_1.0.3        
- [4] plyr_1.8.1            base64enc_0.1-3       tools_3.2.0          
- [7] digest_0.6.8          RSQLite_1.0.0         annotate_1.45.2      
-[10] evaluate_0.5.7        gtable_0.1.2          R.cache_0.11.1-9000  
-[13] lattice_0.20-30       DBI_0.3.1             parallel_3.2.0       
-[16] mvtnorm_1.0-2         proto_0.3-10          R.rsp_0.20.0         
-[19] genefilter_1.49.2     stringr_0.6.2         IRanges_2.1.41       
-[22] S4Vectors_0.5.21      stats4_3.2.0          grid_3.2.0           
-[25] Biobase_2.27.2        AnnotationDbi_1.29.17 XML_3.98-1.1         
-[28] survival_2.38-1       multcomp_1.3-9        TH.data_1.0-6        
-[31] reshape2_1.4.1        scales_0.2.4          MASS_7.3-39          
-[34] splines_3.2.0         BiocGenerics_0.13.6   xtable_1.8-0         
-[37] mime_0.2.1            colorspace_1.2-4      labeling_0.3         
-[40] sandwich_2.3-2        munsell_0.4.2         Cairo_1.5-6          
-[43] zoo_1.7-12           
+ [1] Rcpp_0.11.6          plyr_1.8.2           highr_0.5           
+ [4] GenomeInfoDb_1.4.0   base64enc_0.1-2      tools_3.2.1         
+ [7] digest_0.6.8         annotate_1.46.0      RSQLite_1.0.0       
+[10] gtable_0.1.2         R.cache_0.10.0       DBI_0.3.1           
+[13] parallel_3.2.1       proto_0.3-10         R.rsp_0.20.0        
+[16] genefilter_1.50.0    stringr_1.0.0        IRanges_2.2.3       
+[19] S4Vectors_0.6.0      stats4_3.2.1         grid_3.2.1          
+[22] Biobase_2.28.0       AnnotationDbi_1.30.1 survival_2.38-1     
+[25] XML_3.98-1.2         reshape2_1.4.1       magrittr_1.5        
+[28] splines_3.2.1        scales_0.2.4         MASS_7.3-40         
+[31] BiocGenerics_0.14.0  mime_0.3.1           colorspace_1.2-6    
+[34] xtable_1.7-4         labeling_0.3         stringi_0.4-1       
+[37] munsell_0.4.2       
 ```
-Total processing time was 4.16 mins.
+Total processing time was 1.72 mins.
 
 
 ### Reproducibility
@@ -1607,12 +1606,12 @@ html <- matrixStats:::benchmark('meanOver')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2015-03-02 17:33:38 (-0800 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2015-07-28 00:07:33 (+0800 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');
  link.rel = 'icon';
- link.href = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAADFBMVEX9/v0AAP/9/v3//wBEQjoBAAAABHRSTlP//wD//gy7CwAAAGJJREFUOI3N0rESwCAIA9Ag///PXdoiBk0HhmbNO49DMETQCexNCSyFgdlGoO5DYOr9ThLgPosA7osIQP0sHuDOog8UI/ALa988wzdwXJRctf4s+d36YPTJ6aMd8ux3+QO4ABTtB85yDAh9AAAAAElFTkSuQmCC"
+ link.href = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAABHVBMVEUAAAAAAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8BAf4CAv0DA/wdHeIeHuEgIN8kJNslJdomJtkoKNc+PsE/P8BAQL9BQb5tbZJvb5BwcI9yco1zc4yVlWqWlmmYmGeZmWaammXm5hnn5xjo6Bfq6hX29gn39wj4+Af//wDuRpPZAAAAX3RSTlMAAQIDCAoLDA0ODyMkJSYnPT4/QEFdX2JjZmdoamtsbnBxcqiqrq+xsrO0tbq8vcvMzc7h4uXn6Ovs+Pn6+////////////////////////////////////////////yKADR0AAAEeSURBVDiNvZNXV8JAEIUXCAEVK/aOXQQ7okQvSFPECvbg/v+f4eScELITiE94n7Jzv5xJZu4K8c/SYuNjQ1ovd3AtbYBkpBMDXezQ6gUcna8EuR9NWkahUqtV8tbTdoT5x1QsNT8l6aNRpMOhQgR3qPTSkrbMJzpuurssUuFVutSgwlzH18/ofanoEciEHWAJKP+ogFkCFhxgH3iXTE0g1fYjV7j+5sBXAZftHqPALfelrALDNhAH6l7gDpiwgUng3gvUgbhvixtgxAbCxh8fKVLAm99vWpMut1TfLLoHpWeBZxV4UEYtlrsta961zdCud91bSqiiRzwwByxS+oYauXVdMAWmTzuhPZkKcJ+kze7lLDeXnOl5NfwvTr/0C8BllPKPvS4yAAAAAElFTkSuQmCC"
  document.getElementsByTagName('head')[0].appendChild(link);
 </script>
 
