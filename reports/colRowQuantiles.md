@@ -63,16 +63,16 @@ This report benchmark the performance of colQuantiles() and rowQuantiles() again
 > X <- data[["10x10"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  774820 41.4    1442291 77.1  1442291  77.1
-Vcells 1218936  9.3    2840179 21.7 46931553 358.1
+Ncells  775423 41.5    1442291 77.1  1442291  77.1
+Vcells 1220902  9.4    2586694 19.8 46932326 358.1
 > probs <- seq(from = 0, to = 1, by = 0.25)
 > colStats <- microbenchmark(colQuantiles = colQuantiles(X, probs = probs, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 2L, FUN = quantile, probs = probs, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  774407 41.4    1442291 77.1  1442291  77.1
-Vcells 1217300  9.3    2840179 21.7 46931553 358.1
+Ncells  774365 41.4    1442291 77.1  1442291  77.1
+Vcells 1217288  9.3    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowQuantiles = rowQuantiles(X, probs = probs, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 1L, FUN = quantile, probs = probs, na.rm = FALSE), unit = "ms")
 ```
@@ -81,30 +81,30 @@ _Table: Benchmarking of colQuantiles() and apply+quantile() on 10x10 data. The t
 
 
 
-|   |expr           |      min|       lq|      mean|    median|        uq|      max|
-|:--|:--------------|--------:|--------:|---------:|---------:|---------:|--------:|
-|1  |colQuantiles   | 0.323946| 0.340511| 0.3528295| 0.3465485| 0.3525425| 0.684072|
-|2  |apply+quantile | 1.130831| 1.156768| 1.2105790| 1.1725940| 1.2072660| 3.184917|
+|   |expr           |      min|        lq|      mean|   median|       uq|      max|
+|:--|:--------------|--------:|---------:|---------:|--------:|--------:|--------:|
+|1  |colQuantiles   | 0.311875| 0.3330665| 0.3532836| 0.349633| 0.368001| 0.641784|
+|2  |apply+quantile | 1.078499| 1.1198475| 1.2050870| 1.182025| 1.237755| 2.634704|
 
 
-|   |expr           |      min|       lq|    mean|   median|       uq|      max|
-|:--|:--------------|--------:|--------:|-------:|--------:|--------:|--------:|
-|1  |colQuantiles   | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000| 1.000000|
-|2  |apply+quantile | 3.490801| 3.397153| 3.43106| 3.383636| 3.424455| 4.655821|
+|   |expr           |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colQuantiles   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |apply+quantile | 3.458113| 3.362234| 3.411103| 3.380761| 3.363456| 4.105282|
 _Table: Benchmarking of rowQuantiles() and apply+quantile() on 10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr           |      min|        lq|      mean|    median|       uq|      max|
-|:--|:--------------|--------:|---------:|---------:|---------:|--------:|--------:|
-|1  |rowQuantiles   | 0.325979| 0.3378785| 0.3702149| 0.3459505| 0.361296| 1.973130|
-|2  |apply+quantile | 1.115535| 1.1457020| 1.1869981| 1.1649990| 1.197596| 1.384602|
+|   |expr           |      min|        lq|      mean|   median|        uq|      max|
+|:--|:--------------|--------:|---------:|---------:|--------:|---------:|--------:|
+|1  |rowQuantiles   | 0.317279| 0.3291855| 0.3552485| 0.335166| 0.3424755| 1.774465|
+|2  |apply+quantile | 1.074482| 1.1205165| 1.1564526| 1.155326| 1.1827415| 1.370946|
 
 
-|   |expr           |      min|      lq|     mean|   median|       uq|       max|
-|:--|:--------------|--------:|-------:|--------:|--------:|--------:|---------:|
-|1  |rowQuantiles   | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |apply+quantile | 3.422107| 3.39087| 3.206241| 3.367531| 3.314723| 0.7017287|
+|   |expr           |      min|       lq|     mean|   median|       uq|       max|
+|:--|:--------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |rowQuantiles   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|2  |apply+quantile | 3.386553| 3.403906| 3.255335| 3.447028| 3.453507| 0.7725968|
 _Figure: Benchmarking of colQuantiles() and apply+quantile() on 10x10 data  as well as rowQuantiles() and apply+quantile() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colQuantiles,10x10,benchmark.png)
@@ -113,16 +113,16 @@ _Table: Benchmarking of colQuantiles() and rowQuantiles() on 10x10 data (origina
 
 
 
-|   |expr         |     min|       lq|     mean|   median|       uq|      max|
-|:--|:------------|-------:|--------:|--------:|--------:|--------:|--------:|
-|2  |rowQuantiles | 325.979| 337.8785| 370.2149| 345.9505| 361.2960| 1973.130|
-|1  |colQuantiles | 323.946| 340.5110| 352.8295| 346.5485| 352.5425|  684.072|
+|   |expr         |     min|       lq|     mean|  median|       uq|      max|
+|:--|:------------|-------:|--------:|--------:|-------:|--------:|--------:|
+|2  |rowQuantiles | 317.279| 329.1855| 355.2485| 335.166| 342.4755| 1774.465|
+|1  |colQuantiles | 311.875| 333.0665| 353.2837| 349.633| 368.0010|  641.784|
 
 
-|   |expr         |       min|       lq|      mean|   median|        uq|       max|
-|:--|:------------|---------:|--------:|---------:|--------:|---------:|---------:|
-|2  |rowQuantiles | 1.0000000| 1.000000| 1.0000000| 1.000000| 1.0000000| 1.0000000|
-|1  |colQuantiles | 0.9937634| 1.007791| 0.9530396| 1.001729| 0.9757719| 0.3466938|
+|   |expr         |       min|      lq|      mean|   median|       uq|       max|
+|:--|:------------|---------:|-------:|---------:|--------:|--------:|---------:|
+|2  |rowQuantiles | 1.0000000| 1.00000| 1.0000000| 1.000000| 1.000000| 1.0000000|
+|1  |colQuantiles | 0.9829677| 1.01179| 0.9944692| 1.043164| 1.074532| 0.3616775|
 _Figure: Benchmarking of colQuantiles() and rowQuantiles() on 10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colQuantiles_vs_rowQuantiles,10x10,benchmark.png)
@@ -134,16 +134,16 @@ _Figure: Benchmarking of colQuantiles() and rowQuantiles() on 10x10 data (origin
 > X <- data[["100x100"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  775149 41.4    1442291 77.1  1442291  77.1
-Vcells 1219539  9.4    2840179 21.7 46931553 358.1
+Ncells  775107 41.4    1442291 77.1  1442291  77.1
+Vcells 1219527  9.4    2586694 19.8 46932326 358.1
 > probs <- seq(from = 0, to = 1, by = 0.25)
 > colStats <- microbenchmark(colQuantiles = colQuantiles(X, probs = probs, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 2L, FUN = quantile, probs = probs, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  775143 41.4    1442291 77.1  1442291  77.1
-Vcells 1229582  9.4    2840179 21.7 46931553 358.1
+Ncells  775101 41.4    1442291 77.1  1442291  77.1
+Vcells 1229570  9.4    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowQuantiles = rowQuantiles(X, probs = probs, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 1L, FUN = quantile, probs = probs, na.rm = FALSE), unit = "ms")
 ```
@@ -152,30 +152,30 @@ _Table: Benchmarking of colQuantiles() and apply+quantile() on 100x100 data. The
 
 
 
-|   |expr           |       min|        lq|      mean|    median|        uq|      max|
-|:--|:--------------|---------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colQuantiles   |  2.749678|  2.850517|  3.680819|  2.892088|  2.964312| 66.68687|
-|2  |apply+quantile | 11.972115| 12.171933| 12.635228| 12.285747| 12.926782| 15.20017|
+|   |expr           |       min|       lq|      mean|    median|        uq|      max|
+|:--|:--------------|---------:|--------:|---------:|---------:|---------:|--------:|
+|1  |colQuantiles   |  2.726888|  2.80861|  3.553862|  2.865161|  2.943901| 61.34550|
+|2  |apply+quantile | 11.758749| 11.97842| 12.419217| 12.079890| 12.312154| 15.63405|
 
 
-|   |expr           |      min|       lq|     mean|   median|       uq|       max|
-|:--|:--------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |colQuantiles   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |apply+quantile | 4.354006| 4.270079| 3.432722| 4.248054| 4.360804| 0.2279335|
+|   |expr           |     min|       lq|     mean|   median|       uq|       max|
+|:--|:--------------|-------:|--------:|--------:|--------:|--------:|---------:|
+|1  |colQuantiles   | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|2  |apply+quantile | 4.31215| 4.264892| 3.494569| 4.216129| 4.182258| 0.2548525|
 _Table: Benchmarking of rowQuantiles() and apply+quantile() on 100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr           |       min|        lq|      mean|    median|        uq|       max|
 |:--|:--------------|---------:|---------:|---------:|---------:|---------:|---------:|
-|1  |rowQuantiles   |  2.786172|  2.842417|  3.031815|  2.899628|  2.927824|  5.442302|
-|2  |apply+quantile | 12.001943| 12.150619| 12.547245| 12.274119| 12.453639| 14.831613|
+|1  |rowQuantiles   |  2.734665|  2.807603|  3.058887|  2.872217|  2.951398|  5.098904|
+|2  |apply+quantile | 11.692151| 11.921879| 12.300555| 12.092486| 12.281579| 15.015126|
 
 
 |   |expr           |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |rowQuantiles   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |apply+quantile | 4.307682| 4.274749| 4.138525| 4.232998| 4.253547| 2.725246|
+|2  |apply+quantile | 4.275533| 4.246283| 4.021252| 4.210158| 4.161275| 2.944775|
 _Figure: Benchmarking of colQuantiles() and apply+quantile() on 100x100 data  as well as rowQuantiles() and apply+quantile() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colQuantiles,100x100,benchmark.png)
@@ -186,14 +186,14 @@ _Table: Benchmarking of colQuantiles() and rowQuantiles() on 100x100 data (origi
 
 |   |expr         |      min|       lq|     mean|   median|       uq|       max|
 |:--|:------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |colQuantiles | 2.749678| 2.850517| 3.680819| 2.892088| 2.964312| 66.686867|
-|2  |rowQuantiles | 2.786172| 2.842417| 3.031815| 2.899628| 2.927824|  5.442302|
+|1  |colQuantiles | 2.726888| 2.808610| 3.553862| 2.865161| 2.943901| 61.345496|
+|2  |rowQuantiles | 2.734665| 2.807603| 3.058887| 2.872217| 2.951398|  5.098904|
 
 
-|   |expr         |      min|        lq|      mean|   median|        uq|       max|
-|:--|:------------|--------:|---------:|---------:|--------:|---------:|---------:|
-|1  |colQuantiles | 1.000000| 1.0000000| 1.0000000| 1.000000| 1.0000000| 1.0000000|
-|2  |rowQuantiles | 1.013272| 0.9971584| 0.8236795| 1.002607| 0.9876911| 0.0816098|
+|   |expr         |      min|        lq|      mean|   median|       uq|       max|
+|:--|:------------|--------:|---------:|---------:|--------:|--------:|---------:|
+|1  |colQuantiles | 1.000000| 1.0000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
+|2  |rowQuantiles | 1.002852| 0.9996415| 0.8607219| 1.002463| 1.002547| 0.0831178|
 _Figure: Benchmarking of colQuantiles() and rowQuantiles() on 100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colQuantiles_vs_rowQuantiles,100x100,benchmark.png)
@@ -205,16 +205,16 @@ _Figure: Benchmarking of colQuantiles() and rowQuantiles() on 100x100 data (orig
 > X <- data[["1000x10"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  775184 41.4    1442291 77.1  1442291  77.1
-Vcells 1219772  9.4    2840179 21.7 46931553 358.1
+Ncells  775142 41.4    1442291 77.1  1442291  77.1
+Vcells 1219757  9.4    2586694 19.8 46932326 358.1
 > probs <- seq(from = 0, to = 1, by = 0.25)
 > colStats <- microbenchmark(colQuantiles = colQuantiles(X, probs = probs, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 2L, FUN = quantile, probs = probs, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  775178 41.4    1442291 77.1  1442291  77.1
-Vcells 1229815  9.4    2840179 21.7 46931553 358.1
+Ncells  775136 41.4    1442291 77.1  1442291  77.1
+Vcells 1229800  9.4    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowQuantiles = rowQuantiles(X, probs = probs, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 1L, FUN = quantile, probs = probs, na.rm = FALSE), unit = "ms")
 ```
@@ -225,28 +225,28 @@ _Table: Benchmarking of colQuantiles() and apply+quantile() on 1000x10 data. The
 
 |   |expr           |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colQuantiles   | 1.555065| 1.568118| 1.662956| 1.576237| 1.590653| 3.388531|
-|2  |apply+quantile | 2.082407| 2.108748| 2.216715| 2.138673| 2.166160| 3.743051|
+|1  |colQuantiles   | 1.534183| 1.557144| 1.661705| 1.587601| 1.625689| 3.355630|
+|2  |apply+quantile | 2.033833| 2.084608| 2.249239| 2.119246| 2.162269| 4.133903|
 
 
 |   |expr           |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |colQuantiles   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |apply+quantile | 1.339112| 1.344764| 1.332997| 1.356821| 1.361806| 1.104623|
+|2  |apply+quantile | 1.325678| 1.338739| 1.353573| 1.334873| 1.330063| 1.231931|
 _Table: Benchmarking of rowQuantiles() and apply+quantile() on 1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr           |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowQuantiles   | 1.558374| 1.584232| 1.778091| 1.618310| 1.720818| 5.966290|
-|2  |apply+quantile | 2.089231| 2.150372| 2.249539| 2.176861| 2.232148| 3.854635|
+|1  |rowQuantiles   | 1.545047| 1.567513| 1.728510| 1.593665| 1.641341| 3.381512|
+|2  |apply+quantile | 2.034689| 2.072341| 2.185638| 2.113386| 2.175707| 3.624746|
 
 
-|   |expr           |      min|      lq|     mean|   median|       uq|      max|
-|:--|:--------------|--------:|-------:|--------:|--------:|--------:|--------:|
-|1  |rowQuantiles   | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |apply+quantile | 1.340648| 1.35736| 1.265143| 1.345145| 1.297144| 0.646069|
+|   |expr           |      min|       lq|     mean|   median|       uq|     max|
+|:--|:--------------|--------:|--------:|--------:|--------:|--------:|-------:|
+|1  |rowQuantiles   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.00000|
+|2  |apply+quantile | 1.316911| 1.322056| 1.264463| 1.326117| 1.325567| 1.07193|
 _Figure: Benchmarking of colQuantiles() and apply+quantile() on 1000x10 data  as well as rowQuantiles() and apply+quantile() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colQuantiles,1000x10,benchmark.png)
@@ -257,14 +257,14 @@ _Table: Benchmarking of colQuantiles() and rowQuantiles() on 1000x10 data (origi
 
 |   |expr         |      min|       lq|     mean|   median|       uq|      max|
 |:--|:------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colQuantiles | 1.555065| 1.568118| 1.662956| 1.576237| 1.590653| 3.388531|
-|2  |rowQuantiles | 1.558374| 1.584232| 1.778091| 1.618310| 1.720818| 5.966290|
+|1  |colQuantiles | 1.534183| 1.557144| 1.661705| 1.587601| 1.625689| 3.355630|
+|2  |rowQuantiles | 1.545047| 1.567513| 1.728510| 1.593665| 1.641341| 3.381512|
 
 
-|   |expr         |      min|       lq|     mean|   median|       uq|     max|
-|:--|:------------|--------:|--------:|--------:|--------:|--------:|-------:|
-|1  |colQuantiles | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.00000|
-|2  |rowQuantiles | 1.002128| 1.010276| 1.069235| 1.026692| 1.081832| 1.76073|
+|   |expr         |      min|       lq|     mean|  median|       uq|      max|
+|:--|:------------|--------:|--------:|--------:|-------:|--------:|--------:|
+|1  |colQuantiles | 1.000000| 1.000000| 1.000000| 1.00000| 1.000000| 1.000000|
+|2  |rowQuantiles | 1.007081| 1.006659| 1.040202| 1.00382| 1.009628| 1.007713|
 _Figure: Benchmarking of colQuantiles() and rowQuantiles() on 1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colQuantiles_vs_rowQuantiles,1000x10,benchmark.png)
@@ -276,16 +276,16 @@ _Figure: Benchmarking of colQuantiles() and rowQuantiles() on 1000x10 data (orig
 > X <- data[["10x1000"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  775222 41.5    1442291 77.1  1442291  77.1
-Vcells 1220390  9.4    2840179 21.7 46931553 358.1
+Ncells  775180 41.4    1442291 77.1  1442291  77.1
+Vcells 1220375  9.4    2586694 19.8 46932326 358.1
 > probs <- seq(from = 0, to = 1, by = 0.25)
 > colStats <- microbenchmark(colQuantiles = colQuantiles(X, probs = probs, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 2L, FUN = quantile, probs = probs, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  775216 41.5    1442291 77.1  1442291  77.1
-Vcells 1230433  9.4    2840179 21.7 46931553 358.1
+Ncells  775174 41.4    1442291 77.1  1442291  77.1
+Vcells 1230418  9.4    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowQuantiles = rowQuantiles(X, probs = probs, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 1L, FUN = quantile, probs = probs, na.rm = FALSE), unit = "ms")
 ```
@@ -296,28 +296,28 @@ _Table: Benchmarking of colQuantiles() and apply+quantile() on 10x1000 data. The
 
 |   |expr           |       min|        lq|      mean|    median|        uq|       max|
 |:--|:--------------|---------:|---------:|---------:|---------:|---------:|---------:|
-|1  |colQuantiles   |  13.65258|  14.06671|  14.96758|  14.44488|  15.55381|  24.90279|
-|2  |apply+quantile | 112.09438| 114.47605| 117.17707| 116.10353| 117.75822| 179.61734|
+|1  |colQuantiles   |  13.35012|  13.97755|  14.76165|  14.26011|  15.58598|  20.36213|
+|2  |apply+quantile | 109.70668| 111.70832| 114.03926| 112.91068| 114.80192| 172.66538|
 
 
-|   |expr           |      min|       lq|     mean|   median|      uq|     max|
-|:--|:--------------|--------:|--------:|--------:|--------:|-------:|-------:|
-|1  |colQuantiles   | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.00000|
-|2  |apply+quantile | 8.210491| 8.138082| 7.828723| 8.037695| 7.57102| 7.21274|
+|   |expr           |      min|       lq|     mean|   median|       uq|     max|
+|:--|:--------------|--------:|--------:|--------:|--------:|--------:|-------:|
+|1  |colQuantiles   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.00000|
+|2  |apply+quantile | 8.217658| 7.991982| 7.725374| 7.917941| 7.365718| 8.47973|
 _Table: Benchmarking of rowQuantiles() and apply+quantile() on 10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr           |       min|       lq|      mean|    median|        uq|       max|
-|:--|:--------------|---------:|--------:|---------:|---------:|---------:|---------:|
-|1  |rowQuantiles   |  13.66781|  14.0865|  14.94995|  14.32078|  15.45054|  21.05104|
-|2  |apply+quantile | 111.69275| 114.2407| 118.23375| 116.18595| 118.81573| 186.02382|
+|   |expr           |       min|        lq|      mean|    median|        uq|       max|
+|:--|:--------------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |rowQuantiles   |  13.46264|  13.89761|  15.05271|  14.16064|  14.61937|  76.45991|
+|2  |apply+quantile | 110.11320| 112.02608| 115.04806| 113.89837| 116.73459| 172.27235|
 
 
-|   |expr           |      min|       lq|     mean| median|       uq|      max|
-|:--|:--------------|--------:|--------:|--------:|------:|--------:|--------:|
-|1  |rowQuantiles   | 1.000000| 1.000000| 1.000000| 1.0000| 1.000000| 1.000000|
-|2  |apply+quantile | 8.171957| 8.109942| 7.908636| 8.1131| 7.690068| 8.836801|
+|   |expr           |     min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------|-------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowQuantiles   | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |apply+quantile | 8.17917| 8.060815| 7.643014| 8.043305| 7.984927| 2.253107|
 _Figure: Benchmarking of colQuantiles() and apply+quantile() on 10x1000 data  as well as rowQuantiles() and apply+quantile() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colQuantiles,10x1000,benchmark.png)
@@ -328,14 +328,14 @@ _Table: Benchmarking of colQuantiles() and rowQuantiles() on 10x1000 data (origi
 
 |   |expr         |      min|       lq|     mean|   median|       uq|      max|
 |:--|:------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |rowQuantiles | 13.66781| 14.08650| 14.94995| 14.32078| 15.45054| 21.05104|
-|1  |colQuantiles | 13.65258| 14.06671| 14.96758| 14.44488| 15.55381| 24.90279|
+|2  |rowQuantiles | 13.46264| 13.89761| 15.05271| 14.16064| 14.61937| 76.45991|
+|1  |colQuantiles | 13.35012| 13.97755| 14.76165| 14.26011| 15.58598| 20.36213|
 
 
-|   |expr         |       min|        lq|     mean|   median|       uq|      max|
-|:--|:------------|---------:|---------:|--------:|--------:|--------:|--------:|
-|2  |rowQuantiles | 1.0000000| 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |colQuantiles | 0.9988856| 0.9985956| 1.001179| 1.008665| 1.006684| 1.182972|
+|   |expr         |       min|       lq|     mean|   median|       uq|       max|
+|:--|:------------|---------:|--------:|--------:|--------:|--------:|---------:|
+|2  |rowQuantiles | 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|1  |colQuantiles | 0.9916419| 1.005752| 0.980664| 1.007024| 1.066118| 0.2663112|
 _Figure: Benchmarking of colQuantiles() and rowQuantiles() on 10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colQuantiles_vs_rowQuantiles,10x1000,benchmark.png)
@@ -347,16 +347,16 @@ _Figure: Benchmarking of colQuantiles() and rowQuantiles() on 10x1000 data (orig
 > X <- data[["100x1000"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  775257 41.5    1442291 77.1  1442291  77.1
-Vcells 1220778  9.4    2840179 21.7 46931553 358.1
+Ncells  775215 41.5    1442291 77.1  1442291  77.1
+Vcells 1220763  9.4    2586694 19.8 46932326 358.1
 > probs <- seq(from = 0, to = 1, by = 0.25)
 > colStats <- microbenchmark(colQuantiles = colQuantiles(X, probs = probs, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 2L, FUN = quantile, probs = probs, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  775251 41.5    1442291 77.1  1442291  77.1
-Vcells 1320821 10.1    2840179 21.7 46931553 358.1
+Ncells  775209 41.5    1442291 77.1  1442291  77.1
+Vcells 1320806 10.1    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowQuantiles = rowQuantiles(X, probs = probs, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 1L, FUN = quantile, probs = probs, na.rm = FALSE), unit = "ms")
 ```
@@ -365,30 +365,30 @@ _Table: Benchmarking of colQuantiles() and apply+quantile() on 100x1000 data. Th
 
 
 
-|   |expr           |       min|        lq|     mean|    median|        uq|       max|
-|:--|:--------------|---------:|---------:|--------:|---------:|---------:|---------:|
-|1  |colQuantiles   |  25.83728|  28.50446|  33.7640|  29.18611|  31.47641|  91.29433|
-|2  |apply+quantile | 122.59973| 124.12672| 128.3681| 126.18414| 129.27507| 191.02944|
+|   |expr           |       min|       lq|      mean|    median|        uq|       max|
+|:--|:--------------|---------:|--------:|---------:|---------:|---------:|---------:|
+|1  |colQuantiles   |  25.77212|  28.1784|  33.85402|  29.81708|  31.72496|  88.74435|
+|2  |apply+quantile | 120.31282| 122.0237| 125.65342| 123.17305| 124.49683| 182.40239|
 
 
 |   |expr           |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |colQuantiles   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |apply+quantile | 4.745072| 4.354642| 3.801922| 4.323431| 4.107046| 2.092457|
+|2  |apply+quantile | 4.668332| 4.330401| 3.711625| 4.130956| 3.924255| 2.055369|
 _Table: Benchmarking of rowQuantiles() and apply+quantile() on 100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr           |       min|        lq|      mean|    median|        uq|       max|
 |:--|:--------------|---------:|---------:|---------:|---------:|---------:|---------:|
-|1  |rowQuantiles   |  26.01205|  28.52542|  34.00517|  29.49627|  31.82342|  91.48702|
-|2  |apply+quantile | 122.56565| 124.23253| 128.94018| 125.93567| 129.46990| 191.90751|
+|1  |rowQuantiles   |  26.17172|  28.67869|  36.40706|  30.73676|  33.00196|  87.96855|
+|2  |apply+quantile | 119.47079| 121.75695| 126.40048| 123.00384| 124.17432| 181.44288|
 
 
 |   |expr           |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |rowQuantiles   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |apply+quantile | 4.711879| 4.355151| 3.791782| 4.269546| 4.068385| 2.097647|
+|2  |apply+quantile | 4.564881| 4.245554| 3.471867| 4.001847| 3.762635| 2.062588|
 _Figure: Benchmarking of colQuantiles() and apply+quantile() on 100x1000 data  as well as rowQuantiles() and apply+quantile() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colQuantiles,100x1000,benchmark.png)
@@ -399,14 +399,14 @@ _Table: Benchmarking of colQuantiles() and rowQuantiles() on 100x1000 data (orig
 
 |   |expr         |      min|       lq|     mean|   median|       uq|      max|
 |:--|:------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colQuantiles | 25.83728| 28.50446| 33.76400| 29.18611| 31.47641| 91.29433|
-|2  |rowQuantiles | 26.01205| 28.52542| 34.00517| 29.49627| 31.82342| 91.48702|
+|1  |colQuantiles | 25.77212| 28.17840| 33.85402| 29.81708| 31.72496| 88.74435|
+|2  |rowQuantiles | 26.17172| 28.67869| 36.40706| 30.73676| 33.00196| 87.96855|
 
 
-|   |expr         |      min|       lq|     mean|   median|       uq|      max|
-|:--|:------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colQuantiles | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowQuantiles | 1.006765| 1.000736| 1.007143| 1.010627| 1.011024| 1.002111|
+|   |expr         |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |colQuantiles | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|2  |rowQuantiles | 1.015505| 1.017755| 1.075413| 1.030844| 1.040252| 0.9912579|
 _Figure: Benchmarking of colQuantiles() and rowQuantiles() on 100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colQuantiles_vs_rowQuantiles,100x1000,benchmark.png)
@@ -418,16 +418,16 @@ _Figure: Benchmarking of colQuantiles() and rowQuantiles() on 100x1000 data (ori
 > X <- data[["1000x100"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  775293 41.5    1442291 77.1  1442291  77.1
-Vcells 1221297  9.4    2840179 21.7 46931553 358.1
+Ncells  775251 41.5    1442291 77.1  1442291  77.1
+Vcells 1221284  9.4    2586694 19.8 46932326 358.1
 > probs <- seq(from = 0, to = 1, by = 0.25)
 > colStats <- microbenchmark(colQuantiles = colQuantiles(X, probs = probs, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 2L, FUN = quantile, probs = probs, na.rm = FALSE), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  775287 41.5    1442291 77.1  1442291  77.1
-Vcells 1321340 10.1    2840179 21.7 46931553 358.1
+Ncells  775245 41.5    1442291 77.1  1442291  77.1
+Vcells 1321327 10.1    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowQuantiles = rowQuantiles(X, probs = probs, na.rm = FALSE), `apply+quantile` = apply(X, 
 +     MARGIN = 1L, FUN = quantile, probs = probs, na.rm = FALSE), unit = "ms")
 ```
@@ -438,28 +438,28 @@ _Table: Benchmarking of colQuantiles() and apply+quantile() on 1000x100 data. Th
 
 |   |expr           |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colQuantiles   | 13.98268| 15.62940| 19.07928| 15.73505| 17.14428| 76.92973|
-|2  |apply+quantile | 20.81964| 20.97047| 21.91726| 21.70931| 22.53763| 26.77031|
+|1  |colQuantiles   | 14.22603| 16.03279| 19.12029| 16.28255| 17.76355| 73.25273|
+|2  |apply+quantile | 20.42968| 20.84744| 24.01200| 22.36112| 22.59679| 77.18193|
 
 
-|   |expr           |     min|       lq|     mean|   median|       uq|       max|
-|:--|:--------------|-------:|--------:|--------:|--------:|--------:|---------:|
-|1  |colQuantiles   | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |apply+quantile | 1.48896| 1.341732| 1.148747| 1.379679| 1.314586| 0.3479839|
+|   |expr           |      min|     lq|     mean|   median|       uq|      max|
+|:--|:--------------|--------:|------:|--------:|--------:|--------:|--------:|
+|1  |colQuantiles   | 1.000000| 1.0000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |apply+quantile | 1.436077| 1.3003| 1.255839| 1.373318| 1.272087| 1.053639|
 _Table: Benchmarking of rowQuantiles() and apply+quantile() on 1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr           |      min|       lq|     mean|   median|       uq|      max|
-|:--|:--------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowQuantiles   | 14.12590| 15.84420| 20.15347| 16.19595| 17.47149| 76.17562|
-|2  |apply+quantile | 21.03107| 21.19051| 22.33650| 22.60964| 22.95888| 25.41528|
+|   |expr           |     min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------|-------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowQuantiles   | 15.9449| 16.16551| 20.33351| 16.65954| 17.83484| 73.24164|
+|2  |apply+quantile | 20.6756| 21.20927| 24.44347| 22.65182| 22.86937| 77.46302|
 
 
-|   |expr           |     min|       lq|    mean|   median|       uq|       max|
-|:--|:--------------|-------:|--------:|-------:|--------:|--------:|---------:|
-|1  |rowQuantiles   | 1.00000| 1.000000| 1.00000| 1.000000| 1.000000| 1.0000000|
-|2  |apply+quantile | 1.48883| 1.337431| 1.10832| 1.396006| 1.314076| 0.3336406|
+|   |expr           |     min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------|-------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowQuantiles   | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |apply+quantile | 1.29669| 1.312008| 1.202127| 1.359691| 1.282286| 1.057636|
 _Figure: Benchmarking of colQuantiles() and apply+quantile() on 1000x100 data  as well as rowQuantiles() and apply+quantile() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colQuantiles,1000x100,benchmark.png)
@@ -468,16 +468,16 @@ _Table: Benchmarking of colQuantiles() and rowQuantiles() on 1000x100 data (orig
 
 
 
-|   |expr         |      min|      lq|     mean|   median|       uq|      max|
-|:--|:------------|--------:|-------:|--------:|--------:|--------:|--------:|
-|1  |colQuantiles | 13.98268| 15.6294| 19.07928| 15.73505| 17.14428| 76.92973|
-|2  |rowQuantiles | 14.12590| 15.8442| 20.15347| 16.19595| 17.47149| 76.17562|
+|   |expr         |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colQuantiles | 14.22603| 16.03279| 19.12029| 16.28255| 17.76355| 73.25273|
+|2  |rowQuantiles | 15.94490| 16.16551| 20.33351| 16.65954| 17.83484| 73.24164|
 
 
 |   |expr         |      min|       lq|     mean|   median|       uq|       max|
 |:--|:------------|--------:|--------:|--------:|--------:|--------:|---------:|
 |1  |colQuantiles | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |rowQuantiles | 1.010243| 1.013743| 1.056302| 1.029292| 1.019086| 0.9901974|
+|2  |rowQuantiles | 1.120826| 1.008277| 1.063452| 1.023153| 1.004013| 0.9998486|
 _Figure: Benchmarking of colQuantiles() and rowQuantiles() on 1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colQuantiles_vs_rowQuantiles,1000x100,benchmark.png)
@@ -490,7 +490,7 @@ _Figure: Benchmarking of colQuantiles() and rowQuantiles() on 1000x100 data (ori
 ```r
 R version 3.2.1 RC (2015-06-10 r68509)
 Platform: x86_64-pc-linux-gnu (64-bit)
-Running under: Ubuntu 14.04.2 LTS
+Running under: Ubuntu 14.04.3 LTS
 
 locale:
  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
@@ -518,7 +518,7 @@ loaded via a namespace (and not attached):
 [19] base64enc_0.1-2     mime_0.3.1          labeling_0.3       
 [22] stringi_0.4-1       scales_0.2.4        proto_0.3-10       
 ```
-Total processing time was 1.26 mins.
+Total processing time was 1.25 mins.
 
 
 ### Reproducibility
@@ -535,7 +535,7 @@ html <- matrixStats:::benchmark('colQuantiles')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2015-07-27 23:50:30 (+0800 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2015-08-18 15:19:46 (+0800 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

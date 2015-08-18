@@ -56,8 +56,8 @@ This report benchmark the performance of madDiff() on subsetted computation.
 > x_S <- x[idxs]
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1738585 92.9    2637877 140.9  2637877 140.9
-Vcells 7164107 54.7   20864490 159.2 46931553 358.1
+Ncells 1738549 92.9    2637877 140.9  2637877 140.9
+Vcells 7164119 54.7   20864613 159.2 47720390 364.1
 > stats <- microbenchmark(madDiff_x_S = madDiff(x_S), `madDiff(x,idxs)` = madDiff(x, idxs = idxs), 
 +     `madDiff(x[idxs])` = madDiff(x[idxs]), unit = "ms")
 ```
@@ -68,16 +68,16 @@ _Table: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])() 
 
 |   |expr             |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |madDiff_x_S      | 0.063711| 0.0650155| 0.0662643| 0.0656210| 0.0662700| 0.085776|
-|2  |madDiff(x,idxs)  | 0.068559| 0.0696100| 0.0707878| 0.0702055| 0.0709725| 0.081866|
-|3  |madDiff(x[idxs]) | 0.068438| 0.0698305| 0.0718225| 0.0704875| 0.0713415| 0.151476|
+|1  |madDiff_x_S      | 0.062956| 0.0643460| 0.0658982| 0.0650625| 0.0658085| 0.092678|
+|2  |madDiff(x,idxs)  | 0.068198| 0.0692995| 0.0715330| 0.0697330| 0.0711885| 0.107066|
+|3  |madDiff(x[idxs]) | 0.068318| 0.0693405| 0.0715126| 0.0699050| 0.0717670| 0.148994|
 
 
-|   |expr             |      min|       lq|     mean|   median|       uq|       max|
-|:--|:----------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |madDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |madDiff(x,idxs)  | 1.076094| 1.070668| 1.068264| 1.069863| 1.070960| 0.9544162|
-|3  |madDiff(x[idxs]) | 1.074194| 1.074059| 1.083880| 1.074161| 1.076528| 1.7659485|
+|   |expr             |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |madDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |madDiff(x,idxs)  | 1.083265| 1.076982| 1.085508| 1.071785| 1.081752| 1.155247|
+|3  |madDiff(x[idxs]) | 1.085171| 1.077619| 1.085198| 1.074428| 1.090543| 1.607652|
 _Figure: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])() on integer+n=1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/madDiff_x_S,integer,n=1000,benchmark.png)
 
@@ -90,8 +90,8 @@ _Figure: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])()
 > x_S <- x[idxs]
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1738605 92.9    2637877 140.9  2637877 140.9
-Vcells 7170980 54.8   20864490 159.2 46931553 358.1
+Ncells 1738569 92.9    2637877 140.9  2637877 140.9
+Vcells 7170992 54.8   20864613 159.2 47720390 364.1
 > stats <- microbenchmark(madDiff_x_S = madDiff(x_S), `madDiff(x,idxs)` = madDiff(x, idxs = idxs), 
 +     `madDiff(x[idxs])` = madDiff(x[idxs]), unit = "ms")
 ```
@@ -102,16 +102,16 @@ _Table: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])() 
 
 |   |expr             |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |madDiff_x_S      | 0.308215| 0.3131815| 0.3325244| 0.3198015| 0.3530655| 0.394008|
-|3  |madDiff(x[idxs]) | 0.342839| 0.3482715| 0.3742490| 0.3747085| 0.3964130| 0.424130|
-|2  |madDiff(x,idxs)  | 0.342341| 0.3457885| 0.3768582| 0.3941025| 0.3971710| 0.444012|
+|1  |madDiff_x_S      | 0.298167| 0.3061875| 0.3267530| 0.3225570| 0.3439155| 0.408522|
+|3  |madDiff(x[idxs]) | 0.331820| 0.3404345| 0.3650656| 0.3654855| 0.3851060| 0.411244|
+|2  |madDiff(x,idxs)  | 0.331088| 0.3401785| 0.3668750| 0.3686935| 0.3852470| 0.455574|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |madDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |madDiff(x[idxs]) | 1.112337| 1.112044| 1.125479| 1.171691| 1.122775| 1.076450|
-|2  |madDiff(x,idxs)  | 1.110721| 1.104115| 1.133325| 1.232335| 1.124922| 1.126911|
+|3  |madDiff(x[idxs]) | 1.112866| 1.111850| 1.117252| 1.133088| 1.119769| 1.006663|
+|2  |madDiff(x,idxs)  | 1.110411| 1.111014| 1.122790| 1.143034| 1.120179| 1.115176|
 _Figure: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])() on integer+n=10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/madDiff_x_S,integer,n=10000,benchmark.png)
 
@@ -124,8 +124,8 @@ _Figure: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])()
 > x_S <- x[idxs]
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1738617 92.9    2637877 140.9  2637877 140.9
-Vcells 7234500 55.2   20864490 159.2 46931553 358.1
+Ncells 1738581 92.9    2637877 140.9  2637877 140.9
+Vcells 7234512 55.2   20864613 159.2 47720390 364.1
 > stats <- microbenchmark(madDiff_x_S = madDiff(x_S), `madDiff(x,idxs)` = madDiff(x, idxs = idxs), 
 +     `madDiff(x[idxs])` = madDiff(x[idxs]), unit = "ms")
 ```
@@ -136,16 +136,16 @@ _Table: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])() 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |madDiff_x_S      | 2.817798| 2.830012| 2.947855| 2.864327| 2.920473| 4.674021|
-|3  |madDiff(x[idxs]) | 3.201851| 3.225046| 3.440867| 3.280527| 3.412570| 5.212639|
-|2  |madDiff(x,idxs)  | 3.187636| 3.231393| 3.438794| 3.296539| 3.410006| 5.661170|
+|1  |madDiff_x_S      | 2.807744| 2.837017| 2.966662| 2.893682| 2.953374| 4.696024|
+|2  |madDiff(x,idxs)  | 3.172456| 3.248257| 3.386378| 3.307446| 3.411455| 5.115633|
+|3  |madDiff(x[idxs]) | 3.175411| 3.249868| 3.445811| 3.311260| 3.421064| 5.037395|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |madDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |madDiff(x[idxs]) | 1.136295| 1.139588| 1.167244| 1.145305| 1.168499| 1.115236|
-|2  |madDiff(x,idxs)  | 1.131251| 1.141830| 1.166541| 1.150895| 1.167621| 1.211199|
+|2  |madDiff(x,idxs)  | 1.129895| 1.144955| 1.141477| 1.142989| 1.155104| 1.089354|
+|3  |madDiff(x[idxs]) | 1.130947| 1.145523| 1.161511| 1.144307| 1.158358| 1.072694|
 _Figure: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])() on integer+n=100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/madDiff_x_S,integer,n=100000,benchmark.png)
 
@@ -158,8 +158,8 @@ _Figure: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])()
 > x_S <- x[idxs]
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1738629 92.9    2637877 140.9  2637877 140.9
-Vcells 7864508 60.1   20864490 159.2 46931553 358.1
+Ncells 1738593 92.9    2637877 140.9  2637877 140.9
+Vcells 7864520 60.1   20864613 159.2 47720390 364.1
 > stats <- microbenchmark(madDiff_x_S = madDiff(x_S), `madDiff(x,idxs)` = madDiff(x, idxs = idxs), 
 +     `madDiff(x[idxs])` = madDiff(x[idxs]), unit = "ms")
 ```
@@ -170,16 +170,16 @@ _Table: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])() 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|       max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |madDiff_x_S      | 26.53072| 26.61358| 28.13082| 27.91813| 28.93237|  33.09363|
-|2  |madDiff(x,idxs)  | 31.93125| 32.61496| 36.57812| 33.83775| 35.26872| 155.93446|
-|3  |madDiff(x[idxs]) | 31.96129| 32.21584| 35.07058| 33.86937| 34.73188| 153.78509|
+|1  |madDiff_x_S      | 26.68094| 26.94092| 27.84465| 27.19229| 28.58536|  31.87161|
+|2  |madDiff(x,idxs)  | 32.72403| 33.28285| 35.71638| 34.52737| 34.96935| 151.00566|
+|3  |madDiff(x[idxs]) | 32.61152| 33.10717| 35.71728| 34.57095| 35.09829| 148.86889|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |madDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |madDiff(x,idxs)  | 1.203558| 1.225501| 1.300286| 1.212035| 1.219006| 4.711918|
-|3  |madDiff(x[idxs]) | 1.204690| 1.210504| 1.246696| 1.213167| 1.200450| 4.646970|
+|2  |madDiff(x,idxs)  | 1.226495| 1.235402| 1.282702| 1.269748| 1.223331| 4.737937|
+|3  |madDiff(x[idxs]) | 1.222278| 1.228881| 1.282734| 1.271351| 1.227841| 4.670894|
 _Figure: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])() on integer+n=1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/madDiff_x_S,integer,n=1000000,benchmark.png)
 
@@ -192,8 +192,8 @@ _Figure: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])()
 > x_S <- x[idxs]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1738641  92.9    2637877 140.9  2637877 140.9
-Vcells 14164516 108.1   20864490 159.2 46931553 358.1
+Ncells  1738605  92.9    2637877 140.9  2637877 140.9
+Vcells 14164528 108.1   20864613 159.2 47720390 364.1
 > stats <- microbenchmark(madDiff_x_S = madDiff(x_S), `madDiff(x,idxs)` = madDiff(x, idxs = idxs), 
 +     `madDiff(x[idxs])` = madDiff(x[idxs]), unit = "ms")
 ```
@@ -204,16 +204,16 @@ _Table: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])() 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |madDiff_x_S      | 269.9837| 275.9566| 307.0194| 279.7749| 291.3737| 415.1179|
-|2  |madDiff(x,idxs)  | 379.8524| 386.3937| 414.3109| 390.6740| 397.4219| 763.0706|
-|3  |madDiff(x[idxs]) | 381.2203| 388.8524| 425.3723| 391.9045| 505.0003| 523.5262|
+|1  |madDiff_x_S      | 272.0143| 276.0326| 301.4926| 278.4720| 285.1594| 404.3043|
+|2  |madDiff(x,idxs)  | 383.5959| 387.3257| 412.9318| 390.1331| 394.1663| 636.1966|
+|3  |madDiff(x[idxs]) | 384.4192| 388.1615| 428.7860| 392.6557| 504.2488| 515.9096|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |madDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |madDiff(x,idxs)  | 1.406945| 1.400197| 1.349462| 1.396387| 1.363959| 1.838202|
-|3  |madDiff(x[idxs]) | 1.412012| 1.409107| 1.385490| 1.400785| 1.733170| 1.261151|
+|2  |madDiff(x,idxs)  | 1.410205| 1.403188| 1.369625| 1.400978| 1.382267| 1.573559|
+|3  |madDiff(x[idxs]) | 1.413231| 1.406216| 1.422211| 1.410037| 1.768305| 1.276043|
 _Figure: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])() on integer+n=10000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/madDiff_x_S,integer,n=10000000,benchmark.png)
 
@@ -259,8 +259,8 @@ _Figure: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])()
 > x_S <- x[idxs]
 > gc()
            used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1738662 92.9    2637877 140.9  2637877 140.9
-Vcells 12721673 97.1   42922891 327.5 53137628 405.5
+Ncells  1738626 92.9    2637877 140.9  2637877 140.9
+Vcells 12721684 97.1   42922915 327.5 53137650 405.5
 > stats <- microbenchmark(madDiff_x_S = madDiff(x_S), `madDiff(x,idxs)` = madDiff(x, idxs = idxs), 
 +     `madDiff(x[idxs])` = madDiff(x[idxs]), unit = "ms")
 ```
@@ -269,18 +269,18 @@ _Table: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])() 
 
 
 
-|   |expr             |      min|        lq|      mean|    median|       uq|      max|
-|:--|:----------------|--------:|---------:|---------:|---------:|--------:|--------:|
-|1  |madDiff_x_S      | 0.094074| 0.0954330| 0.0963669| 0.0959540| 0.096797| 0.104139|
-|2  |madDiff(x,idxs)  | 0.099170| 0.1003575| 0.1014431| 0.1008760| 0.101682| 0.111561|
-|3  |madDiff(x[idxs]) | 0.099241| 0.1002970| 0.1022688| 0.1010965| 0.102063| 0.174687|
+|   |expr             |      min|       lq|      mean|    median|       uq|      max|
+|:--|:----------------|--------:|--------:|---------:|---------:|--------:|--------:|
+|1  |madDiff_x_S      | 0.092588| 0.093967| 0.0954808| 0.0946625| 0.095304| 0.114942|
+|3  |madDiff(x[idxs]) | 0.098205| 0.099043| 0.1013032| 0.0995695| 0.100867| 0.182222|
+|2  |madDiff(x,idxs)  | 0.098056| 0.099165| 0.1010845| 0.0996490| 0.100706| 0.139357|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |madDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |madDiff(x,idxs)  | 1.054170| 1.051602| 1.052676| 1.051295| 1.050466| 1.071270|
-|3  |madDiff(x[idxs]) | 1.054925| 1.050968| 1.061244| 1.053593| 1.054402| 1.677441|
+|3  |madDiff(x[idxs]) | 1.060667| 1.054019| 1.060979| 1.051837| 1.058371| 1.585339|
+|2  |madDiff(x,idxs)  | 1.059057| 1.055317| 1.058690| 1.052677| 1.056682| 1.212411|
 _Figure: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])() on double+n=1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/madDiff_x_S,double,n=1000,benchmark.png)
 
@@ -293,8 +293,8 @@ _Figure: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])()
 > x_S <- x[idxs]
 > gc()
            used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1738665 92.9    2637877 140.9  2637877 140.9
-Vcells 12731116 97.2   42922891 327.5 53137628 405.5
+Ncells  1738629 92.9    2637877 140.9  2637877 140.9
+Vcells 12731127 97.2   42922915 327.5 53137650 405.5
 > stats <- microbenchmark(madDiff_x_S = madDiff(x_S), `madDiff(x,idxs)` = madDiff(x, idxs = idxs), 
 +     `madDiff(x[idxs])` = madDiff(x[idxs]), unit = "ms")
 ```
@@ -303,18 +303,18 @@ _Table: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])() 
 
 
 
-|   |expr             |      min|        lq|      mean|   median|        uq|      max|
-|:--|:----------------|--------:|---------:|---------:|--------:|---------:|--------:|
-|1  |madDiff_x_S      | 0.658034| 0.7229470| 0.7265521| 0.726198| 0.7287445| 0.871415|
-|2  |madDiff(x,idxs)  | 0.691027| 0.7733875| 0.7812373| 0.775896| 0.7790605| 0.849480|
-|3  |madDiff(x[idxs]) | 0.690457| 0.7743725| 0.7785832| 0.777476| 0.7816005| 0.850996|
+|   |expr             |      min|       lq|      mean|    median|        uq|      max|
+|:--|:----------------|--------:|--------:|---------:|---------:|---------:|--------:|
+|1  |madDiff_x_S      | 0.654139| 0.656623| 0.6757497| 0.6710465| 0.6790005| 0.778540|
+|3  |madDiff(x[idxs]) | 0.687013| 0.688695| 0.7066175| 0.6954980| 0.7113685| 0.818528|
+|2  |madDiff(x,idxs)  | 0.686016| 0.689955| 0.7085346| 0.7019175| 0.7105605| 1.026575|
 
 
-|   |expr             |      min|       lq|     mean|   median|       uq|       max|
-|:--|:----------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |madDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |madDiff(x,idxs)  | 1.050139| 1.069771| 1.075267| 1.068436| 1.069045| 0.9748283|
-|3  |madDiff(x[idxs]) | 1.049273| 1.071133| 1.071614| 1.070612| 1.072530| 0.9765680|
+|   |expr             |      min|       lq|     mean|   median|      uq|      max|
+|:--|:----------------|--------:|--------:|--------:|--------:|-------:|--------:|
+|1  |madDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.000000|
+|3  |madDiff(x[idxs]) | 1.050255| 1.048844| 1.045679| 1.036438| 1.04767| 1.051363|
+|2  |madDiff(x,idxs)  | 1.048731| 1.050763| 1.048516| 1.046004| 1.04648| 1.318590|
 _Figure: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])() on double+n=10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/madDiff_x_S,double,n=10000,benchmark.png)
 
@@ -327,8 +327,8 @@ _Figure: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])()
 > x_S <- x[idxs]
 > gc()
            used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1738677 92.9    2637877 140.9  2637877 140.9
-Vcells 12825952 97.9   42922891 327.5 53137628 405.5
+Ncells  1738641 92.9    2637877 140.9  2637877 140.9
+Vcells 12825962 97.9   42922915 327.5 53137650 405.5
 > stats <- microbenchmark(madDiff_x_S = madDiff(x_S), `madDiff(x,idxs)` = madDiff(x, idxs = idxs), 
 +     `madDiff(x[idxs])` = madDiff(x[idxs]), unit = "ms")
 ```
@@ -339,16 +339,16 @@ _Table: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])() 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |madDiff_x_S      | 6.122527| 6.156308| 6.385744| 6.198816| 6.655074| 7.504922|
-|3  |madDiff(x[idxs]) | 6.633331| 6.669980| 6.988486| 6.771024| 7.353036| 9.165811|
-|2  |madDiff(x,idxs)  | 6.628818| 6.671985| 7.015243| 6.801202| 7.366720| 8.778717|
+|1  |madDiff_x_S      | 6.120283| 6.161400| 6.279231| 6.255547| 6.325213| 6.923867|
+|3  |madDiff(x[idxs]) | 6.558433| 6.701587| 6.839363| 6.766352| 6.863601| 8.502687|
+|2  |madDiff(x,idxs)  | 6.585110| 6.714434| 6.875394| 6.784597| 6.907337| 9.409115|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |madDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |madDiff(x[idxs]) | 1.083430| 1.083438| 1.094389| 1.092309| 1.104877| 1.221307|
-|2  |madDiff(x,idxs)  | 1.082693| 1.083764| 1.098579| 1.097177| 1.106933| 1.169728|
+|3  |madDiff(x[idxs]) | 1.071590| 1.087673| 1.089204| 1.081656| 1.085118| 1.228026|
+|2  |madDiff(x,idxs)  | 1.075949| 1.089758| 1.094942| 1.084573| 1.092032| 1.358939|
 _Figure: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])() on double+n=100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/madDiff_x_S,double,n=100000,benchmark.png)
 
@@ -361,8 +361,8 @@ _Figure: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])()
 > x_S <- x[idxs]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1738689  92.9    2637877 140.9  2637877 140.9
-Vcells 13771351 105.1   42922891 327.5 53137628 405.5
+Ncells  1738653  92.9    2637877 140.9  2637877 140.9
+Vcells 13771360 105.1   42922915 327.5 53137650 405.5
 > stats <- microbenchmark(madDiff_x_S = madDiff(x_S), `madDiff(x,idxs)` = madDiff(x, idxs = idxs), 
 +     `madDiff(x[idxs])` = madDiff(x[idxs]), unit = "ms")
 ```
@@ -373,16 +373,16 @@ _Table: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])() 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|       max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |madDiff_x_S      | 57.51039| 57.69068| 59.01979| 58.44771| 59.68475|  68.08262|
-|3  |madDiff(x[idxs]) | 67.57506| 68.01125| 69.93213| 69.43226| 71.20681|  80.18560|
-|2  |madDiff(x,idxs)  | 67.62971| 67.84040| 70.85143| 69.43258| 71.11486| 188.59174|
+|1  |madDiff_x_S      | 58.01604| 58.29780| 59.27473| 58.64436| 60.02601|  63.33328|
+|3  |madDiff(x[idxs]) | 67.95864| 68.31652| 69.38518| 68.92504| 70.02460|  73.90937|
+|2  |madDiff(x,idxs)  | 68.04414| 68.29697| 70.50148| 69.02176| 70.15372| 185.71266|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |madDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |madDiff(x[idxs]) | 1.175006| 1.178895| 1.184893| 1.187938| 1.193049| 1.177769|
-|2  |madDiff(x,idxs)  | 1.175956| 1.175933| 1.200469| 1.187944| 1.191508| 2.770042|
+|3  |madDiff(x[idxs]) | 1.171377| 1.171854| 1.170569| 1.175306| 1.166571| 1.166991|
+|2  |madDiff(x,idxs)  | 1.172850| 1.171519| 1.189402| 1.176955| 1.168722| 2.932308|
 _Figure: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])() on double+n=1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/madDiff_x_S,double,n=1000000,benchmark.png)
 
@@ -395,8 +395,8 @@ _Figure: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])()
 > x_S <- x[idxs]
 > gc()
            used  (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells  1738701  92.9    2637877 140.9  2637877 140.9
-Vcells 23221359 177.2   42922891 327.5 53137628 405.5
+Ncells  1738665  92.9    2637877 140.9  2637877 140.9
+Vcells 23221368 177.2   42922915 327.5 53137650 405.5
 > stats <- microbenchmark(madDiff_x_S = madDiff(x_S), `madDiff(x,idxs)` = madDiff(x, idxs = idxs), 
 +     `madDiff(x[idxs])` = madDiff(x[idxs]), unit = "ms")
 ```
@@ -405,18 +405,18 @@ _Table: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])() 
 
 
 
-|   |expr             |      min|       lq|     mean|   median|        uq|      max|
-|:--|:----------------|--------:|--------:|--------:|--------:|---------:|--------:|
-|1  |madDiff_x_S      | 746.9134| 786.2137| 819.1747| 806.7911|  839.5007|  941.610|
-|2  |madDiff(x,idxs)  | 866.3070| 913.2177| 950.8897| 939.5141|  983.1240| 1070.637|
-|3  |madDiff(x[idxs]) | 874.8307| 918.3443| 961.5991| 945.9214| 1012.1477| 1114.784|
+|   |expr             |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |madDiff_x_S      | 747.2136| 753.2368| 775.1688| 755.1882| 757.9392| 874.8181|
+|3  |madDiff(x[idxs]) | 865.4893| 872.7726| 896.4228| 875.7547| 878.9520| 994.5818|
+|2  |madDiff(x,idxs)  | 866.0509| 872.8762| 906.6220| 876.5655| 985.4756| 995.1953|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |madDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |madDiff(x,idxs)  | 1.159849| 1.161539| 1.160790| 1.164507| 1.171082| 1.137028|
-|3  |madDiff(x[idxs]) | 1.171261| 1.168059| 1.173863| 1.172449| 1.205654| 1.183913|
+|3  |madDiff(x[idxs]) | 1.158289| 1.158696| 1.156423| 1.159651| 1.159660| 1.136901|
+|2  |madDiff(x,idxs)  | 1.159041| 1.158834| 1.169580| 1.160725| 1.300204| 1.137603|
 _Figure: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])() on double+n=10000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/madDiff_x_S,double,n=10000000,benchmark.png)
 
@@ -428,7 +428,7 @@ _Figure: Benchmarking of madDiff_x_S(), madDiff(x,idxs)() and madDiff(x[idxs])()
 ```r
 R version 3.2.1 RC (2015-06-10 r68509)
 Platform: x86_64-pc-linux-gnu (64-bit)
-Running under: Ubuntu 14.04.2 LTS
+Running under: Ubuntu 14.04.3 LTS
 
 locale:
  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
@@ -461,7 +461,7 @@ loaded via a namespace (and not attached):
 [34] xtable_1.7-4         labeling_0.3         stringi_0.4-1       
 [37] munsell_0.4.2       
 ```
-Total processing time was 7.12 mins.
+Total processing time was 6.85 mins.
 
 
 ### Reproducibility
@@ -478,7 +478,7 @@ html <- matrixStats:::benchmark('madDiff_subset')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Dongcan Jiang. Last updated on 2015-07-28 00:05:49 (+0800 UTC). Powered by [RSP].
+Copyright Dongcan Jiang. Last updated on 2015-08-18 15:34:40 (+0800 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

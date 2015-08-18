@@ -66,15 +66,15 @@ This report benchmark the performance of colRanks() and rowRanks() against alter
 > X <- data[["10x10"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  778512 41.6    1442291 77.1  1442291  77.1
-Vcells 1108334  8.5    2840179 21.7 46931553 358.1
+Ncells  778737 41.6    1442291 77.1  1442291  77.1
+Vcells 1109079  8.5    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colRanks = colRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 2L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  777609 41.6    1442291 77.1  1442291  77.1
-Vcells 1105748  8.5    2840179 21.7 46931553 358.1
+Ncells  777571 41.6    1442291 77.1  1442291  77.1
+Vcells 1105756  8.5    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowRanks = rowRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 1L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 ```
@@ -83,30 +83,30 @@ _Table: Benchmarking of colRanks() and apply+rank() on integer+10x10 data. The t
 
 
 
-|   |expr       |      min|       lq|      mean|    median|        uq|      max|
-|:--|:----------|--------:|--------:|---------:|---------:|---------:|--------:|
-|1  |colRanks   | 0.013426| 0.015741| 0.0201070| 0.0194835| 0.0212185| 0.179553|
-|2  |apply+rank | 0.355237| 0.361800| 0.3687711| 0.3667370| 0.3714550| 0.494859|
+|   |expr       |     min|        lq|      mean|    median|        uq|      max|
+|:--|:----------|-------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colRanks   | 0.01405| 0.0151395| 0.0195360| 0.0190760| 0.0204185| 0.171048|
+|2  |apply+rank | 0.33235| 0.3448090| 0.3536373| 0.3501915| 0.3549950| 0.454042|
 
 
-|   |expr       |      min|       lq|     mean|   median|       uq|      max|
-|:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colRanks   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000| 1.000000|
-|2  |apply+rank | 26.45889| 22.98456| 18.34046| 18.82295| 17.50619| 2.756061|
+|   |expr       |     min|       lq|     mean|  median|       uq|      max|
+|:--|:----------|-------:|--------:|--------:|-------:|--------:|--------:|
+|1  |colRanks   |  1.0000|  1.00000|  1.00000|  1.0000|  1.00000| 1.000000|
+|2  |apply+rank | 23.6548| 22.77545| 18.10187| 18.3577| 17.38595| 2.654471|
 _Table: Benchmarking of rowRanks() and apply+rank() on integer+10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr       |      min|        lq|      mean|   median|       uq|      max|
-|:--|:----------|--------:|---------:|---------:|--------:|--------:|--------:|
-|1  |rowRanks   | 0.009700| 0.0109225| 0.0141592| 0.013082| 0.015001| 0.127443|
-|2  |apply+rank | 0.364983| 0.3773455| 0.3818521| 0.380500| 0.383603| 0.500589|
+|   |expr       |      min|        lq|      mean|    median|       uq|      max|
+|:--|:----------|--------:|---------:|---------:|---------:|--------:|--------:|
+|1  |rowRanks   | 0.009001| 0.0104375| 0.0133812| 0.0127715| 0.014187| 0.116073|
+|2  |apply+rank | 0.341543| 0.3466915| 0.3550906| 0.3514950| 0.355397| 0.456644|
 
 
-|   |expr       |      min|       lq|     mean|   median|       uq|      max|
-|:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowRanks   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000| 1.000000|
-|2  |apply+rank | 37.62711| 34.54754| 26.96846| 29.08577| 25.57183| 3.927944|
+|   |expr       |      min|       lq|     mean|   median|       uq|     max|
+|:--|:----------|--------:|--------:|--------:|--------:|--------:|-------:|
+|1  |rowRanks   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000| 1.00000|
+|2  |apply+rank | 37.94501| 33.21595| 26.53643| 27.52183| 25.05089| 3.93411|
 _Figure: Benchmarking of colRanks() and apply+rank() on integer+10x10 data  as well as rowRanks() and apply+rank() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colRanks,integer,10x10,benchmark.png)
@@ -117,14 +117,14 @@ _Table: Benchmarking of colRanks() and rowRanks() on integer+10x10 data (origina
 
 |   |expr     |    min|      lq|     mean|  median|      uq|     max|
 |:--|:--------|------:|-------:|--------:|-------:|-------:|-------:|
-|2  |rowRanks |  9.700| 10.9225| 14.15921| 13.0820| 15.0010| 127.443|
-|1  |colRanks | 13.426| 15.7410| 20.10697| 19.4835| 21.2185| 179.553|
+|2  |rowRanks |  9.001| 10.4375| 13.38125| 12.7715| 14.1870| 116.073|
+|1  |colRanks | 14.050| 15.1395| 19.53596| 19.0760| 20.4185| 171.048|
 
 
-|   |expr     |      min|       lq|     mean|   median|       uq|      max|
-|:--|:--------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |rowRanks | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |colRanks | 1.384124| 1.441154| 1.420063| 1.489337| 1.414472| 1.408889|
+|   |expr     |      min|       lq|    mean|   median|      uq|      max|
+|:--|:--------|--------:|--------:|-------:|--------:|-------:|--------:|
+|2  |rowRanks | 1.000000| 1.000000| 1.00000| 1.000000| 1.00000| 1.000000|
+|1  |colRanks | 1.560938| 1.450491| 1.45995| 1.493638| 1.43924| 1.473624|
 _Figure: Benchmarking of colRanks() and rowRanks() on integer+10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colRanks_vs_rowRanks,integer,10x10,benchmark.png)
@@ -135,15 +135,15 @@ _Figure: Benchmarking of colRanks() and rowRanks() on integer+10x10 data (origin
 > X <- data[["100x100"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  777787 41.6    1442291 77.1  1442291  77.1
-Vcells 1106990  8.5    2840179 21.7 46931553 358.1
+Ncells  777750 41.6    1442291 77.1  1442291  77.1
+Vcells 1107002  8.5    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colRanks = colRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 2L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  777781 41.6    1442291 77.1  1442291  77.1
-Vcells 1112033  8.5    2840179 21.7 46931553 358.1
+Ncells  777744 41.6    1442291 77.1  1442291  77.1
+Vcells 1112045  8.5    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowRanks = rowRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 1L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 ```
@@ -152,30 +152,30 @@ _Table: Benchmarking of colRanks() and apply+rank() on integer+100x100 data. The
 
 
 
-|   |expr       |      min|       lq|      mean|   median|        uq|      max|
-|:--|:----------|--------:|--------:|---------:|--------:|---------:|--------:|
-|1  |colRanks   | 0.335667| 0.345023| 0.3612476| 0.359160| 0.3773415| 0.407982|
-|2  |apply+rank | 4.056529| 4.116852| 4.3921408| 4.193155| 4.3549225| 7.505064|
+|   |expr       |      min|        lq|     mean|    median|        uq|      max|
+|:--|:----------|--------:|---------:|--------:|---------:|---------:|--------:|
+|1  |colRanks   | 0.336628| 0.3474475| 0.391139| 0.3608155| 0.3768625| 2.935036|
+|2  |apply+rank | 3.984107| 4.0978950| 4.299781| 4.1472110| 4.2357370| 6.935811|
 
 
 |   |expr       |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colRanks   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
-|2  |apply+rank | 12.08498| 11.93211| 12.15825| 11.67489| 11.54106| 18.39558|
+|1  |colRanks   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000| 1.000000|
+|2  |apply+rank | 11.83534| 11.79429| 10.99298| 11.49399| 11.23948| 2.363109|
 _Table: Benchmarking of rowRanks() and apply+rank() on integer+100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr       |      min|       lq|      mean|   median|       uq|      max|
 |:--|:----------|--------:|--------:|---------:|--------:|--------:|--------:|
-|1  |rowRanks   | 0.317227| 0.323838| 0.3363211| 0.331906| 0.345582| 0.389118|
-|2  |apply+rank | 4.046438| 4.110273| 4.3012117| 4.164057| 4.208475| 7.703021|
+|1  |rowRanks   | 0.314891| 0.325391| 0.3673665| 0.334670| 0.353415| 2.979014|
+|2  |apply+rank | 3.973882| 4.092776| 4.2972238| 4.163087| 4.307217| 7.038455|
 
 
-|   |expr       |      min|       lq|   mean|   median|       uq|      max|
-|:--|:----------|--------:|--------:|------:|--------:|--------:|--------:|
-|1  |rowRanks   |  1.00000|  1.00000|  1.000|  1.00000|  1.00000|  1.00000|
-|2  |apply+rank | 12.75565| 12.69237| 12.789| 12.54589| 12.17793| 19.79611|
+|   |expr       |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowRanks   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000| 1.000000|
+|2  |apply+rank | 12.61987| 12.57802| 11.69737| 12.43938| 12.18742| 2.362679|
 _Figure: Benchmarking of colRanks() and apply+rank() on integer+100x100 data  as well as rowRanks() and apply+rank() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colRanks,integer,100x100,benchmark.png)
@@ -184,16 +184,16 @@ _Table: Benchmarking of colRanks() and rowRanks() on integer+100x100 data (origi
 
 
 
-|   |expr     |     min|      lq|     mean|  median|       uq|     max|
-|:--|:--------|-------:|-------:|--------:|-------:|--------:|-------:|
-|2  |rowRanks | 317.227| 323.838| 336.3211| 331.906| 345.5820| 389.118|
-|1  |colRanks | 335.667| 345.023| 361.2477| 359.160| 377.3415| 407.982|
+|   |expr     |     min|       lq|     mean|   median|       uq|      max|
+|:--|:--------|-------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowRanks | 314.891| 325.3910| 367.3665| 334.6700| 353.4150| 2979.014|
+|1  |colRanks | 336.628| 347.4475| 391.1390| 360.8155| 376.8625| 2935.036|
 
 
-|   |expr     |      min|       lq|     mean|   median|       uq|      max|
-|:--|:--------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |rowRanks | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |colRanks | 1.058129| 1.065419| 1.074115| 1.082114| 1.091902| 1.048479|
+|   |expr     |     min|       lq|    mean|   median|       uq|       max|
+|:--|:--------|-------:|--------:|-------:|--------:|--------:|---------:|
+|2  |rowRanks | 1.00000| 1.000000| 1.00000| 1.000000| 1.000000| 1.0000000|
+|1  |colRanks | 1.06903| 1.067785| 1.06471| 1.078123| 1.066345| 0.9852374|
 _Figure: Benchmarking of colRanks() and rowRanks() on integer+100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colRanks_vs_rowRanks,integer,100x100,benchmark.png)
@@ -204,15 +204,15 @@ _Figure: Benchmarking of colRanks() and rowRanks() on integer+100x100 data (orig
 > X <- data[["1000x10"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  777822 41.6    1442291 77.1  1442291  77.1
-Vcells 1107224  8.5    2840179 21.7 46931553 358.1
+Ncells  777785 41.6    1442291 77.1  1442291  77.1
+Vcells 1107237  8.5    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colRanks = colRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 2L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  777816 41.6    1442291 77.1  1442291  77.1
-Vcells 1112267  8.5    2840179 21.7 46931553 358.1
+Ncells  777779 41.6    1442291 77.1  1442291  77.1
+Vcells 1112280  8.5    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowRanks = rowRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 1L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 ```
@@ -221,30 +221,30 @@ _Table: Benchmarking of colRanks() and apply+rank() on integer+1000x10 data. The
 
 
 
-|   |expr       |      min|        lq|      mean|    median|        uq|      max|
-|:--|:----------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colRanks   | 0.407839| 0.4141145| 0.4385175| 0.4230855| 0.4267005| 2.103781|
-|2  |apply+rank | 1.514205| 1.5259520| 1.5926909| 1.5344950| 1.5529050| 3.353692|
+|   |expr       |      min|       lq|      mean|    median|       uq|      max|
+|:--|:----------|--------:|--------:|---------:|---------:|--------:|--------:|
+|1  |colRanks   | 0.409975| 0.417057| 0.4300431| 0.4261705| 0.438027| 0.495561|
+|2  |apply+rank | 1.504093| 1.518874| 1.6219118| 1.5381900| 1.569802| 3.205531|
 
 
-|   |expr       |      min|       lq|     mean|   median|       uq|      max|
-|:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colRanks   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |apply+rank | 3.712752| 3.684855| 3.631989| 3.626915| 3.639333| 1.594126|
+|   |expr       |      min|       lq|    mean|  median|       uq|      max|
+|:--|:----------|--------:|--------:|-------:|-------:|--------:|--------:|
+|1  |colRanks   | 1.000000| 1.000000| 1.00000| 1.00000| 1.000000| 1.000000|
+|2  |apply+rank | 3.668743| 3.641886| 3.77151| 3.60933| 3.583802| 6.468489|
 _Table: Benchmarking of rowRanks() and apply+rank() on integer+1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr       |      min|       lq|      mean|    median|       uq|      max|
-|:--|:----------|--------:|--------:|---------:|---------:|--------:|--------:|
-|1  |rowRanks   | 0.396946| 0.401611| 0.4095689| 0.4093505| 0.412389| 0.469909|
-|2  |apply+rank | 1.511332| 1.525783| 1.6415680| 1.5415335| 1.556385| 5.900758|
+|   |expr       |      min|       lq|      mean|    median|        uq|      max|
+|:--|:----------|--------:|--------:|---------:|---------:|---------:|--------:|
+|1  |rowRanks   | 0.392314| 0.409490| 0.4269448| 0.4219845| 0.4465105| 0.524897|
+|2  |apply+rank | 1.499730| 1.526388| 1.6499362| 1.5687510| 1.6734675| 3.266795|
 
 
-|   |expr       |      min|       lq|     mean|   median|       uq|      max|
-|:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowRanks   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
-|2  |apply+rank | 3.807399| 3.799156| 4.008039| 3.765803| 3.774069| 12.55724|
+|   |expr       |     min|       lq|     mean|   median|       uq|      max|
+|:--|:----------|-------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowRanks   | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |apply+rank | 3.82278| 3.727534| 3.864519| 3.717556| 3.747879| 6.223688|
 _Figure: Benchmarking of colRanks() and apply+rank() on integer+1000x10 data  as well as rowRanks() and apply+rank() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colRanks,integer,1000x10,benchmark.png)
@@ -253,16 +253,16 @@ _Table: Benchmarking of colRanks() and rowRanks() on integer+1000x10 data (origi
 
 
 
-|   |expr     |     min|       lq|     mean|   median|       uq|      max|
-|:--|:--------|-------:|--------:|--------:|--------:|--------:|--------:|
-|2  |rowRanks | 396.946| 401.6110| 409.5689| 409.3505| 412.3890|  469.909|
-|1  |colRanks | 407.839| 414.1145| 438.5175| 423.0855| 426.7005| 2103.781|
+|   |expr     |     min|      lq|     mean|   median|       uq|     max|
+|:--|:--------|-------:|-------:|--------:|--------:|--------:|-------:|
+|2  |rowRanks | 392.314| 409.490| 426.9448| 421.9845| 446.5105| 524.897|
+|1  |colRanks | 409.975| 417.057| 430.0431| 426.1705| 438.0270| 495.561|
 
 
-|   |expr     |      min|       lq|     mean|   median|       uq|      max|
-|:--|:--------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |rowRanks | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |colRanks | 1.027442| 1.031133| 1.070681| 1.033553| 1.034704| 4.476997|
+|   |expr     |      min|       lq|     mean|  median|        uq|       max|
+|:--|:--------|--------:|--------:|--------:|-------:|---------:|---------:|
+|2  |rowRanks | 1.000000| 1.000000| 1.000000| 1.00000| 1.0000000| 1.0000000|
+|1  |colRanks | 1.045017| 1.018479| 1.007257| 1.00992| 0.9810004| 0.9441109|
 _Figure: Benchmarking of colRanks() and rowRanks() on integer+1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colRanks_vs_rowRanks,integer,1000x10,benchmark.png)
@@ -273,15 +273,15 @@ _Figure: Benchmarking of colRanks() and rowRanks() on integer+1000x10 data (orig
 > X <- data[["10x1000"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  777860 41.6    1442291 77.1  1442291  77.1
-Vcells 1107807  8.5    2840179 21.7 46931553 358.1
+Ncells  777823 41.6    1442291 77.1  1442291  77.1
+Vcells 1107817  8.5    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colRanks = colRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 2L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  777854 41.6    1442291 77.1  1442291  77.1
-Vcells 1112850  8.5    2840179 21.7 46931553 358.1
+Ncells  777817 41.6    1442291 77.1  1442291  77.1
+Vcells 1112860  8.5    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowRanks = rowRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 1L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 ```
@@ -290,30 +290,30 @@ _Table: Benchmarking of colRanks() and apply+rank() on integer+10x1000 data. The
 
 
 
-|   |expr       |       min|         lq|       mean|    median|        uq|       max|
-|:--|:----------|---------:|----------:|----------:|---------:|---------:|---------:|
-|1  |colRanks   |  0.225942|  0.2411855|  0.2810826|  0.275198|  0.285465|  1.729984|
-|2  |apply+rank | 31.172108| 32.7003105| 34.1969969| 33.698157| 34.185259| 91.297826|
+|   |expr       |       min|        lq|       mean|     median|         uq|      max|
+|:--|:----------|---------:|---------:|----------:|----------:|----------:|--------:|
+|1  |colRanks   |  0.228972|  0.243512|  0.2680422|  0.2743475|  0.2872825|  0.35411|
+|2  |apply+rank | 30.679639| 32.047377| 33.6650871| 33.2808565| 34.0733025| 91.11731|
 
 
-|   |expr       |      min|       lq|     mean|   median|       uq|     max|
-|:--|:----------|--------:|--------:|--------:|--------:|--------:|-------:|
-|1  |colRanks   |   1.0000|   1.0000|   1.0000|   1.0000|   1.0000|  1.0000|
-|2  |apply+rank | 137.9651| 135.5816| 121.6617| 122.4506| 119.7529| 52.7738|
+|   |expr       |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colRanks   |   1.0000|   1.0000|   1.0000|   1.0000|   1.0000|   1.0000|
+|2  |apply+rank | 133.9886| 131.6049| 125.5962| 121.3091| 118.6056| 257.3136|
 _Table: Benchmarking of rowRanks() and apply+rank() on integer+10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr       |       min|        lq|       mean|    median|         uq|       max|
-|:--|:----------|---------:|---------:|----------:|---------:|----------:|---------:|
-|1  |rowRanks   |  0.209303|  0.222375|  0.2427878|  0.250955|  0.2588695|  0.289068|
-|2  |apply+rank | 32.112183| 32.917216| 34.0989092| 33.986751| 34.7422580| 40.803022|
+|   |expr       |       min|         lq|       mean|     median|         uq|      max|
+|:--|:----------|---------:|----------:|----------:|----------:|----------:|--------:|
+|1  |rowRanks   |  0.206944|  0.2200925|  0.2381623|  0.2424875|  0.2540615|  0.28679|
+|2  |apply+rank | 31.656048| 32.4670795| 33.3617005| 33.1785680| 34.0243535| 39.19838|
 
 
 |   |expr       |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |rowRanks   |   1.0000|   1.0000|   1.0000|   1.0000|   1.0000|   1.0000|
-|2  |apply+rank | 153.4244| 148.0257| 140.4474| 135.4297| 134.2076| 141.1537|
+|2  |apply+rank | 152.9692| 147.5156| 140.0797| 136.8259| 133.9217| 136.6797|
 _Figure: Benchmarking of colRanks() and apply+rank() on integer+10x1000 data  as well as rowRanks() and apply+rank() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colRanks,integer,10x1000,benchmark.png)
@@ -322,16 +322,16 @@ _Table: Benchmarking of colRanks() and rowRanks() on integer+10x1000 data (origi
 
 
 
-|   |expr     |     min|       lq|     mean|  median|       uq|      max|
-|:--|:--------|-------:|--------:|--------:|-------:|--------:|--------:|
-|2  |rowRanks | 209.303| 222.3750| 242.7878| 250.955| 258.8695|  289.068|
-|1  |colRanks | 225.942| 241.1855| 281.0826| 275.198| 285.4650| 1729.984|
+|   |expr     |     min|       lq|     mean|   median|       uq|    max|
+|:--|:--------|-------:|--------:|--------:|--------:|--------:|------:|
+|2  |rowRanks | 206.944| 220.0925| 238.1623| 242.4875| 254.0615| 286.79|
+|1  |colRanks | 228.972| 243.5120| 268.0421| 274.3475| 287.2825| 354.11|
 
 
-|   |expr     |      min|       lq|    mean|   median|       uq|      max|
-|:--|:--------|--------:|--------:|-------:|--------:|--------:|--------:|
-|2  |rowRanks | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000| 1.000000|
-|1  |colRanks | 1.079497| 1.084589| 1.15773| 1.096603| 1.102737| 5.984696|
+|   |expr     |      min|       lq|    mean|   median|      uq|      max|
+|:--|:--------|--------:|--------:|-------:|--------:|-------:|--------:|
+|2  |rowRanks | 1.000000| 1.000000| 1.00000| 1.000000| 1.00000| 1.000000|
+|1  |colRanks | 1.106444| 1.106407| 1.12546| 1.131388| 1.13076| 1.234736|
 _Figure: Benchmarking of colRanks() and rowRanks() on integer+10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colRanks_vs_rowRanks,integer,10x1000,benchmark.png)
@@ -342,15 +342,15 @@ _Figure: Benchmarking of colRanks() and rowRanks() on integer+10x1000 data (orig
 > X <- data[["100x1000"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  777895 41.6    1442291 77.1  1442291  77.1
-Vcells 1108197  8.5    2840179 21.7 46931553 358.1
+Ncells  777858 41.6    1442291 77.1  1442291  77.1
+Vcells 1108208  8.5    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colRanks = colRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 2L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  777889 41.6    1442291 77.1  1442291  77.1
-Vcells 1158240  8.9    2840179 21.7 46931553 358.1
+Ncells  777852 41.6    1442291 77.1  1442291  77.1
+Vcells 1158251  8.9    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowRanks = rowRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 1L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 ```
@@ -359,30 +359,30 @@ _Table: Benchmarking of colRanks() and apply+rank() on integer+100x1000 data. Th
 
 
 
-|   |expr       |       min|        lq|      mean|    median|        uq|        max|
-|:--|:----------|---------:|---------:|---------:|---------:|---------:|----------:|
-|1  |colRanks   |  3.209414|  3.223118|  3.517783|  3.278159|  3.428397|   6.282901|
-|2  |apply+rank | 40.332848| 42.283926| 45.241057| 43.733232| 45.217517| 110.068327|
+|   |expr       |       min|        lq|      mean|    median|       uq|       max|
+|:--|:----------|---------:|---------:|---------:|---------:|--------:|---------:|
+|1  |colRanks   |  3.236355|  3.296483|  3.607187|  3.357605|  3.43407|  7.294984|
+|2  |apply+rank | 40.020082| 42.516112| 44.825108| 43.237057| 43.97311| 98.912473|
 
 
 |   |expr       |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |colRanks   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
-|2  |apply+rank | 12.56704| 13.11895| 12.86067| 13.34079| 13.18911| 17.51871|
+|2  |apply+rank | 12.36579| 12.89742| 12.42661| 12.87735| 12.80495| 13.55897|
 _Table: Benchmarking of rowRanks() and apply+rank() on integer+100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr       |       min|        lq|      mean|    median|        uq|        max|
-|:--|:----------|---------:|---------:|---------:|---------:|---------:|----------:|
-|1  |rowRanks   |  3.137516|  3.176778|  3.435385|  3.260934|  3.433295|   6.215101|
-|2  |apply+rank | 40.377381| 42.358199| 45.285679| 43.987330| 45.374004| 106.371960|
+|   |expr       |       min|        lq|      mean|    median|        uq|      max|
+|:--|:----------|---------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowRanks   |  3.104616|  3.201973|  3.391218|  3.229415|  3.334621|  5.75784|
+|2  |apply+rank | 40.474461| 42.569927| 44.348110| 43.300144| 44.262209| 98.46113|
 
 
 |   |expr       |      min|      lq|     mean|   median|       uq|      max|
 |:--|:----------|--------:|-------:|--------:|--------:|--------:|--------:|
 |1  |rowRanks   |  1.00000|  1.0000|  1.00000|  1.00000|  1.00000|  1.00000|
-|2  |apply+rank | 12.86922| 13.3337| 13.18213| 13.48918| 13.21588| 17.11508|
+|2  |apply+rank | 13.03687| 13.2949| 13.07734| 13.40805| 13.27353| 17.10036|
 _Figure: Benchmarking of colRanks() and apply+rank() on integer+100x1000 data  as well as rowRanks() and apply+rank() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colRanks,integer,100x1000,benchmark.png)
@@ -393,14 +393,14 @@ _Table: Benchmarking of colRanks() and rowRanks() on integer+100x1000 data (orig
 
 |   |expr     |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |rowRanks | 3.137516| 3.176778| 3.435385| 3.260934| 3.433295| 6.215101|
-|1  |colRanks | 3.209414| 3.223118| 3.517783| 3.278159| 3.428397| 6.282901|
+|2  |rowRanks | 3.104616| 3.201973| 3.391218| 3.229415| 3.334621| 5.757840|
+|1  |colRanks | 3.236355| 3.296483| 3.607187| 3.357605| 3.434070| 7.294984|
 
 
-|   |expr     |      min|       lq|     mean|   median|        uq|      max|
-|:--|:--------|--------:|--------:|--------:|--------:|---------:|--------:|
-|2  |rowRanks | 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000| 1.000000|
-|1  |colRanks | 1.022916| 1.014587| 1.023985| 1.005282| 0.9985737| 1.010909|
+|   |expr     |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowRanks | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colRanks | 1.042433| 1.029516| 1.063685| 1.039694| 1.029823| 1.266965|
 _Figure: Benchmarking of colRanks() and rowRanks() on integer+100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colRanks_vs_rowRanks,integer,100x1000,benchmark.png)
@@ -411,15 +411,15 @@ _Figure: Benchmarking of colRanks() and rowRanks() on integer+100x1000 data (ori
 > X <- data[["1000x100"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  777931 41.6    1442291 77.1  1442291  77.1
-Vcells 1108658  8.5    2840179 21.7 46931553 358.1
+Ncells  777894 41.6    1442291 77.1  1442291  77.1
+Vcells 1108668  8.5    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colRanks = colRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 2L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  777925 41.6    1442291 77.1  1442291  77.1
-Vcells 1158701  8.9    2840179 21.7 46931553 358.1
+Ncells  777888 41.6    1442291 77.1  1442291  77.1
+Vcells 1158711  8.9    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowRanks = rowRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 1L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 ```
@@ -428,30 +428,30 @@ _Table: Benchmarking of colRanks() and apply+rank() on integer+1000x100 data. Th
 
 
 
-|   |expr       |       min|        lq|      mean|    median|        uq|      max|
-|:--|:----------|---------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colRanks   |  3.918156|  3.947921|  4.174784|  4.005653|  4.131092|  6.16236|
-|2  |apply+rank | 14.857336| 14.973886| 16.930534| 16.598130| 16.887827| 71.60273|
+|   |expr       |       min|        lq|      mean|   median|        uq|       max|
+|:--|:----------|---------:|---------:|---------:|--------:|---------:|---------:|
+|1  |colRanks   |  3.937636|  3.997829|  4.220495|  4.05424|  4.117802|  5.628157|
+|2  |apply+rank | 14.885810| 15.107369| 17.225593| 16.44608| 16.591409| 69.035954|
 
 
-|   |expr       |     min|       lq|     mean|   median|       uq|      max|
-|:--|:----------|-------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colRanks   | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
-|2  |apply+rank | 3.79192| 3.792854| 4.055428| 4.143677| 4.087982| 11.61937|
+|   |expr       |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colRanks   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
+|2  |apply+rank | 3.780393| 3.778893| 4.081416| 4.056513| 4.029191| 12.26617|
 _Table: Benchmarking of rowRanks() and apply+rank() on integer+1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr       |       min|        lq|      mean|    median|        uq|       max|
 |:--|:----------|---------:|---------:|---------:|---------:|---------:|---------:|
-|1  |rowRanks   |  3.868484|  3.898045|  4.086084|  3.983888|  4.030355|  8.121528|
-|2  |apply+rank | 14.916780| 15.033891| 17.456018| 16.582559| 16.738529| 75.506812|
+|1  |rowRanks   |  3.842258|  3.928564|  4.118692|  3.966229|  4.047143|  6.121846|
+|2  |apply+rank | 14.920847| 15.078911| 17.182251| 16.475379| 16.550034| 70.206879|
 
 
 |   |expr       |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowRanks   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |apply+rank | 3.855976| 3.856777| 4.272066| 4.162405| 4.153115| 9.297119|
+|1  |rowRanks   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
+|2  |apply+rank | 3.883354| 3.838276| 4.171774| 4.153916| 4.089312| 11.46825|
 _Figure: Benchmarking of colRanks() and apply+rank() on integer+1000x100 data  as well as rowRanks() and apply+rank() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colRanks,integer,1000x100,benchmark.png)
@@ -462,14 +462,14 @@ _Table: Benchmarking of colRanks() and rowRanks() on integer+1000x100 data (orig
 
 |   |expr     |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |rowRanks | 3.868484| 3.898045| 4.086084| 3.983888| 4.030355| 8.121528|
-|1  |colRanks | 3.918156| 3.947921| 4.174784| 4.005653| 4.131092| 6.162360|
+|2  |rowRanks | 3.842258| 3.928564| 4.118692| 3.966229| 4.047143| 6.121846|
+|1  |colRanks | 3.937636| 3.997829| 4.220495| 4.054240| 4.117802| 5.628157|
 
 
-|   |expr     |     min|       lq|     mean|   median|       uq|       max|
-|:--|:--------|-------:|--------:|--------:|--------:|--------:|---------:|
-|2  |rowRanks | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|1  |colRanks | 1.01284| 1.012795| 1.021708| 1.005463| 1.024994| 0.7587685|
+|   |expr     |      min|       lq|     mean|  median|       uq|       max|
+|:--|:--------|--------:|--------:|--------:|-------:|--------:|---------:|
+|2  |rowRanks | 1.000000| 1.000000| 1.000000| 1.00000| 1.000000| 1.0000000|
+|1  |colRanks | 1.024823| 1.017631| 1.024717| 1.02219| 1.017459| 0.9193562|
 _Figure: Benchmarking of colRanks() and rowRanks() on integer+1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colRanks_vs_rowRanks,integer,1000x100,benchmark.png)
@@ -521,15 +521,15 @@ _Figure: Benchmarking of colRanks() and rowRanks() on integer+1000x100 data (ori
 > X <- data[["10x10"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  777975 41.6    1442291 77.1  1442291  77.1
-Vcells 1224902  9.4    2840179 21.7 46931553 358.1
+Ncells  777938 41.6    1442291 77.1  1442291  77.1
+Vcells 1224909  9.4    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colRanks = colRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 2L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  777960 41.6    1442291 77.1  1442291  77.1
-Vcells 1225030  9.4    2840179 21.7 46931553 358.1
+Ncells  777923 41.6    1442291 77.1  1442291  77.1
+Vcells 1225037  9.4    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowRanks = rowRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 1L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 ```
@@ -538,30 +538,30 @@ _Table: Benchmarking of colRanks() and apply+rank() on double+10x10 data. The to
 
 
 
-|   |expr       |      min|       lq|      mean|   median|        uq|      max|
-|:--|:----------|--------:|--------:|---------:|--------:|---------:|--------:|
-|1  |colRanks   | 0.014095| 0.015392| 0.0186512| 0.019442| 0.0207875| 0.048152|
-|2  |apply+rank | 0.347024| 0.355268| 0.3611713| 0.358339| 0.3616520| 0.468459|
+|   |expr       |      min|        lq|      mean|   median|       uq|      max|
+|:--|:----------|--------:|---------:|---------:|--------:|--------:|--------:|
+|1  |colRanks   | 0.014447| 0.0157730| 0.0188136| 0.019516| 0.020824| 0.058044|
+|2  |apply+rank | 0.337974| 0.3473535| 0.3555364| 0.353053| 0.359611| 0.442522|
 
 
 |   |expr       |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |colRanks   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000| 1.000000|
-|2  |apply+rank | 24.62036| 23.08134| 19.36453| 18.43118| 17.39757| 9.728755|
+|2  |apply+rank | 23.39406| 22.02203| 18.89781| 18.09044| 17.26906| 7.623906|
 _Table: Benchmarking of rowRanks() and apply+rank() on double+10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr       |      min|        lq|      mean|    median|        uq|      max|
-|:--|:----------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowRanks   | 0.009381| 0.0104230| 0.0127361| 0.0127510| 0.0142575| 0.034703|
-|2  |apply+rank | 0.347162| 0.3548215| 0.3602430| 0.3575245| 0.3626275| 0.475497|
+|   |expr       |      min|        lq|      mean|   median|        uq|      max|
+|:--|:----------|--------:|---------:|---------:|--------:|---------:|--------:|
+|1  |rowRanks   | 0.009687| 0.0110770| 0.0133125| 0.013504| 0.0144635| 0.033629|
+|2  |apply+rank | 0.337069| 0.3473355| 0.3577295| 0.351803| 0.3625870| 0.456924|
 
 
 |   |expr       |      min|       lq|     mean|   median|       uq|     max|
 |:--|:----------|--------:|--------:|--------:|--------:|--------:|-------:|
 |1  |rowRanks   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.0000|
-|2  |apply+rank | 37.00693| 34.04217| 28.28514| 28.03894| 25.43416| 13.7019|
+|2  |apply+rank | 34.79602| 31.35646| 26.87166| 26.05176| 25.06911| 13.5872|
 _Figure: Benchmarking of colRanks() and apply+rank() on double+10x10 data  as well as rowRanks() and apply+rank() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colRanks,double,10x10,benchmark.png)
@@ -572,14 +572,14 @@ _Table: Benchmarking of colRanks() and rowRanks() on double+10x10 data (original
 
 |   |expr     |    min|     lq|     mean| median|      uq|    max|
 |:--|:--------|------:|------:|--------:|------:|-------:|------:|
-|2  |rowRanks |  9.381| 10.423| 12.73612| 12.751| 14.2575| 34.703|
-|1  |colRanks | 14.095| 15.392| 18.65118| 19.442| 20.7875| 48.152|
+|2  |rowRanks |  9.687| 11.077| 13.31252| 13.504| 14.4635| 33.629|
+|1  |colRanks | 14.447| 15.773| 18.81363| 19.516| 20.8240| 58.044|
 
 
-|   |expr     |      min|       lq|     mean|   median|       uq|      max|
-|:--|:--------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |rowRanks | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |colRanks | 1.502505| 1.476734| 1.464432| 1.524743| 1.458005| 1.387546|
+|   |expr     |     min|       lq|     mean|   median|       uq|     max|
+|:--|:--------|-------:|--------:|--------:|--------:|--------:|-------:|
+|2  |rowRanks | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.00000|
+|1  |colRanks | 1.49138| 1.423941| 1.413228| 1.445201| 1.439762| 1.72601|
 _Figure: Benchmarking of colRanks() and rowRanks() on double+10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colRanks_vs_rowRanks,double,10x10,benchmark.png)
@@ -590,15 +590,15 @@ _Figure: Benchmarking of colRanks() and rowRanks() on double+10x10 data (origina
 > X <- data[["100x100"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  778003 41.6    1442291 77.1  1442291  77.1
-Vcells 1224913  9.4    2840179 21.7 46931553 358.1
+Ncells  777966 41.6    1442291 77.1  1442291  77.1
+Vcells 1224920  9.4    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colRanks = colRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 2L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  777997 41.6    1442291 77.1  1442291  77.1
-Vcells 1234956  9.5    2840179 21.7 46931553 358.1
+Ncells  777960 41.6    1442291 77.1  1442291  77.1
+Vcells 1234963  9.5    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowRanks = rowRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 1L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 ```
@@ -609,28 +609,28 @@ _Table: Benchmarking of colRanks() and apply+rank() on double+100x100 data. The 
 
 |   |expr       |      min|        lq|      mean|   median|        uq|      max|
 |:--|:----------|--------:|---------:|---------:|--------:|---------:|--------:|
-|1  |colRanks   | 0.386353| 0.3954025| 0.4180374| 0.407504| 0.4372955| 0.580536|
-|2  |apply+rank | 4.128809| 4.1718350| 4.4799422| 4.224346| 4.4999660| 7.684065|
+|1  |colRanks   | 0.386201| 0.3966985| 0.4413485| 0.409204| 0.4265515| 2.865522|
+|2  |apply+rank | 4.044315| 4.1239420| 4.3323996| 4.175395| 4.2494615| 6.812149|
 
 
-|   |expr       |      min|       lq|     mean|   median|       uq|      max|
-|:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colRanks   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
-|2  |apply+rank | 10.68662| 10.55086| 10.71661| 10.36639| 10.29045| 13.23616|
+|   |expr       |      min|       lq|     mean|  median|       uq|     max|
+|:--|:----------|--------:|--------:|--------:|-------:|--------:|-------:|
+|1  |colRanks   |  1.00000|  1.00000| 1.000000|  1.0000| 1.000000| 1.00000|
+|2  |apply+rank | 10.47205| 10.39566| 9.816278| 10.2037| 9.962364| 2.37728|
 _Table: Benchmarking of rowRanks() and apply+rank() on double+100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr       |      min|        lq|      mean|   median|       uq|      max|
-|:--|:----------|--------:|---------:|---------:|--------:|--------:|--------:|
-|1  |rowRanks   | 0.361530| 0.3715465| 0.3882892| 0.377732| 0.401119| 0.511801|
-|2  |apply+rank | 4.099335| 4.1723670| 4.4974445| 4.223422| 4.575422| 7.614517|
+|   |expr       |      min|       lq|      mean|   median|       uq|      max|
+|:--|:----------|--------:|--------:|---------:|--------:|--------:|--------:|
+|1  |rowRanks   | 0.354972| 0.367116| 0.3798934| 0.377039| 0.388204| 0.435936|
+|2  |apply+rank | 4.032119| 4.123302| 4.4027536| 4.193855| 4.261251| 7.271580|
 
 
-|   |expr       |      min|       lq|     mean| median|       uq|      max|
-|:--|:----------|--------:|--------:|--------:|------:|--------:|--------:|
-|1  |rowRanks   |  1.00000|  1.00000|  1.00000|  1.000|  1.00000|  1.00000|
-|2  |apply+rank | 11.33885| 11.22973| 11.58272| 11.181| 11.40664| 14.87789|
+|   |expr       |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowRanks   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
+|2  |apply+rank | 11.35898| 11.23161| 11.58944| 11.12313| 10.97683| 16.68038|
 _Figure: Benchmarking of colRanks() and apply+rank() on double+100x100 data  as well as rowRanks() and apply+rank() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colRanks,double,100x100,benchmark.png)
@@ -639,16 +639,16 @@ _Table: Benchmarking of colRanks() and rowRanks() on double+100x100 data (origin
 
 
 
-|   |expr     |     min|       lq|     mean|  median|       uq|     max|
-|:--|:--------|-------:|--------:|--------:|-------:|--------:|-------:|
-|2  |rowRanks | 361.530| 371.5465| 388.2892| 377.732| 401.1190| 511.801|
-|1  |colRanks | 386.353| 395.4025| 418.0374| 407.504| 437.2955| 580.536|
+|   |expr     |     min|       lq|     mean|  median|       uq|      max|
+|:--|:--------|-------:|--------:|--------:|-------:|--------:|--------:|
+|2  |rowRanks | 354.972| 367.1160| 379.8934| 377.039| 388.2040|  435.936|
+|1  |colRanks | 386.201| 396.6985| 441.3485| 409.204| 426.5515| 2865.522|
 
 
-|   |expr     |      min|       lq|     mean|   median|       uq|    max|
-|:--|:--------|--------:|--------:|--------:|--------:|--------:|------:|
-|2  |rowRanks | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000|
-|1  |colRanks | 1.068661| 1.064207| 1.076613| 1.078818| 1.090189| 1.1343|
+|   |expr     |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowRanks | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colRanks | 1.087976| 1.080581| 1.161769| 1.085309| 1.098782| 6.573263|
 _Figure: Benchmarking of colRanks() and rowRanks() on double+100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colRanks_vs_rowRanks,double,100x100,benchmark.png)
@@ -659,15 +659,15 @@ _Figure: Benchmarking of colRanks() and rowRanks() on double+100x100 data (origi
 > X <- data[["1000x10"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  778038 41.6    1442291 77.1  1442291  77.1
-Vcells 1225696  9.4    2840179 21.7 46931553 358.1
+Ncells  778001 41.6    1442291 77.1  1442291  77.1
+Vcells 1225700  9.4    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colRanks = colRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 2L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  778032 41.6    1442291 77.1  1442291  77.1
-Vcells 1235739  9.5    2840179 21.7 46931553 358.1
+Ncells  777995 41.6    1442291 77.1  1442291  77.1
+Vcells 1235743  9.5    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowRanks = rowRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 1L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 ```
@@ -676,30 +676,30 @@ _Table: Benchmarking of colRanks() and apply+rank() on double+1000x10 data. The 
 
 
 
-|   |expr       |      min|       lq|      mean|   median|       uq|      max|
-|:--|:----------|--------:|--------:|---------:|--------:|--------:|--------:|
-|1  |colRanks   | 0.513508| 0.532945| 0.5742814| 0.566568| 0.579114| 2.399499|
-|2  |apply+rank | 1.481738| 1.510514| 1.6509935| 1.619414| 1.637021| 3.392839|
+|   |expr       |      min|       lq|      mean|    median|        uq|      max|
+|:--|:----------|--------:|--------:|---------:|---------:|---------:|--------:|
+|1  |colRanks   | 0.514500| 0.523014| 0.5516557| 0.5307125| 0.5403935| 2.111029|
+|2  |apply+rank | 1.471803| 1.488087| 1.5918399| 1.5030010| 1.5337380| 3.183122|
 
 
 |   |expr       |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |colRanks   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |apply+rank | 2.885521| 2.834277| 2.874886| 2.858288| 2.826768| 1.413978|
+|2  |apply+rank | 2.860647| 2.845214| 2.885568| 2.832044| 2.838187| 1.507853|
 _Table: Benchmarking of rowRanks() and apply+rank() on double+1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr       |      min|       lq|      mean|    median|       uq|      max|
-|:--|:----------|--------:|--------:|---------:|---------:|--------:|--------:|
-|1  |rowRanks   | 0.495457| 0.501516| 0.5479026| 0.5155055| 0.562311| 2.313322|
-|2  |apply+rank | 1.484105| 1.504485| 1.6591557| 1.5951020| 1.680449| 3.456923|
+|   |expr       |      min|        lq|      mean|   median|        uq|      max|
+|:--|:----------|--------:|---------:|---------:|--------:|---------:|--------:|
+|1  |rowRanks   | 0.485916| 0.4976635| 0.5094513| 0.503682| 0.5137245| 0.624699|
+|2  |apply+rank | 1.472473| 1.4932210| 1.6090173| 1.507831| 1.5334445| 3.150615|
 
 
 |   |expr       |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |rowRanks   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |apply+rank | 2.995426| 2.999874| 3.028195| 3.094248| 2.988468| 1.494354|
+|2  |apply+rank | 3.030304| 3.000463| 3.158334| 2.993617| 2.984955| 5.043413|
 _Figure: Benchmarking of colRanks() and apply+rank() on double+1000x10 data  as well as rowRanks() and apply+rank() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colRanks,double,1000x10,benchmark.png)
@@ -708,16 +708,16 @@ _Table: Benchmarking of colRanks() and rowRanks() on double+1000x10 data (origin
 
 
 
-|   |expr     |     min|      lq|     mean|   median|      uq|      max|
-|:--|:--------|-------:|-------:|--------:|--------:|-------:|--------:|
-|2  |rowRanks | 495.457| 501.516| 547.9026| 515.5055| 562.311| 2313.322|
-|1  |colRanks | 513.508| 532.945| 574.2814| 566.5680| 579.114| 2399.499|
+|   |expr     |     min|       lq|     mean|   median|       uq|      max|
+|:--|:--------|-------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowRanks | 485.916| 497.6635| 509.4513| 503.6820| 513.7245|  624.699|
+|1  |colRanks | 514.500| 523.0140| 551.6557| 530.7125| 540.3935| 2111.029|
 
 
 |   |expr     |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------|--------:|--------:|--------:|--------:|--------:|--------:|
 |2  |rowRanks | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |colRanks | 1.036433| 1.062668| 1.048145| 1.099053| 1.029882| 1.037252|
+|1  |colRanks | 1.058825| 1.050939| 1.082843| 1.053666| 1.051913| 3.379274|
 _Figure: Benchmarking of colRanks() and rowRanks() on double+1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colRanks_vs_rowRanks,double,1000x10,benchmark.png)
@@ -728,15 +728,15 @@ _Figure: Benchmarking of colRanks() and rowRanks() on double+1000x10 data (origi
 > X <- data[["10x1000"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  778076 41.6    1442291 77.1  1442291  77.1
-Vcells 1225722  9.4    2840179 21.7 46931553 358.1
+Ncells  778039 41.6    1442291 77.1  1442291  77.1
+Vcells 1226628  9.4    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colRanks = colRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 2L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  778070 41.6    1442291 77.1  1442291  77.1
-Vcells 1235765  9.5    2840179 21.7 46931553 358.1
+Ncells  778033 41.6    1442291 77.1  1442291  77.1
+Vcells 1236671  9.5    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowRanks = rowRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 1L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 ```
@@ -745,30 +745,30 @@ _Table: Benchmarking of colRanks() and apply+rank() on double+10x1000 data. The 
 
 
 
-|   |expr       |       min|        lq|      mean|    median|        uq|       max|
-|:--|:----------|---------:|---------:|---------:|---------:|---------:|---------:|
-|1  |colRanks   |  0.262015|  0.274038|  0.302552|  0.310021|  0.324943|  0.359632|
-|2  |apply+rank | 32.652960| 33.366129| 34.585556| 34.517297| 35.157741| 40.018024|
+|   |expr       |       min|         lq|      mean|    median|         uq|      max|
+|:--|:----------|---------:|----------:|---------:|---------:|----------:|--------:|
+|1  |colRanks   |  0.263933|  0.2824065|  0.304663|  0.314763|  0.3261425|  0.36301|
+|2  |apply+rank | 30.990700| 32.3556795| 33.849125| 33.416049| 34.1991620| 87.83102|
 
 
 |   |expr       |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |colRanks   |   1.0000|   1.0000|   1.0000|   1.0000|   1.0000|   1.0000|
-|2  |apply+rank | 124.6225| 121.7573| 114.3128| 111.3386| 108.1966| 111.2749|
+|2  |apply+rank | 117.4188| 114.5713| 111.1035| 106.1626| 104.8596| 241.9521|
 _Table: Benchmarking of rowRanks() and apply+rank() on double+10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr       |       min|        lq|       mean|    median|        uq|       max|
-|:--|:----------|---------:|---------:|----------:|---------:|---------:|---------:|
-|1  |rowRanks   |  0.241571|  0.251415|  0.2743038|  0.279712|  0.292036|  0.328084|
-|2  |apply+rank | 31.493717| 32.759696| 34.4963702| 33.935915| 34.630450| 91.911351|
+|   |expr       |       min|         lq|       mean|     median|        uq|      max|
+|:--|:----------|---------:|----------:|----------:|----------:|---------:|--------:|
+|1  |rowRanks   |  0.239179|  0.2518045|  0.2728057|  0.2784845|  0.290469|  0.33580|
+|2  |apply+rank | 32.045083| 32.7803380| 33.7843715| 33.9466380| 34.543658| 38.93896|
 
 
 |   |expr       |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |rowRanks   |   1.0000|   1.0000|   1.0000|   1.0000|   1.0000|   1.0000|
-|2  |apply+rank | 130.3704| 130.3013| 125.7597| 121.3245| 118.5828| 280.1458|
+|2  |apply+rank | 133.9795| 130.1817| 123.8404| 121.8978| 118.9237| 115.9588|
 _Figure: Benchmarking of colRanks() and apply+rank() on double+10x1000 data  as well as rowRanks() and apply+rank() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colRanks,double,10x1000,benchmark.png)
@@ -777,16 +777,16 @@ _Table: Benchmarking of colRanks() and rowRanks() on double+10x1000 data (origin
 
 
 
-|   |expr     |     min|      lq|     mean|  median|      uq|     max|
-|:--|:--------|-------:|-------:|--------:|-------:|-------:|-------:|
-|2  |rowRanks | 241.571| 251.415| 274.3038| 279.712| 292.036| 328.084|
-|1  |colRanks | 262.015| 274.038| 302.5520| 310.021| 324.943| 359.632|
+|   |expr     |     min|       lq|     mean|   median|       uq|    max|
+|:--|:--------|-------:|--------:|--------:|--------:|--------:|------:|
+|2  |rowRanks | 239.179| 251.8045| 272.8057| 278.4845| 290.4690| 335.80|
+|1  |colRanks | 263.933| 282.4065| 304.6630| 314.7630| 326.1425| 363.01|
 
 
-|   |expr     |      min|       lq|     mean|   median|       uq|      max|
-|:--|:--------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |rowRanks | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |colRanks | 1.084629| 1.089983| 1.102982| 1.108358| 1.112681| 1.096158|
+|   |expr     |      min|       lq|     mean|   median|       uq|     max|
+|:--|:--------|--------:|--------:|--------:|--------:|--------:|-------:|
+|2  |rowRanks | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.00000|
+|1  |colRanks | 1.103496| 1.121531| 1.116777| 1.130271| 1.122813| 1.08103|
 _Figure: Benchmarking of colRanks() and rowRanks() on double+10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colRanks_vs_rowRanks,double,10x1000,benchmark.png)
@@ -797,15 +797,15 @@ _Figure: Benchmarking of colRanks() and rowRanks() on double+10x1000 data (origi
 > X <- data[["100x1000"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  778111 41.6    1442291 77.1  1442291  77.1
-Vcells 1226752  9.4    2840179 21.7 46931553 358.1
+Ncells  778074 41.6    1442291 77.1  1442291  77.1
+Vcells 1226651  9.4    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colRanks = colRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 2L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  778105 41.6    1442291 77.1  1442291  77.1
-Vcells 1326795 10.2    2840179 21.7 46931553 358.1
+Ncells  778068 41.6    1442291 77.1  1442291  77.1
+Vcells 1326694 10.2    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowRanks = rowRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 1L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 ```
@@ -816,28 +816,28 @@ _Table: Benchmarking of colRanks() and apply+rank() on double+100x1000 data. The
 
 |   |expr       |       min|        lq|      mean|    median|        uq|        max|
 |:--|:----------|---------:|---------:|---------:|---------:|---------:|----------:|
-|1  |colRanks   |  3.742473|  3.768768|  4.170352|  3.814773|  4.095269|   6.674758|
-|2  |apply+rank | 41.183403| 43.906790| 46.655913| 44.394168| 46.327419| 104.278078|
+|1  |colRanks   |  3.742477|  3.799337|  4.039211|  3.839075|  3.911017|   6.655139|
+|2  |apply+rank | 41.248289| 43.637131| 48.197429| 44.293806| 45.325292| 102.077134|
 
 
 |   |expr       |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |colRanks   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
-|2  |apply+rank | 11.00433| 11.65017| 11.18752| 11.63744| 11.31242| 15.62275|
+|2  |apply+rank | 11.02165| 11.48546| 11.93239| 11.53762| 11.58913| 15.33809|
 _Table: Benchmarking of rowRanks() and apply+rank() on double+100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr       |       min|        lq|      mean|    median|        uq|      max|
-|:--|:----------|---------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowRanks   |  3.608725|  3.629189|  3.943823|  3.784786|  3.824719|   6.8597|
-|2  |apply+rank | 41.478318| 43.921425| 47.548522| 44.612389| 47.202287| 102.2201|
+|   |expr       |       min|        lq|      mean|    median|        uq|        max|
+|:--|:----------|---------:|---------:|---------:|---------:|---------:|----------:|
+|1  |rowRanks   |  3.531573|  3.629843|  3.812527|  3.718472|  3.814128|   6.292605|
+|2  |apply+rank | 41.172269| 43.516678| 47.046286| 44.077122| 45.222729| 101.040217|
 
 
-|   |expr       |     min|       lq|     mean|  median|       uq|      max|
-|:--|:----------|-------:|--------:|--------:|-------:|--------:|--------:|
-|1  |rowRanks   |  1.0000|  1.00000|  1.00000|  1.0000|  1.00000|  1.00000|
-|2  |apply+rank | 11.4939| 12.10227| 12.05645| 11.7873| 12.34137| 14.90154|
+|   |expr       |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowRanks   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
+|2  |apply+rank | 11.65834| 11.98858| 12.33992| 11.85356| 11.85664| 16.05698|
 _Figure: Benchmarking of colRanks() and apply+rank() on double+100x1000 data  as well as rowRanks() and apply+rank() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colRanks,double,100x1000,benchmark.png)
@@ -848,14 +848,14 @@ _Table: Benchmarking of colRanks() and rowRanks() on double+100x1000 data (origi
 
 |   |expr     |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |rowRanks | 3.608725| 3.629189| 3.943823| 3.784786| 3.824719| 6.859700|
-|1  |colRanks | 3.742473| 3.768768| 4.170352| 3.814773| 4.095269| 6.674758|
+|2  |rowRanks | 3.531573| 3.629843| 3.812527| 3.718472| 3.814128| 6.292605|
+|1  |colRanks | 3.742477| 3.799337| 4.039211| 3.839075| 3.911017| 6.655139|
 
 
-|   |expr     |      min|      lq|     mean|   median|       uq|       max|
-|:--|:--------|--------:|-------:|--------:|--------:|--------:|---------:|
-|2  |rowRanks | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|1  |colRanks | 1.037062| 1.03846| 1.057439| 1.007923| 1.070737| 0.9730393|
+|   |expr     |     min|       lq|     mean|   median|       uq|      max|
+|:--|:--------|-------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowRanks | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colRanks | 1.05972| 1.046694| 1.059458| 1.032434| 1.025402| 1.057613|
 _Figure: Benchmarking of colRanks() and rowRanks() on double+100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colRanks_vs_rowRanks,double,100x1000,benchmark.png)
@@ -866,15 +866,15 @@ _Figure: Benchmarking of colRanks() and rowRanks() on double+100x1000 data (orig
 > X <- data[["1000x100"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  778147 41.6    1442291 77.1  1442291  77.1
-Vcells 1226776  9.4    2840179 21.7 46931553 358.1
+Ncells  778110 41.6    1442291 77.1  1442291  77.1
+Vcells 1227761  9.4    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colRanks = colRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 2L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  778141 41.6    1442291 77.1  1442291  77.1
-Vcells 1326819 10.2    2840179 21.7 46931553 358.1
+Ncells  778104 41.6    1442291 77.1  1442291  77.1
+Vcells 1327804 10.2    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowRanks = rowRanks(X, na.rm = FALSE), `apply+rank` = apply(X, MARGIN = 1L, 
 +     FUN = rank, na.last = "keep", ties.method = "max"), unit = "ms")
 ```
@@ -883,30 +883,30 @@ _Table: Benchmarking of colRanks() and apply+rank() on double+1000x100 data. The
 
 
 
-|   |expr       |       min|        lq|      mean|   median|        uq|      max|
-|:--|:----------|---------:|---------:|---------:|--------:|---------:|--------:|
-|1  |colRanks   |  4.970328|  5.039714|  5.289889|  5.06551|  5.257471|  7.25247|
-|2  |apply+rank | 14.598495| 16.167967| 18.234657| 16.27157| 17.187062| 74.97868|
+|   |expr       |       min|        lq|      mean|    median|        uq|       max|
+|:--|:----------|---------:|---------:|---------:|---------:|---------:|---------:|
+|1  |colRanks   |  4.999831|  5.071009|  5.250806|  5.133629|  5.239665|  7.341723|
+|2  |apply+rank | 14.634239| 16.127430| 19.566132| 16.184714| 17.150057| 70.661244|
 
 
-|   |expr       |      min|       lq|     mean|   median|       uq|      max|
-|:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colRanks   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
-|2  |apply+rank | 2.937129| 3.208112| 3.447077| 3.212228| 3.269074| 10.33836|
+|   |expr       |      min|      lq|     mean|   median|       uq|      max|
+|:--|:----------|--------:|-------:|--------:|--------:|--------:|--------:|
+|1  |colRanks   | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |apply+rank | 2.926947| 3.18032| 3.726311| 3.152685| 3.273121| 9.624613|
 _Table: Benchmarking of rowRanks() and apply+rank() on double+1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr       |       min|        lq|      mean|    median|        uq|       max|
-|:--|:----------|---------:|---------:|---------:|---------:|---------:|---------:|
-|1  |rowRanks   |  4.853831|  4.882614|  5.247152|  5.060815|  5.155232|  9.578377|
-|2  |apply+rank | 14.651598| 16.210763| 17.667937| 16.397118| 17.024917| 71.615835|
+|   |expr       |       min|        lq|      mean|    median|       uq|       max|
+|:--|:----------|---------:|---------:|---------:|---------:|--------:|---------:|
+|1  |rowRanks   |  4.768911|  4.837747|  5.044182|  4.946231|  5.04863|  6.906759|
+|2  |apply+rank | 14.748467| 16.206601| 19.711897| 16.315841| 17.30295| 71.644518|
 
 
-|   |expr       |      min|       lq|     mean|   median|       uq|      max|
-|:--|:----------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowRanks   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |apply+rank | 3.018564| 3.320099| 3.367148| 3.240016| 3.302454| 7.476824|
+|   |expr       |      min|      lq|     mean|   median|       uq|     max|
+|:--|:----------|--------:|-------:|--------:|--------:|--------:|-------:|
+|1  |rowRanks   | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000|  1.0000|
+|2  |apply+rank | 3.092628| 3.35003| 3.907848| 3.298641| 3.427255| 10.3731|
 _Figure: Benchmarking of colRanks() and apply+rank() on double+1000x100 data  as well as rowRanks() and apply+rank() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colRanks,double,1000x100,benchmark.png)
@@ -917,14 +917,14 @@ _Table: Benchmarking of colRanks() and rowRanks() on double+1000x100 data (origi
 
 |   |expr     |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |rowRanks | 4.853831| 4.882614| 5.247152| 5.060815| 5.155232| 9.578377|
-|1  |colRanks | 4.970328| 5.039714| 5.289889| 5.065510| 5.257471| 7.252470|
+|2  |rowRanks | 4.768911| 4.837747| 5.044182| 4.946231| 5.048630| 6.906759|
+|1  |colRanks | 4.999831| 5.071009| 5.250806| 5.133629| 5.239665| 7.341723|
 
 
-|   |expr     |      min|       lq|     mean|   median|       uq|       max|
-|:--|:--------|--------:|--------:|--------:|--------:|--------:|---------:|
-|2  |rowRanks | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|1  |colRanks | 1.024001| 1.032175| 1.008145| 1.000928| 1.019832| 0.7571711|
+|   |expr     |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowRanks | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colRanks | 1.048422| 1.048217| 1.040963| 1.037887| 1.037839| 1.062977|
 _Figure: Benchmarking of colRanks() and rowRanks() on double+1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colRanks_vs_rowRanks,double,1000x100,benchmark.png)
@@ -938,7 +938,7 @@ _Figure: Benchmarking of colRanks() and rowRanks() on double+1000x100 data (orig
 ```r
 R version 3.2.1 RC (2015-06-10 r68509)
 Platform: x86_64-pc-linux-gnu (64-bit)
-Running under: Ubuntu 14.04.2 LTS
+Running under: Ubuntu 14.04.3 LTS
 
 locale:
  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
@@ -966,7 +966,7 @@ loaded via a namespace (and not attached):
 [19] base64enc_0.1-2     mime_0.3.1          labeling_0.3       
 [22] stringi_0.4-1       scales_0.2.4        proto_0.3-10       
 ```
-Total processing time was 53.99 secs.
+Total processing time was 53.58 secs.
 
 
 ### Reproducibility
@@ -983,7 +983,7 @@ html <- matrixStats:::benchmark('colRanks')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2015-07-27 23:52:32 (+0800 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2015-08-18 15:21:47 (+0800 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

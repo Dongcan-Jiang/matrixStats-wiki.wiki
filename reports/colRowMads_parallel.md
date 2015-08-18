@@ -61,15 +61,15 @@ This report benchmark the performance of colMads() and rowMads() on multicore pr
 > X <- data[["10x10"]]
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 619543 33.1    1168576 62.5  1168576  62.5
-Vcells 951839  7.3    2840179 21.7 46931553 358.1
+Ncells 619251 33.1    1168576 62.5  1168576  62.5
+Vcells 951112  7.3    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colMads = colMads(X, na.rm = FALSE), `colMads(mc.cores=2L)` = colMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 > X <- t(X)
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 618211 33.1    1168576 62.5  1168576  62.5
-Vcells 948272  7.3    2840179 21.7 46931553 358.1
+Ncells 618165 33.1    1168576 62.5  1168576  62.5
+Vcells 948244  7.3    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowMads = rowMads(X, na.rm = FALSE), `rowMads(mc.cores=2L)` = rowMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 ```
@@ -78,30 +78,30 @@ _Table: Benchmarking of colMads() and colMads(mc.cores=2L)() on integer+10x10 da
 
 
 
-|   |expr                 |      min|       lq|      mean|    median|        uq|      max|
-|:--|:--------------------|--------:|--------:|---------:|---------:|---------:|--------:|
-|1  |colMads              | 0.006447| 0.006584| 0.0067114| 0.0066555| 0.0067835| 0.007350|
-|2  |colMads(mc.cores=2L) | 0.006594| 0.006732| 0.0071822| 0.0067975| 0.0069430| 0.036718|
+|   |expr                 |      min|        lq|      mean|    median|       uq|      max|
+|:--|:--------------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|1  |colMads              | 0.007440| 0.0080785| 0.0095627| 0.0101095| 0.010553| 0.023768|
+|2  |colMads(mc.cores=2L) | 0.017094| 0.0177800| 0.0277134| 0.0194515| 0.020576| 0.155413|
 
 
-|   |expr                 |      min|       lq|     mean|   median|       uq|      max|
-|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colMads              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |colMads(mc.cores=2L) | 1.022801| 1.022479| 1.070157| 1.021336| 1.023513| 4.995646|
+|   |expr                 |      min|       lq|     mean|   median|       uq|     max|
+|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|-------:|
+|1  |colMads              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.00000|
+|2  |colMads(mc.cores=2L) | 2.297581| 2.200904| 2.898069| 1.924081| 1.949777| 6.53875|
 _Table: Benchmarking of rowMads() and rowMads(mc.cores=2L)() on integer+10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                 |      min|        lq|      mean|    median|        uq|      max|
-|:--|:--------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowMads              | 0.006400| 0.0064915| 0.0066289| 0.0065565| 0.0066420| 0.009398|
-|2  |rowMads(mc.cores=2L) | 0.006517| 0.0066665| 0.0070332| 0.0067570| 0.0068685| 0.030642|
+|   |expr                 |      min|       lq|      mean|    median|        uq|      max|
+|:--|:--------------------|--------:|--------:|---------:|---------:|---------:|--------:|
+|1  |rowMads              | 0.007486| 0.008069| 0.0094052| 0.0095045| 0.0105125| 0.016446|
+|2  |rowMads(mc.cores=2L) | 0.017047| 0.017856| 0.0218699| 0.0192235| 0.0199340| 0.092883|
 
 
-|   |expr                 |      min|       lq|     mean|  median|       uq|      max|
-|:--|:--------------------|--------:|--------:|--------:|-------:|--------:|--------:|
-|1  |rowMads              | 1.000000| 1.000000| 1.000000| 1.00000| 1.000000| 1.000000|
-|2  |rowMads(mc.cores=2L) | 1.018281| 1.026958| 1.060992| 1.03058| 1.034101| 3.260481|
+|   |expr                 |      min|       lq|    mean|   median|       uq|      max|
+|:--|:--------------------|--------:|--------:|-------:|--------:|--------:|--------:|
+|1  |rowMads              | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000| 1.000000|
+|2  |rowMads(mc.cores=2L) | 2.277184| 2.212914| 2.32531| 2.022568| 1.896219| 5.647756|
 _Figure: Benchmarking of colMads() and colMads(mc.cores=2L)() on integer+10x10 data  as well as rowMads() and rowMads(mc.cores=2L)() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMads,integer,10x10,benchmark.png)
@@ -110,16 +110,16 @@ _Table: Benchmarking of colMads() and rowMads() on integer+10x10 data (original 
 
 
 
-|   |expr    |   min|     lq|    mean| median|     uq|   max|
-|:--|:-------|-----:|------:|-------:|------:|------:|-----:|
-|2  |rowMads | 6.400| 6.4915| 6.62889| 6.5565| 6.6420| 9.398|
-|1  |colMads | 6.447| 6.5840| 6.71139| 6.6555| 6.7835| 7.350|
+|   |expr    |   min|     lq|    mean|  median|      uq|    max|
+|:--|:-------|-----:|------:|-------:|-------:|-------:|------:|
+|2  |rowMads | 7.486| 8.0690| 9.40516|  9.5045| 10.5125| 16.446|
+|1  |colMads | 7.440| 8.0785| 9.56271| 10.1095| 10.5530| 23.768|
 
 
-|   |expr    |      min|       lq|     mean| median|       uq|       max|
-|:--|:-------|--------:|--------:|--------:|------:|--------:|---------:|
-|2  |rowMads | 1.000000| 1.000000| 1.000000| 1.0000| 1.000000| 1.0000000|
-|1  |colMads | 1.007344| 1.014249| 1.012446| 1.0151| 1.021304| 0.7820813|
+|   |expr    |       min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|---------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowMads | 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colMads | 0.9938552| 1.001177| 1.016751| 1.063654| 1.003853| 1.445215|
 _Figure: Benchmarking of colMads() and rowMads() on integer+10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMads_vs_rowMads,integer,10x10,benchmark.png)
@@ -130,15 +130,15 @@ _Figure: Benchmarking of colMads() and rowMads() on integer+10x10 data (original
 > X <- data[["100x100"]]
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 618271 33.1    1168576 62.5  1168576  62.5
-Vcells 949295  7.3    2840179 21.7 46931553 358.1
+Ncells 618216 33.1    1168576 62.5  1168576  62.5
+Vcells 949252  7.3    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colMads = colMads(X, na.rm = FALSE), `colMads(mc.cores=2L)` = colMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 > X <- t(X)
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 618265 33.1    1168576 62.5  1168576  62.5
-Vcells 954338  7.3    2840179 21.7 46931553 358.1
+Ncells 618219 33.1    1168576 62.5  1168576  62.5
+Vcells 954310  7.3    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowMads = rowMads(X, na.rm = FALSE), `rowMads(mc.cores=2L)` = rowMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 ```
@@ -147,30 +147,30 @@ _Table: Benchmarking of colMads() and colMads(mc.cores=2L)() on integer+100x100 
 
 
 
-|   |expr                 |      min|       lq|      mean|    median|        uq|      max|
-|:--|:--------------------|--------:|--------:|---------:|---------:|---------:|--------:|
-|1  |colMads              | 0.505401| 0.506635| 0.5079967| 0.5070950| 0.5077815| 0.534517|
-|2  |colMads(mc.cores=2L) | 0.505771| 0.506880| 0.5091238| 0.5073345| 0.5084140| 0.551537|
+|   |expr                 |      min|        lq|      mean|    median|        uq|      max|
+|:--|:--------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |colMads(mc.cores=2L) | 0.299587| 0.3389065| 0.3861846| 0.3572905| 0.3789385| 1.261391|
+|1  |colMads              | 0.520211| 0.5361205| 0.5514024| 0.5540960| 0.5585610| 0.622929|
 
 
-|   |expr                 |      min|       lq|     mean|   median|       uq|      max|
-|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colMads              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |colMads(mc.cores=2L) | 1.000732| 1.000484| 1.002219| 1.000472| 1.001246| 1.031842|
+|   |expr                 |      min|       lq|     mean|   median|       uq|       max|
+|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |colMads(mc.cores=2L) | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|1  |colMads              | 1.736427| 1.581913| 1.427821| 1.550828| 1.474015| 0.4938429|
 _Table: Benchmarking of rowMads() and rowMads(mc.cores=2L)() on integer+100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr                 |      min|        lq|      mean|    median|        uq|      max|
 |:--|:--------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowMads              | 0.505708| 0.5066115| 0.5099498| 0.5070550| 0.5082425| 0.575094|
-|2  |rowMads(mc.cores=2L) | 0.506168| 0.5069825| 0.5104342| 0.5074855| 0.5084820| 0.571312|
+|2  |rowMads(mc.cores=2L) | 0.355757| 0.4988555| 0.6072396| 0.5855145| 0.6679265| 1.298758|
+|1  |rowMads              | 0.523999| 0.5991450| 0.7263407| 0.7547455| 0.7970255| 0.906779|
 
 
-|   |expr                 |     min|       lq|    mean|   median|       uq|       max|
-|:--|:--------------------|-------:|--------:|-------:|--------:|--------:|---------:|
-|1  |rowMads              | 1.00000| 1.000000| 1.00000| 1.000000| 1.000000| 1.0000000|
-|2  |rowMads(mc.cores=2L) | 1.00091| 1.000732| 1.00095| 1.000849| 1.000471| 0.9934237|
+|   |expr                 |      min|       lq|     mean|  median|       uq|       max|
+|:--|:--------------------|--------:|--------:|--------:|-------:|--------:|---------:|
+|2  |rowMads(mc.cores=2L) | 1.000000| 1.000000| 1.000000| 1.00000| 1.000000| 1.0000000|
+|1  |rowMads              | 1.472913| 1.201039| 1.196135| 1.28903| 1.193283| 0.6981893|
 _Figure: Benchmarking of colMads() and colMads(mc.cores=2L)() on integer+100x100 data  as well as rowMads() and rowMads(mc.cores=2L)() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMads,integer,100x100,benchmark.png)
@@ -179,16 +179,16 @@ _Table: Benchmarking of colMads() and rowMads() on integer+100x100 data (origina
 
 
 
-|   |expr    |     min|       lq|     mean|  median|       uq|     max|
-|:--|:-------|-------:|--------:|--------:|-------:|--------:|-------:|
-|2  |rowMads | 505.708| 506.6115| 509.9498| 507.055| 508.2425| 575.094|
-|1  |colMads | 505.401| 506.6350| 507.9967| 507.095| 507.7815| 534.517|
+|   |expr    |     min|       lq|     mean|   median|       uq|     max|
+|:--|:-------|-------:|--------:|--------:|--------:|--------:|-------:|
+|1  |colMads | 520.211| 536.1205| 551.4024| 554.0960| 558.5610| 622.929|
+|2  |rowMads | 523.999| 599.1450| 726.3407| 754.7455| 797.0255| 906.779|
 
 
-|   |expr    |       min|       lq|      mean|   median|       uq|       max|
-|:--|:-------|---------:|--------:|---------:|--------:|--------:|---------:|
-|2  |rowMads | 1.0000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
-|1  |colMads | 0.9993929| 1.000046| 0.9961701| 1.000079| 0.999093| 0.9294428|
+|   |expr    |      min|       lq|     mean|   median|       uq|     max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|-------:|
+|1  |colMads | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.00000|
+|2  |rowMads | 1.007282| 1.117557| 1.317261| 1.362121| 1.426926| 1.45567|
 _Figure: Benchmarking of colMads() and rowMads() on integer+100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMads_vs_rowMads,integer,100x100,benchmark.png)
@@ -199,15 +199,15 @@ _Figure: Benchmarking of colMads() and rowMads() on integer+100x100 data (origin
 > X <- data[["1000x10"]]
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 618306 33.1    1168576 62.5  1168576  62.5
-Vcells 949531  7.3    2840179 21.7 46931553 358.1
+Ncells 618260 33.1    1168576 62.5  1168576  62.5
+Vcells 949506  7.3    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colMads = colMads(X, na.rm = FALSE), `colMads(mc.cores=2L)` = colMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 > X <- t(X)
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 618300 33.1    1168576 62.5  1168576  62.5
-Vcells 954574  7.3    2840179 21.7 46931553 358.1
+Ncells 618254 33.1    1168576 62.5  1168576  62.5
+Vcells 954549  7.3    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowMads = rowMads(X, na.rm = FALSE), `rowMads(mc.cores=2L)` = rowMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 ```
@@ -216,30 +216,30 @@ _Table: Benchmarking of colMads() and colMads(mc.cores=2L)() on integer+1000x10 
 
 
 
-|   |expr                 |      min|        lq|      mean|    median|        uq|      max|
-|:--|:--------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colMads              | 0.338533| 0.3594080| 0.3651714| 0.3695575| 0.3703965| 0.429889|
-|2  |colMads(mc.cores=2L) | 0.339345| 0.3595645| 0.3652630| 0.3696605| 0.3704910| 0.402729|
+|   |expr                 |      min|        lq|      mean|    median|       uq|      max|
+|:--|:--------------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|2  |colMads(mc.cores=2L) | 0.223386| 0.3297525| 0.3606929| 0.3487475| 0.375337| 0.923620|
+|1  |colMads              | 0.345354| 0.3990635| 0.5930232| 0.6676905| 0.721916| 0.823301|
 
 
-|   |expr                 |      min|       lq|     mean|   median|       uq|       max|
-|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |colMads              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |colMads(mc.cores=2L) | 1.002399| 1.000435| 1.000251| 1.000279| 1.000255| 0.9368209|
+|   |expr                 |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |colMads(mc.cores=2L) | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colMads              | 1.545997| 1.210191| 1.644122| 1.914538| 1.923381| 0.891385|
 _Table: Benchmarking of rowMads() and rowMads(mc.cores=2L)() on integer+1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                 |      min|        lq|      mean|    median|        uq|      max|
-|:--|:--------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowMads              | 0.339617| 0.3406535| 0.3425490| 0.3410095| 0.3417135| 0.386213|
-|2  |rowMads(mc.cores=2L) | 0.340157| 0.3408230| 0.3415232| 0.3412110| 0.3418515| 0.347859|
+|   |expr                 |      min|        lq|      mean|    median|       uq|      max|
+|:--|:--------------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|2  |rowMads(mc.cores=2L) | 0.334423| 0.3964055| 0.4484424| 0.4252175| 0.490865| 0.884937|
+|1  |rowMads              | 0.473736| 0.4915190| 0.5008573| 0.5003430| 0.512505| 0.529412|
 
 
-|   |expr                 |     min|       lq|      mean|   median|       uq|       max|
-|:--|:--------------------|-------:|--------:|---------:|--------:|--------:|---------:|
-|1  |rowMads              | 1.00000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
-|2  |rowMads(mc.cores=2L) | 1.00159| 1.000498| 0.9970055| 1.000591| 1.000404| 0.9006921|
+|   |expr                 |      min|      lq|     mean|   median|       uq|       max|
+|:--|:--------------------|--------:|-------:|--------:|--------:|--------:|---------:|
+|2  |rowMads(mc.cores=2L) | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|1  |rowMads              | 1.416577| 1.23994| 1.116882| 1.176675| 1.044085| 0.5982482|
 _Figure: Benchmarking of colMads() and colMads(mc.cores=2L)() on integer+1000x10 data  as well as rowMads() and rowMads(mc.cores=2L)() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMads,integer,1000x10,benchmark.png)
@@ -248,16 +248,16 @@ _Table: Benchmarking of colMads() and rowMads() on integer+1000x10 data (origina
 
 
 
-|   |expr    |     min|       lq|     mean|   median|       uq|     max|
-|:--|:-------|-------:|--------:|--------:|--------:|--------:|-------:|
-|2  |rowMads | 339.617| 340.6535| 342.5490| 341.0095| 341.7135| 386.213|
-|1  |colMads | 338.533| 359.4080| 365.1714| 369.5575| 370.3965| 429.889|
+|   |expr    |     min|       lq|     mean|   median|      uq|     max|
+|:--|:-------|-------:|--------:|--------:|--------:|-------:|-------:|
+|2  |rowMads | 473.736| 491.5190| 500.8573| 500.3430| 512.505| 529.412|
+|1  |colMads | 345.354| 399.0635| 593.0231| 667.6905| 721.916| 823.301|
 
 
-|   |expr    |       min|       lq|     mean|   median|       uq|      max|
-|:--|:-------|---------:|--------:|--------:|--------:|--------:|--------:|
-|2  |rowMads | 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |colMads | 0.9968082| 1.055055| 1.066041| 1.083716| 1.083939| 1.113088|
+|   |expr    |      min|        lq|     mean|   median|       uq|      max|
+|:--|:-------|--------:|---------:|--------:|--------:|--------:|--------:|
+|2  |rowMads | 1.000000| 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colMads | 0.729001| 0.8118984| 1.184016| 1.334466| 1.408603| 1.555123|
 _Figure: Benchmarking of colMads() and rowMads() on integer+1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMads_vs_rowMads,integer,1000x10,benchmark.png)
@@ -268,15 +268,15 @@ _Figure: Benchmarking of colMads() and rowMads() on integer+1000x10 data (origin
 > X <- data[["10x1000"]]
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 618341 33.1    1168576 62.5  1168576  62.5
-Vcells 950109  7.3    2840179 21.7 46931553 358.1
+Ncells 618295 33.1    1168576 62.5  1168576  62.5
+Vcells 950084  7.3    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colMads = colMads(X, na.rm = FALSE), `colMads(mc.cores=2L)` = colMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 > X <- t(X)
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 618335 33.1    1168576 62.5  1168576  62.5
-Vcells 955152  7.3    2840179 21.7 46931553 358.1
+Ncells 618289 33.1    1168576 62.5  1168576  62.5
+Vcells 955127  7.3    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowMads = rowMads(X, na.rm = FALSE), `rowMads(mc.cores=2L)` = rowMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 ```
@@ -285,30 +285,30 @@ _Table: Benchmarking of colMads() and colMads(mc.cores=2L)() on integer+10x1000 
 
 
 
-|   |expr                 |      min|        lq|      mean|   median|        uq|      max|
-|:--|:--------------------|--------:|---------:|---------:|--------:|---------:|--------:|
-|1  |colMads              | 0.463492| 0.4651310| 0.4669873| 0.465997| 0.4671080| 0.523403|
-|2  |colMads(mc.cores=2L) | 0.462831| 0.4655635| 0.4669726| 0.466388| 0.4672355| 0.488526|
+|   |expr                 |      min|       lq|      mean|    median|        uq|      max|
+|:--|:--------------------|--------:|--------:|---------:|---------:|---------:|--------:|
+|1  |colMads              | 0.495974| 0.524119| 0.5425051| 0.5360400| 0.5659435| 0.590347|
+|2  |colMads(mc.cores=2L) | 0.417054| 0.507904| 0.5780354| 0.5530915| 0.6211350| 1.081367|
 
 
-|   |expr                 |       min|      lq|      mean|   median|       uq|       max|
-|:--|:--------------------|---------:|-------:|---------:|--------:|--------:|---------:|
-|1  |colMads              | 1.0000000| 1.00000| 1.0000000| 1.000000| 1.000000| 1.0000000|
-|2  |colMads(mc.cores=2L) | 0.9985739| 1.00093| 0.9999686| 1.000839| 1.000273| 0.9333649|
+|   |expr                 |       min|        lq|     mean|  median|       uq|      max|
+|:--|:--------------------|---------:|---------:|--------:|-------:|--------:|--------:|
+|1  |colMads              | 1.0000000| 1.0000000| 1.000000| 1.00000| 1.000000| 1.000000|
+|2  |colMads(mc.cores=2L) | 0.8408788| 0.9690624| 1.065493| 1.03181| 1.097521| 1.831748|
 _Table: Benchmarking of rowMads() and rowMads(mc.cores=2L)() on integer+10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                 |      min|       lq|      mean|    median|       uq|      max|
-|:--|:--------------------|--------:|--------:|---------:|---------:|--------:|--------:|
-|1  |rowMads              | 0.477752| 0.480155| 0.4965982| 0.4953340| 0.509276| 0.550933|
-|2  |rowMads(mc.cores=2L) | 0.477716| 0.480565| 0.4979305| 0.5072975| 0.509083| 0.567934|
+|   |expr                 |      min|        lq|      mean|    median|        uq|      max|
+|:--|:--------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |rowMads(mc.cores=2L) | 0.319270| 0.4778665| 0.5585542| 0.5340375| 0.6029465| 1.263923|
+|1  |rowMads              | 0.472231| 0.5231165| 0.5538802| 0.5409645| 0.5741415| 0.744684|
 
 
-|   |expr                 |       min|       lq|     mean|   median|       uq|      max|
-|:--|:--------------------|---------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowMads              | 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowMads(mc.cores=2L) | 0.9999246| 1.000854| 1.002683| 1.024152| 0.999621| 1.030859|
+|   |expr                 |      min|       lq|      mean|   median|        uq|       max|
+|:--|:--------------------|--------:|--------:|---------:|--------:|---------:|---------:|
+|2  |rowMads(mc.cores=2L) | 1.000000| 1.000000| 1.0000000| 1.000000| 1.0000000| 1.0000000|
+|1  |rowMads              | 1.479096| 1.094692| 0.9916321| 1.012971| 0.9522263| 0.5891846|
 _Figure: Benchmarking of colMads() and colMads(mc.cores=2L)() on integer+10x1000 data  as well as rowMads() and rowMads(mc.cores=2L)() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMads,integer,10x1000,benchmark.png)
@@ -317,16 +317,16 @@ _Table: Benchmarking of colMads() and rowMads() on integer+10x1000 data (origina
 
 
 
-|   |expr    |     min|      lq|     mean|  median|      uq|     max|
-|:--|:-------|-------:|-------:|--------:|-------:|-------:|-------:|
-|1  |colMads | 463.492| 465.131| 466.9873| 465.997| 467.108| 523.403|
-|2  |rowMads | 477.752| 480.155| 496.5982| 495.334| 509.276| 550.933|
+|   |expr    |     min|       lq|     mean|   median|       uq|     max|
+|:--|:-------|-------:|--------:|--------:|--------:|--------:|-------:|
+|1  |colMads | 495.974| 524.1190| 542.5051| 536.0400| 565.9435| 590.347|
+|2  |rowMads | 472.231| 523.1165| 553.8802| 540.9645| 574.1415| 744.684|
 
 
-|   |expr    |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colMads | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowMads | 1.030766| 1.032301| 1.063408| 1.062955| 1.090275| 1.052598|
+|   |expr    |       min|        lq|     mean|   median|       uq|      max|
+|:--|:-------|---------:|---------:|--------:|--------:|--------:|--------:|
+|1  |colMads | 1.0000000| 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowMads | 0.9521285| 0.9980873| 1.020968| 1.009187| 1.014485| 1.261434|
 _Figure: Benchmarking of colMads() and rowMads() on integer+10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMads_vs_rowMads,integer,10x1000,benchmark.png)
@@ -337,15 +337,15 @@ _Figure: Benchmarking of colMads() and rowMads() on integer+10x1000 data (origin
 > X <- data[["100x1000"]]
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 618378 33.1    1168576 62.5  1168576  62.5
-Vcells 950495  7.3    2840179 21.7 46931553 358.1
+Ncells 618332 33.1    1168576 62.5  1168576  62.5
+Vcells 950479  7.3    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colMads = colMads(X, na.rm = FALSE), `colMads(mc.cores=2L)` = colMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  618372 33.1    1168576 62.5  1168576  62.5
-Vcells 1000538  7.7    2840179 21.7 46931553 358.1
+Ncells  618326 33.1    1168576 62.5  1168576  62.5
+Vcells 1000522  7.7    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowMads = rowMads(X, na.rm = FALSE), `rowMads(mc.cores=2L)` = rowMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 ```
@@ -354,30 +354,30 @@ _Table: Benchmarking of colMads() and colMads(mc.cores=2L)() on integer+100x1000
 
 
 
+|   |expr                 |      min|       lq|     mean|   median|      uq|      max|
+|:--|:--------------------|--------:|--------:|--------:|--------:|-------:|--------:|
+|2  |colMads(mc.cores=2L) | 2.724985| 2.779139| 3.007908| 2.821230| 2.90011| 5.339443|
+|1  |colMads              | 4.987916| 5.037906| 5.184597| 5.146308| 5.25802| 6.050086|
+
+
 |   |expr                 |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |colMads(mc.cores=2L) | 4.982186| 4.985836| 5.046083| 4.989001| 5.013540| 5.880577|
-|1  |colMads              | 4.982380| 4.986179| 5.091632| 4.992467| 5.128632| 5.740467|
-
-
-|   |expr                 |      min|       lq|     mean|   median|       uq|       max|
-|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|2  |colMads(mc.cores=2L) | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|1  |colMads              | 1.000039| 1.000069| 1.009027| 1.000695| 1.022956| 0.9761741|
+|2  |colMads(mc.cores=2L) | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colMads              | 1.830438| 1.812758| 1.723656| 1.824136| 1.813042| 1.133093|
 _Table: Benchmarking of rowMads() and rowMads(mc.cores=2L)() on integer+100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                 |      min|       lq|     mean|   median|       uq|      max|
-|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowMads              | 4.989437| 4.993404| 5.073279| 4.997643| 5.029509| 5.675614|
-|2  |rowMads(mc.cores=2L) | 4.989731| 4.992770| 5.089125| 4.997740| 5.033495| 5.691860|
+|   |expr                 |      min|       lq|     mean|   median|       uq|       max|
+|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |rowMads(mc.cores=2L) | 2.728139| 2.855361| 3.461799| 2.969101| 3.823339|  8.076558|
+|1  |rowMads              | 4.985137| 5.087997| 5.836044| 5.237361| 6.388358| 11.051131|
 
 
-|   |expr                 |      min|        lq|     mean|   median|       uq|      max|
-|:--|:--------------------|--------:|---------:|--------:|--------:|--------:|--------:|
-|1  |rowMads              | 1.000000| 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowMads(mc.cores=2L) | 1.000059| 0.9998729| 1.003123| 1.000019| 1.000793| 1.002862|
+|   |expr                 |      min|      lq|     mean|   median|       uq|      max|
+|:--|:--------------------|--------:|-------:|--------:|--------:|--------:|--------:|
+|2  |rowMads(mc.cores=2L) | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |rowMads              | 1.827303| 1.78191| 1.685841| 1.763956| 1.670885| 1.368297|
 _Figure: Benchmarking of colMads() and colMads(mc.cores=2L)() on integer+100x1000 data  as well as rowMads() and rowMads(mc.cores=2L)() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMads,integer,100x1000,benchmark.png)
@@ -386,16 +386,16 @@ _Table: Benchmarking of colMads() and rowMads() on integer+100x1000 data (origin
 
 
 
-|   |expr    |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colMads | 4.982380| 4.986179| 5.091632| 4.992467| 5.128632| 5.740467|
-|2  |rowMads | 4.989437| 4.993404| 5.073279| 4.997643| 5.029509| 5.675614|
+|   |expr    |      min|       lq|     mean|   median|       uq|       max|
+|:--|:-------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |colMads | 4.987916| 5.037906| 5.184597| 5.146308| 5.258020|  6.050086|
+|2  |rowMads | 4.985137| 5.087997| 5.836044| 5.237361| 6.388358| 11.051131|
 
 
-|   |expr    |      min|       lq|      mean|   median|        uq|       max|
-|:--|:-------|--------:|--------:|---------:|--------:|---------:|---------:|
-|1  |colMads | 1.000000| 1.000000| 1.0000000| 1.000000| 1.0000000| 1.0000000|
-|2  |rowMads | 1.001416| 1.001449| 0.9963954| 1.001037| 0.9806726| 0.9887025|
+|   |expr    |       min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|---------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colMads | 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowMads | 0.9994429| 1.009943| 1.125651| 1.017693| 1.214974| 1.826607|
 _Figure: Benchmarking of colMads() and rowMads() on integer+100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMads_vs_rowMads,integer,100x1000,benchmark.png)
@@ -406,15 +406,15 @@ _Figure: Benchmarking of colMads() and rowMads() on integer+100x1000 data (origi
 > X <- data[["1000x100"]]
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 618416 33.1    1168576 62.5  1168576  62.5
-Vcells 950988  7.3    2840179 21.7 46931553 358.1
+Ncells 618370 33.1    1168576 62.5  1168576  62.5
+Vcells 950963  7.3    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colMads = colMads(X, na.rm = FALSE), `colMads(mc.cores=2L)` = colMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  618410 33.1    1168576 62.5  1168576  62.5
-Vcells 1001031  7.7    2840179 21.7 46931553 358.1
+Ncells  618364 33.1    1168576 62.5  1168576  62.5
+Vcells 1001006  7.7    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowMads = rowMads(X, na.rm = FALSE), `rowMads(mc.cores=2L)` = rowMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 ```
@@ -425,28 +425,28 @@ _Table: Benchmarking of colMads() and colMads(mc.cores=2L)() on integer+1000x100
 
 |   |expr                 |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colMads              | 3.814982| 3.819692| 3.894761| 3.821973| 3.927943| 4.316284|
-|2  |colMads(mc.cores=2L) | 3.814564| 3.819497| 3.890227| 3.822568| 3.908000| 4.319950|
+|2  |colMads(mc.cores=2L) | 2.129784| 2.202949| 2.682266| 2.326808| 2.811285| 8.371483|
+|1  |colMads              | 3.838524| 3.926353| 4.248351| 4.000693| 4.214833| 6.181200|
 
 
-|   |expr                 |       min|        lq|      mean|   median|        uq|      max|
-|:--|:--------------------|---------:|---------:|---------:|--------:|---------:|--------:|
-|1  |colMads              | 1.0000000| 1.0000000| 1.0000000| 1.000000| 1.0000000| 1.000000|
-|2  |colMads(mc.cores=2L) | 0.9998904| 0.9999488| 0.9988358| 1.000156| 0.9949228| 1.000849|
+|   |expr                 |      min|       lq|     mean|   median|       uq|       max|
+|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |colMads(mc.cores=2L) | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|1  |colMads              | 1.802307| 1.782317| 1.583866| 1.719391| 1.499255| 0.7383638|
 _Table: Benchmarking of rowMads() and rowMads(mc.cores=2L)() on integer+1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr                 |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowMads              | 3.845708| 3.848171| 3.889566| 3.850208| 3.930489| 4.364864|
-|2  |rowMads(mc.cores=2L) | 3.841759| 3.848088| 3.899992| 3.850549| 3.957251| 4.509890|
+|2  |rowMads(mc.cores=2L) | 2.164240| 2.198716| 2.631251| 2.234771| 2.594968| 6.178606|
+|1  |rowMads              | 3.860066| 3.928339| 4.068907| 3.985785| 4.188234| 4.660435|
 
 
-|   |expr                 |       min|        lq|     mean|   median|       uq|      max|
-|:--|:--------------------|---------:|---------:|--------:|--------:|--------:|--------:|
-|1  |rowMads              | 1.0000000| 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowMads(mc.cores=2L) | 0.9989731| 0.9999786| 1.002681| 1.000088| 1.006809| 1.033226|
+|   |expr                 |      min|       lq|     mean|   median|       uq|       max|
+|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |rowMads(mc.cores=2L) | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|1  |rowMads              | 1.783567| 1.786651| 1.546377| 1.783532| 1.613983| 0.7542858|
 _Figure: Benchmarking of colMads() and colMads(mc.cores=2L)() on integer+1000x100 data  as well as rowMads() and rowMads(mc.cores=2L)() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMads,integer,1000x100,benchmark.png)
@@ -457,14 +457,14 @@ _Table: Benchmarking of colMads() and rowMads() on integer+1000x100 data (origin
 
 |   |expr    |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colMads | 3.814982| 3.819692| 3.894761| 3.821973| 3.927943| 4.316284|
-|2  |rowMads | 3.845708| 3.848171| 3.889566| 3.850208| 3.930489| 4.364864|
+|2  |rowMads | 3.860066| 3.928339| 4.068907| 3.985785| 4.188234| 4.660435|
+|1  |colMads | 3.838524| 3.926353| 4.248351| 4.000693| 4.214833| 6.181200|
 
 
-|   |expr    |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colMads | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowMads | 1.008054| 1.007456| 0.998666| 1.007388| 1.000648| 1.011255|
+|   |expr    |       min|        lq|     mean|  median|       uq|      max|
+|:--|:-------|---------:|---------:|--------:|-------:|--------:|--------:|
+|2  |rowMads | 1.0000000| 1.0000000| 1.000000| 1.00000| 1.000000| 1.000000|
+|1  |colMads | 0.9944193| 0.9994944| 1.044101| 1.00374| 1.006351| 1.326314|
 _Figure: Benchmarking of colMads() and rowMads() on integer+1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMads_vs_rowMads,integer,1000x100,benchmark.png)
@@ -516,15 +516,15 @@ _Figure: Benchmarking of colMads() and rowMads() on integer+1000x100 data (origi
 > X <- data[["10x10"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  618460 33.1    1168576 62.5  1168576  62.5
-Vcells 1067308  8.2    2840179 21.7 46931553 358.1
+Ncells  618414 33.1    1168576 62.5  1168576  62.5
+Vcells 1067280  8.2    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colMads = colMads(X, na.rm = FALSE), `colMads(mc.cores=2L)` = colMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  618445 33.1    1168576 62.5  1168576  62.5
-Vcells 1067436  8.2    2840179 21.7 46931553 358.1
+Ncells  618399 33.1    1168576 62.5  1168576  62.5
+Vcells 1067408  8.2    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowMads = rowMads(X, na.rm = FALSE), `rowMads(mc.cores=2L)` = rowMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 ```
@@ -533,30 +533,30 @@ _Table: Benchmarking of colMads() and colMads(mc.cores=2L)() on double+10x10 dat
 
 
 
-|   |expr                 |      min|        lq|      mean|    median|       uq|      max|
-|:--|:--------------------|--------:|---------:|---------:|---------:|--------:|--------:|
-|1  |colMads              | 0.010350| 0.0105715| 0.0107489| 0.0106860| 0.010822| 0.013421|
-|2  |colMads(mc.cores=2L) | 0.010613| 0.0107390| 0.0111513| 0.0108075| 0.010963| 0.034494|
+|   |expr                 |      min|        lq|     mean|    median|        uq|      max|
+|:--|:--------------------|--------:|---------:|--------:|---------:|---------:|--------:|
+|1  |colMads              | 0.011830| 0.0125230| 0.013905| 0.0137530| 0.0148995| 0.038267|
+|2  |colMads(mc.cores=2L) | 0.019003| 0.0211515| 0.031315| 0.0221645| 0.0302915| 0.182807|
 
 
-|   |expr                 |      min|       lq|     mean|  median|       uq|      max|
-|:--|:--------------------|--------:|--------:|--------:|-------:|--------:|--------:|
-|1  |colMads              | 1.000000| 1.000000| 1.000000| 1.00000| 1.000000| 1.000000|
-|2  |colMads(mc.cores=2L) | 1.025411| 1.015845| 1.037436| 1.01137| 1.013029| 2.570151|
+|   |expr                 |     min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------------|-------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colMads              | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |colMads(mc.cores=2L) | 1.60634| 1.689012| 2.252067| 1.611612| 2.033055| 4.777145|
 _Table: Benchmarking of rowMads() and rowMads(mc.cores=2L)() on double+10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                 |      min|        lq|      mean|   median|        uq|      max|
-|:--|:--------------------|--------:|---------:|---------:|--------:|---------:|--------:|
-|1  |rowMads              | 0.010304| 0.0104685| 0.0106103| 0.010539| 0.0106255| 0.013403|
-|2  |rowMads(mc.cores=2L) | 0.010456| 0.0106045| 0.0109722| 0.010688| 0.0108215| 0.035476|
+|   |expr                 |      min|       lq|      mean|    median|        uq|      max|
+|:--|:--------------------|--------:|--------:|---------:|---------:|---------:|--------:|
+|1  |rowMads              | 0.011796| 0.013057| 0.0196877| 0.0153870| 0.0252725| 0.044892|
+|2  |rowMads(mc.cores=2L) | 0.019062| 0.021452| 0.0330064| 0.0234585| 0.0398530| 0.118574|
 
 
-|   |expr                 |      min|       lq|     mean|   median|       uq|     max|
-|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|-------:|
-|1  |rowMads              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.00000|
-|2  |rowMads(mc.cores=2L) | 1.014752| 1.012991| 1.034114| 1.014138| 1.018446| 2.64687|
+|   |expr                 |      min|      lq|     mean|   median|       uq|      max|
+|:--|:--------------------|--------:|-------:|--------:|--------:|--------:|--------:|
+|1  |rowMads              | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowMads(mc.cores=2L) | 1.615971| 1.64295| 1.676498| 1.524566| 1.576931| 2.641317|
 _Figure: Benchmarking of colMads() and colMads(mc.cores=2L)() on double+10x10 data  as well as rowMads() and rowMads(mc.cores=2L)() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMads,double,10x10,benchmark.png)
@@ -565,16 +565,16 @@ _Table: Benchmarking of colMads() and rowMads() on double+10x10 data (original a
 
 
 
-|   |expr    |    min|      lq|     mean| median|      uq|    max|
-|:--|:-------|------:|-------:|--------:|------:|-------:|------:|
-|2  |rowMads | 10.304| 10.4685| 10.61028| 10.539| 10.6255| 13.403|
-|1  |colMads | 10.350| 10.5715| 10.74891| 10.686| 10.8220| 13.421|
+|   |expr    |    min|     lq|     mean| median|      uq|    max|
+|:--|:-------|------:|------:|--------:|------:|-------:|------:|
+|1  |colMads | 11.830| 12.523| 13.90501| 13.753| 14.8995| 38.267|
+|2  |rowMads | 11.796| 13.057| 19.68769| 15.387| 25.2725| 44.892|
 
 
-|   |expr    |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |rowMads | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |colMads | 1.004464| 1.009839| 1.013066| 1.013948| 1.018493| 1.001343|
+|   |expr    |      min|       lq|    mean|  median|       uq|      max|
+|:--|:-------|--------:|--------:|-------:|-------:|--------:|--------:|
+|1  |colMads | 1.000000| 1.000000| 1.00000| 1.00000| 1.000000| 1.000000|
+|2  |rowMads | 0.997126| 1.042641| 1.41587| 1.11881| 1.696198| 1.173126|
 _Figure: Benchmarking of colMads() and rowMads() on double+10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMads_vs_rowMads,double,10x10,benchmark.png)
@@ -585,15 +585,15 @@ _Figure: Benchmarking of colMads() and rowMads() on double+10x10 data (original 
 > X <- data[["100x100"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  618487 33.1    1168576 62.5  1168576  62.5
-Vcells 1067318  8.2    2840179 21.7 46931553 358.1
+Ncells  618441 33.1    1168576 62.5  1168576  62.5
+Vcells 1067290  8.2    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colMads = colMads(X, na.rm = FALSE), `colMads(mc.cores=2L)` = colMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  618481 33.1    1168576 62.5  1168576  62.5
-Vcells 1077361  8.3    2840179 21.7 46931553 358.1
+Ncells  618435 33.1    1168576 62.5  1168576  62.5
+Vcells 1077333  8.3    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowMads = rowMads(X, na.rm = FALSE), `rowMads(mc.cores=2L)` = rowMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 ```
@@ -602,30 +602,30 @@ _Table: Benchmarking of colMads() and colMads(mc.cores=2L)() on double+100x100 d
 
 
 
-|   |expr                 |      min|        lq|     mean|    median|        uq|      max|
-|:--|:--------------------|--------:|---------:|--------:|---------:|---------:|--------:|
-|2  |colMads(mc.cores=2L) | 0.916853| 0.9436360| 0.959431| 0.9451325| 0.9743355| 1.069141|
-|1  |colMads              | 0.917407| 0.9438795| 0.963337| 0.9460515| 1.0008520| 1.024217|
-
-
-|   |expr                 |      min|       lq|     mean|   median|       uq|       max|
-|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|2  |colMads(mc.cores=2L) | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|1  |colMads              | 1.000604| 1.000258| 1.004071| 1.000972| 1.027215| 0.9579812|
-_Table: Benchmarking of rowMads() and rowMads(mc.cores=2L)() on double+100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
-
-
-
-|   |expr                 |      min|        lq|      mean|   median|        uq|      max|
-|:--|:--------------------|--------:|---------:|---------:|--------:|---------:|--------:|
-|1  |rowMads              | 0.915752| 0.9174080| 0.9195722| 0.917997| 0.9192390| 0.967319|
-|2  |rowMads(mc.cores=2L) | 0.916825| 0.9175155| 0.9200545| 0.918164| 0.9194035| 0.963620|
+|   |expr                 |      min|        lq|      mean|    median|        uq|      max|
+|:--|:--------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |colMads(mc.cores=2L) | 0.536933| 0.5872115| 0.7408563| 0.7139215| 0.8414535| 1.639099|
+|1  |colMads              | 0.939941| 0.9723920| 1.1360460| 1.0075065| 1.0521135| 2.119731|
 
 
 |   |expr                 |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowMads              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowMads(mc.cores=2L) | 1.001172| 1.000117| 1.000525| 1.000182| 1.000179| 0.996176|
+|2  |colMads(mc.cores=2L) | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colMads              | 1.750574| 1.655949| 1.533423| 1.411229| 1.250352| 1.293229|
+_Table: Benchmarking of rowMads() and rowMads(mc.cores=2L)() on double+100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
+
+
+
+|   |expr                 |      min|        lq|      mean|    median|        uq|      max|
+|:--|:--------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |rowMads(mc.cores=2L) | 0.573747| 0.6687835| 0.7802669| 0.7072435| 0.7952675| 2.188151|
+|1  |rowMads              | 0.997583| 1.0609725| 1.2635642| 1.0796465| 1.5663025| 2.092343|
+
+
+|   |expr                 |      min|       lq|   mean|   median|       uq|       max|
+|:--|:--------------------|--------:|--------:|------:|--------:|--------:|---------:|
+|2  |rowMads(mc.cores=2L) | 1.000000| 1.000000| 1.0000| 1.000000| 1.000000| 1.0000000|
+|1  |rowMads              | 1.738716| 1.586421| 1.6194| 1.526556| 1.969529| 0.9562151|
 _Figure: Benchmarking of colMads() and colMads(mc.cores=2L)() on double+100x100 data  as well as rowMads() and rowMads(mc.cores=2L)() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMads,double,100x100,benchmark.png)
@@ -636,14 +636,14 @@ _Table: Benchmarking of colMads() and rowMads() on double+100x100 data (original
 
 |   |expr    |     min|       lq|     mean|   median|       uq|      max|
 |:--|:-------|-------:|--------:|--------:|--------:|--------:|--------:|
-|2  |rowMads | 915.752| 917.4080| 919.5722| 917.9970|  919.239|  967.319|
-|1  |colMads | 917.407| 943.8795| 963.3370| 946.0515| 1000.852| 1024.217|
+|1  |colMads | 939.941|  972.392| 1136.046| 1007.506| 1052.113| 2119.731|
+|2  |rowMads | 997.583| 1060.973| 1263.564| 1079.647| 1566.303| 2092.343|
 
 
-|   |expr    |      min|       lq|     mean|   median|       uq|     max|
-|:--|:-------|--------:|--------:|--------:|--------:|--------:|-------:|
-|2  |rowMads | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.00000|
-|1  |colMads | 1.001807| 1.028855| 1.047592| 1.030561| 1.088783| 1.05882|
+|   |expr    |      min|       lq|     mean|   median|      uq|       max|
+|:--|:-------|--------:|--------:|--------:|--------:|-------:|---------:|
+|1  |colMads | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.0000000|
+|2  |rowMads | 1.061325| 1.091095| 1.112247| 1.071603| 1.48872| 0.9870795|
 _Figure: Benchmarking of colMads() and rowMads() on double+100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMads_vs_rowMads,double,100x100,benchmark.png)
@@ -654,15 +654,15 @@ _Figure: Benchmarking of colMads() and rowMads() on double+100x100 data (origina
 > X <- data[["1000x10"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  618522 33.1    1168576 62.5  1168576  62.5
-Vcells 1068124  8.2    2840179 21.7 46931553 358.1
+Ncells  618476 33.1    1168576 62.5  1168576  62.5
+Vcells 1068094  8.2    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colMads = colMads(X, na.rm = FALSE), `colMads(mc.cores=2L)` = colMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  618516 33.1    1168576 62.5  1168576  62.5
-Vcells 1078167  8.3    2840179 21.7 46931553 358.1
+Ncells  618470 33.1    1168576 62.5  1168576  62.5
+Vcells 1078137  8.3    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowMads = rowMads(X, na.rm = FALSE), `rowMads(mc.cores=2L)` = rowMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 ```
@@ -673,28 +673,28 @@ _Table: Benchmarking of colMads() and colMads(mc.cores=2L)() on double+1000x10 d
 
 |   |expr                 |      min|        lq|      mean|   median|        uq|      max|
 |:--|:--------------------|--------:|---------:|---------:|--------:|---------:|--------:|
-|2  |colMads(mc.cores=2L) | 0.882990| 0.8841695| 0.8957129| 0.885188| 0.9043440| 0.993671|
-|1  |colMads              | 0.882964| 0.8838860| 0.8969335| 0.885225| 0.9083475| 0.991155|
+|2  |colMads(mc.cores=2L) | 0.527952| 0.6258585| 0.7875485| 0.756217| 0.8841795| 2.116784|
+|1  |colMads              | 0.931920| 0.9818820| 1.2379897| 1.017634| 1.5868325| 2.021131|
 
 
-|   |expr                 |       min|        lq|     mean|   median|       uq|      max|
-|:--|:--------------------|---------:|---------:|--------:|--------:|--------:|--------:|
-|2  |colMads(mc.cores=2L) | 1.0000000| 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |colMads              | 0.9999706| 0.9996794| 1.001363| 1.000042| 1.004427| 0.997468|
+|   |expr                 |     min|       lq|     mean|   median|       uq|       max|
+|:--|:--------------------|-------:|--------:|--------:|--------:|--------:|---------:|
+|2  |colMads(mc.cores=2L) | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|1  |colMads              | 1.76516| 1.568856| 1.571954| 1.345691| 1.794695| 0.9548121|
 _Table: Benchmarking of rowMads() and rowMads(mc.cores=2L)() on double+1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                 |      min|        lq|      mean|    median|        uq|      max|
-|:--|:--------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowMads              | 0.882737| 0.8837360| 0.8891652| 0.8844975| 0.8859595| 1.006992|
-|2  |rowMads(mc.cores=2L) | 0.882607| 0.8838255| 0.8892565| 0.8848490| 0.8859315| 1.015469|
+|   |expr                 |      min|       lq|      mean|    median|       uq|      max|
+|:--|:--------------------|--------:|--------:|---------:|---------:|--------:|--------:|
+|2  |rowMads(mc.cores=2L) | 0.511253| 0.579911| 0.6341022| 0.6039815| 0.630107| 1.225418|
+|1  |rowMads              | 0.883509| 1.130623| 1.2937112| 1.2482625| 1.356008| 2.027299|
 
 
-|   |expr                 |       min|       lq|     mean|   median|        uq|      max|
-|:--|:--------------------|---------:|--------:|--------:|--------:|---------:|--------:|
-|1  |rowMads              | 1.0000000| 1.000000| 1.000000| 1.000000| 1.0000000| 1.000000|
-|2  |rowMads(mc.cores=2L) | 0.9998527| 1.000101| 1.000103| 1.000397| 0.9999684| 1.008418|
+|   |expr                 |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowMads(mc.cores=2L) | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |rowMads              | 1.728125| 1.949648| 2.040225| 2.066723| 2.152027| 1.654373|
 _Figure: Benchmarking of colMads() and colMads(mc.cores=2L)() on double+1000x10 data  as well as rowMads() and rowMads(mc.cores=2L)() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMads,double,1000x10,benchmark.png)
@@ -703,16 +703,16 @@ _Table: Benchmarking of colMads() and rowMads() on double+1000x10 data (original
 
 
 
-|   |expr    |     min|      lq|     mean|   median|       uq|      max|
-|:--|:-------|-------:|-------:|--------:|--------:|--------:|--------:|
-|2  |rowMads | 882.737| 883.736| 889.1652| 884.4975| 885.9595| 1006.992|
-|1  |colMads | 882.964| 883.886| 896.9335| 885.2250| 908.3475|  991.155|
+|   |expr    |     min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|-------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colMads | 931.920|  981.882| 1237.990| 1017.635| 1586.832| 2021.131|
+|2  |rowMads | 883.509| 1130.622| 1293.711| 1248.263| 1356.007| 2027.299|
 
 
-|   |expr    |      min|      lq|     mean|   median|      uq|      max|
-|:--|:-------|--------:|-------:|--------:|--------:|-------:|--------:|
-|2  |rowMads | 1.000000| 1.00000| 1.000000| 1.000000| 1.00000| 1.000000|
-|1  |colMads | 1.000257| 1.00017| 1.008737| 1.000822| 1.02527| 0.984273|
+|   |expr    |       min|       lq|    mean|   median|        uq|      max|
+|:--|:-------|---------:|--------:|-------:|--------:|---------:|--------:|
+|1  |colMads | 1.0000000| 1.000000| 1.00000| 1.000000| 1.0000000| 1.000000|
+|2  |rowMads | 0.9480524| 1.151485| 1.04501| 1.226632| 0.8545373| 1.003052|
 _Figure: Benchmarking of colMads() and rowMads() on double+1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMads_vs_rowMads,double,1000x10,benchmark.png)
@@ -723,15 +723,15 @@ _Figure: Benchmarking of colMads() and rowMads() on double+1000x10 data (origina
 > X <- data[["10x1000"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  618557 33.1    1168576 62.5  1168576  62.5
-Vcells 1069078  8.2    2840179 21.7 46931553 358.1
+Ncells  618511 33.1    1168576 62.5  1168576  62.5
+Vcells 1069047  8.2    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colMads = colMads(X, na.rm = FALSE), `colMads(mc.cores=2L)` = colMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  618551 33.1    1168576 62.5  1168576  62.5
-Vcells 1079121  8.3    2840179 21.7 46931553 358.1
+Ncells  618505 33.1    1168576 62.5  1168576  62.5
+Vcells 1079090  8.3    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowMads = rowMads(X, na.rm = FALSE), `rowMads(mc.cores=2L)` = rowMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 ```
@@ -740,30 +740,30 @@ _Table: Benchmarking of colMads() and colMads(mc.cores=2L)() on double+10x1000 d
 
 
 
-|   |expr                 |      min|        lq|      mean|    median|        uq|      max|
-|:--|:--------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colMads              | 0.838396| 0.8396365| 0.8708108| 0.8435890| 0.9157080| 0.924379|
-|2  |colMads(mc.cores=2L) | 0.838290| 0.8397930| 0.8736269| 0.8581385| 0.9153345| 1.015577|
+|   |expr                 |      min|        lq|      mean|   median|        uq|      max|
+|:--|:--------------------|--------:|---------:|---------:|--------:|---------:|--------:|
+|2  |colMads(mc.cores=2L) | 0.485877| 0.5358785| 0.5829366| 0.553434| 0.5837270| 1.073991|
+|1  |colMads              | 0.860580| 0.8905805| 0.9670714| 0.921248| 0.9408825| 1.931298|
 
 
-|   |expr                 |       min|       lq|     mean|   median|        uq|      max|
-|:--|:--------------------|---------:|--------:|--------:|--------:|---------:|--------:|
-|1  |colMads              | 1.0000000| 1.000000| 1.000000| 1.000000| 1.0000000| 1.000000|
-|2  |colMads(mc.cores=2L) | 0.9998736| 1.000186| 1.003234| 1.017247| 0.9995921| 1.098659|
+|   |expr                 |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |colMads(mc.cores=2L) | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colMads              | 1.771189| 1.661908| 1.658965| 1.664603| 1.611854| 1.798244|
 _Table: Benchmarking of rowMads() and rowMads(mc.cores=2L)() on double+10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                 |      min|       lq|      mean|    median|        uq|      max|
-|:--|:--------------------|--------:|--------:|---------:|---------:|---------:|--------:|
-|1  |rowMads              | 0.838274| 0.839069| 0.8403162| 0.8396195| 0.8405640| 0.859987|
-|2  |rowMads(mc.cores=2L) | 0.837915| 0.839111| 0.8406665| 0.8396780| 0.8407655| 0.877927|
+|   |expr                 |      min|        lq|      mean|    median|        uq|      max|
+|:--|:--------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|2  |rowMads(mc.cores=2L) | 0.489296| 0.6856460| 0.8252123| 0.7664530| 0.9511885| 1.629343|
+|1  |rowMads              | 0.863062| 0.9122625| 0.9302680| 0.9265335| 0.9502850| 1.011412|
 
 
-|   |expr                 |       min|      lq|     mean|  median|      uq|      max|
-|:--|:--------------------|---------:|-------:|--------:|-------:|-------:|--------:|
-|1  |rowMads              | 1.0000000| 1.00000| 1.000000| 1.00000| 1.00000| 1.000000|
-|2  |rowMads(mc.cores=2L) | 0.9995717| 1.00005| 1.000417| 1.00007| 1.00024| 1.020861|
+|   |expr                 |      min|       lq|     mean|   median|        uq|       max|
+|:--|:--------------------|--------:|--------:|--------:|--------:|---------:|---------:|
+|2  |rowMads(mc.cores=2L) | 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000| 1.0000000|
+|1  |rowMads              | 1.763885| 1.330515| 1.127308| 1.208859| 0.9990501| 0.6207484|
 _Figure: Benchmarking of colMads() and colMads(mc.cores=2L)() on double+10x1000 data  as well as rowMads() and rowMads(mc.cores=2L)() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMads,double,10x1000,benchmark.png)
@@ -772,16 +772,16 @@ _Table: Benchmarking of colMads() and rowMads() on double+10x1000 data (original
 
 
 
-|   |expr    |     min|       lq|     mean|   median|      uq|     max|
-|:--|:-------|-------:|--------:|--------:|--------:|-------:|-------:|
-|2  |rowMads | 838.274| 839.0690| 840.3162| 839.6195| 840.564| 859.987|
-|1  |colMads | 838.396| 839.6365| 870.8108| 843.5890| 915.708| 924.379|
+|   |expr    |     min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|-------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colMads | 860.580| 890.5805| 967.0714| 921.2480| 940.8825| 1931.298|
+|2  |rowMads | 863.062| 912.2625| 930.2680| 926.5335| 950.2850| 1011.412|
 
 
-|   |expr    |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |rowMads | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |colMads | 1.000145| 1.000676| 1.036289| 1.004728| 1.089397| 1.074876|
+|   |expr    |      min|       lq|      mean|   median|       uq|       max|
+|:--|:-------|--------:|--------:|---------:|--------:|--------:|---------:|
+|1  |colMads | 1.000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
+|2  |rowMads | 1.002884| 1.024346| 0.9619435| 1.005737| 1.009993| 0.5236955|
 _Figure: Benchmarking of colMads() and rowMads() on double+10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMads_vs_rowMads,double,10x1000,benchmark.png)
@@ -792,15 +792,15 @@ _Figure: Benchmarking of colMads() and rowMads() on double+10x1000 data (origina
 > X <- data[["100x1000"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  618585 33.1    1168576 62.5  1168576  62.5
-Vcells 1069088  8.2    2840179 21.7 46931553 358.1
+Ncells  618548 33.1    1168576 62.5  1168576  62.5
+Vcells 1069072  8.2    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colMads = colMads(X, na.rm = FALSE), `colMads(mc.cores=2L)` = colMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  618588 33.1    1168576 62.5  1168576  62.5
-Vcells 1169146  9.0    2840179 21.7 46931553 358.1
+Ncells  618542 33.1    1168576 62.5  1168576  62.5
+Vcells 1169115  9.0    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowMads = rowMads(X, na.rm = FALSE), `rowMads(mc.cores=2L)` = rowMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 ```
@@ -809,30 +809,30 @@ _Table: Benchmarking of colMads() and colMads(mc.cores=2L)() on double+100x1000 
 
 
 
-|   |expr                 |      min|       lq|     mean|   median|       uq|      max|
-|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colMads              | 9.295689| 9.299810| 9.429703| 9.308915| 9.348987| 10.47422|
-|2  |colMads(mc.cores=2L) | 9.296143| 9.300773| 9.484730| 9.317099| 9.384961| 10.61604|
+|   |expr                 |      min|       lq|      mean|    median|       uq|      max|
+|:--|:--------------------|--------:|--------:|---------:|---------:|--------:|--------:|
+|2  |colMads(mc.cores=2L) | 4.940574| 5.062468|  6.777094|  6.015246|  8.44249| 12.50244|
+|1  |colMads              | 9.275005| 9.603608| 13.213057| 12.252579| 16.20462| 20.65941|
 
 
 |   |expr                 |      min|       lq|     mean|   median|       uq|     max|
 |:--|:--------------------|--------:|--------:|--------:|--------:|--------:|-------:|
-|1  |colMads              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.00000|
-|2  |colMads(mc.cores=2L) | 1.000049| 1.000104| 1.005836| 1.000879| 1.003848| 1.01354|
+|2  |colMads(mc.cores=2L) | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.00000|
+|1  |colMads              | 1.877313| 1.897021| 1.949664| 2.036921| 1.919412| 1.65243|
 _Table: Benchmarking of rowMads() and rowMads(mc.cores=2L)() on double+100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                 |     min|       lq|     mean|   median|       uq|      max|
-|:--|:--------------------|-------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowMads              | 9.30298| 9.307237| 9.444142| 9.321929| 9.353708| 10.48184|
-|2  |rowMads(mc.cores=2L) | 9.30263| 9.308193| 9.432398| 9.324371| 9.346185| 10.77673|
+|   |expr                 |      min|       lq|     mean|   median|       uq|      max|
+|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowMads(mc.cores=2L) | 4.904816| 5.000820|  6.08980| 5.204183|  6.17027| 13.27209|
+|1  |rowMads              | 9.328711| 9.473644| 11.01638| 9.883798| 12.04935| 20.01738|
 
 
-|   |expr                 |       min|       lq|      mean|   median|        uq|      max|
-|:--|:--------------------|---------:|--------:|---------:|--------:|---------:|--------:|
-|1  |rowMads              | 1.0000000| 1.000000| 1.0000000| 1.000000| 1.0000000| 1.000000|
-|2  |rowMads(mc.cores=2L) | 0.9999624| 1.000103| 0.9987564| 1.000262| 0.9991957| 1.028133|
+|   |expr                 |      min|       lq|    mean|   median|       uq|      max|
+|:--|:--------------------|--------:|--------:|-------:|--------:|--------:|--------:|
+|2  |rowMads(mc.cores=2L) | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000| 1.000000|
+|1  |rowMads              | 1.901949| 1.894418| 1.80899| 1.899203| 1.952808| 1.508231|
 _Figure: Benchmarking of colMads() and colMads(mc.cores=2L)() on double+100x1000 data  as well as rowMads() and rowMads(mc.cores=2L)() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMads,double,100x1000,benchmark.png)
@@ -841,16 +841,16 @@ _Table: Benchmarking of colMads() and rowMads() on double+100x1000 data (origina
 
 
 
-|   |expr    |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colMads | 9.295689| 9.299810| 9.429703| 9.308915| 9.348987| 10.47422|
-|2  |rowMads | 9.302980| 9.307237| 9.444142| 9.321929| 9.353708| 10.48184|
+|   |expr    |      min|       lq|     mean|    median|       uq|      max|
+|:--|:-------|--------:|--------:|--------:|---------:|--------:|--------:|
+|2  |rowMads | 9.328711| 9.473644| 11.01638|  9.883798| 12.04935| 20.01738|
+|1  |colMads | 9.275005| 9.603608| 13.21306| 12.252579| 16.20462| 20.65941|
 
 
-|   |expr    |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colMads | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowMads | 1.000784| 1.000799| 1.001531| 1.001398| 1.000505| 1.000728|
+|   |expr    |       min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|---------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowMads | 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colMads | 0.9942429| 1.013718| 1.199401| 1.239663| 1.344854| 1.032074|
 _Figure: Benchmarking of colMads() and rowMads() on double+100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMads_vs_rowMads,double,100x1000,benchmark.png)
@@ -861,15 +861,15 @@ _Figure: Benchmarking of colMads() and rowMads() on double+100x1000 data (origin
 > X <- data[["1000x100"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  618632 33.1    1168576 62.5  1168576  62.5
-Vcells 1070243  8.2    2840179 21.7 46931553 358.1
+Ncells  618586 33.1    1168576 62.5  1168576  62.5
+Vcells 1070216  8.2    2586694 19.8 46932326 358.1
 > colStats <- microbenchmark(colMads = colMads(X, na.rm = FALSE), `colMads(mc.cores=2L)` = colMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  618626 33.1    1168576 62.5  1168576  62.5
-Vcells 1170286  9.0    2840179 21.7 46931553 358.1
+Ncells  618580 33.1    1168576 62.5  1168576  62.5
+Vcells 1170259  9.0    2586694 19.8 46932326 358.1
 > rowStats <- microbenchmark(rowMads = rowMads(X, na.rm = FALSE), `rowMads(mc.cores=2L)` = rowMads(X, 
 +     na.rm = FALSE, mc.cores = 2L), unit = "ms")
 ```
@@ -878,30 +878,30 @@ _Table: Benchmarking of colMads() and colMads(mc.cores=2L)() on double+1000x100 
 
 
 
+|   |expr                 |      min|       lq|      mean|   median|        uq|      max|
+|:--|:--------------------|--------:|--------:|---------:|--------:|---------:|--------:|
+|2  |colMads(mc.cores=2L) | 4.890202| 4.954410|  5.715871| 5.128266|  6.031403| 11.23459|
+|1  |colMads              | 9.185702| 9.358104| 10.450722| 9.458407| 10.100827| 19.96892|
+
+
 |   |expr                 |      min|       lq|     mean|   median|       uq|      max|
 |:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colMads              | 9.207932| 9.212148| 9.439729| 9.229808| 9.382305| 10.47565|
-|2  |colMads(mc.cores=2L) | 9.206685| 9.212220| 9.377579| 9.232694| 9.270247| 10.51839|
-
-
-|   |expr                 |       min|       lq|      mean|   median|        uq|      max|
-|:--|:--------------------|---------:|--------:|---------:|--------:|---------:|--------:|
-|1  |colMads              | 1.0000000| 1.000000| 1.0000000| 1.000000| 1.0000000| 1.000000|
-|2  |colMads(mc.cores=2L) | 0.9998646| 1.000008| 0.9934161| 1.000313| 0.9880564| 1.004081|
+|2  |colMads(mc.cores=2L) | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colMads              | 1.878389| 1.888843| 1.828369| 1.844367| 1.674706| 1.777449|
 _Table: Benchmarking of rowMads() and rowMads(mc.cores=2L)() on double+1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                 |      min|       lq|     mean|   median|       uq|      max|
-|:--|:--------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|2  |rowMads(mc.cores=2L) | 9.210275| 9.214649| 9.376016| 9.234960| 9.291332| 10.27336|
-|1  |rowMads              | 9.209915| 9.214909| 9.435725| 9.250063| 9.489418| 10.64675|
+|   |expr                 |      min|       lq|      mean|    median|        uq|      max|
+|:--|:--------------------|--------:|--------:|---------:|---------:|---------:|--------:|
+|2  |rowMads(mc.cores=2L) | 4.900213| 4.994320|  6.509687|  5.714628|  7.708413| 11.02441|
+|1  |rowMads              | 9.182881| 9.391239| 11.587894| 10.027415| 12.936744| 20.53154|
 
 
-|   |expr                 |       min|       lq|     mean|   median|       uq|      max|
-|:--|:--------------------|---------:|--------:|--------:|--------:|--------:|--------:|
-|2  |rowMads(mc.cores=2L) | 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |rowMads              | 0.9999609| 1.000028| 1.006368| 1.001635| 1.021319| 1.036345|
+|   |expr                 |      min|       lq|   mean|   median|       uq|      max|
+|:--|:--------------------|--------:|--------:|------:|--------:|--------:|--------:|
+|2  |rowMads(mc.cores=2L) | 1.000000| 1.000000| 1.0000| 1.000000| 1.000000| 1.000000|
+|1  |rowMads              | 1.873976| 1.880384| 1.7801| 1.754692| 1.678263| 1.862371|
 _Figure: Benchmarking of colMads() and colMads(mc.cores=2L)() on double+1000x100 data  as well as rowMads() and rowMads(mc.cores=2L)() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colMads,double,1000x100,benchmark.png)
@@ -910,16 +910,16 @@ _Table: Benchmarking of colMads() and rowMads() on double+1000x100 data (origina
 
 
 
-|   |expr    |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colMads | 9.207932| 9.212148| 9.439729| 9.229808| 9.382305| 10.47565|
-|2  |rowMads | 9.209915| 9.214909| 9.435725| 9.250063| 9.489418| 10.64675|
+|   |expr    |      min|       lq|     mean|    median|       uq|      max|
+|:--|:-------|--------:|--------:|--------:|---------:|--------:|--------:|
+|1  |colMads | 9.185702| 9.358104| 10.45072|  9.458407| 10.10083| 19.96892|
+|2  |rowMads | 9.182881| 9.391239| 11.58789| 10.027415| 12.93674| 20.53154|
 
 
-|   |expr    |      min|     lq|      mean|   median|       uq|      max|
-|:--|:-------|--------:|------:|---------:|--------:|--------:|--------:|
-|1  |colMads | 1.000000| 1.0000| 1.0000000| 1.000000| 1.000000| 1.000000|
-|2  |rowMads | 1.000215| 1.0003| 0.9995758| 1.002195| 1.011416| 1.016334|
+|   |expr    |       min|       lq|     mean|   median|       uq|      max|
+|:--|:-------|---------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colMads | 1.0000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowMads | 0.9996929| 1.003541| 1.108813| 1.060159| 1.280761| 1.028175|
 _Figure: Benchmarking of colMads() and rowMads() on double+1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colMads_vs_rowMads,double,1000x100,benchmark.png)
@@ -933,7 +933,7 @@ _Figure: Benchmarking of colMads() and rowMads() on double+1000x100 data (origin
 ```r
 R version 3.2.1 RC (2015-06-10 r68509)
 Platform: x86_64-pc-linux-gnu (64-bit)
-Running under: Ubuntu 14.04.2 LTS
+Running under: Ubuntu 14.04.3 LTS
 
 locale:
  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
@@ -959,7 +959,7 @@ loaded via a namespace (and not attached):
 [17] mime_0.3.1       labeling_0.3     stringi_0.4-1    scales_0.2.4    
 [21] proto_0.3-10    
 ```
-Total processing time was 20.26 secs.
+Total processing time was 19.53 secs.
 
 
 ### Reproducibility
@@ -976,7 +976,7 @@ html <- matrixStats:::benchmark('colRowMads_parallel')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Dongcan Jiang. Last updated on 2015-07-27 23:44:00 (+0800 UTC). Powered by [RSP].
+Copyright Dongcan Jiang. Last updated on 2015-08-18 15:13:21 (+0800 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

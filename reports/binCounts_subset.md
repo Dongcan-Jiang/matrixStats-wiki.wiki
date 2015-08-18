@@ -40,8 +40,8 @@ This report benchmark the performance of binCounts() on subsetted computation.
 > x_S <- x[idxs]
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 600730 32.1    1168576 62.5  1168576  62.5
-Vcells 941630  7.2    4437780 33.9 46931553 358.1
+Ncells 600663 32.1    1168576 62.5  1168576  62.5
+Vcells 941105  7.2    4437944 33.9 46932326 358.1
 > stats <- microbenchmark(binCounts_x_S = binCounts(x_S, bx = bx), `binCounts(x,idxs)` = binCounts(x, 
 +     idxs = idxs, bx = bx), `binCounts(x[idxs])` = binCounts(x[idxs], bx = bx), unit = "ms")
 ```
@@ -52,16 +52,16 @@ _Table: Benchmarking of binCounts_x_S(), binCounts(x,idxs)() and binCounts(x[idx
 
 |   |expr               |      min|       lq|     mean|   median|       uq|       max|
 |:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |binCounts_x_S      | 3.528035| 3.541869| 3.760080| 3.554793| 3.691060|  5.024450|
-|2  |binCounts(x,idxs)  | 3.911005| 3.941516| 4.662470| 4.015495| 4.270353| 45.548638|
-|3  |binCounts(x[idxs]) | 3.908885| 3.957186| 4.313227| 4.028296| 4.729851|  5.563102|
+|1  |binCounts_x_S      | 3.530647| 3.567654| 3.805616| 3.632317| 3.722744|  5.168931|
+|2  |binCounts(x,idxs)  | 3.914891| 4.009574| 4.688290| 4.080540| 4.347375| 45.532484|
+|3  |binCounts(x[idxs]) | 3.907514| 4.020591| 4.372054| 4.099572| 4.935431|  5.737668|
 
 
-|   |expr               |     min|       lq|     mean|   median|       uq|      max|
-|:--|:------------------|-------:|--------:|--------:|--------:|--------:|--------:|
-|1  |binCounts_x_S      | 1.00000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |binCounts(x,idxs)  | 1.10855| 1.112835| 1.239992| 1.129600| 1.156945| 9.065398|
-|3  |binCounts(x[idxs]) | 1.10795| 1.117259| 1.147110| 1.133201| 1.281435| 1.107206|
+|   |expr               |      min|       lq|     mean|   median|       uq|      max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |binCounts_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |binCounts(x,idxs)  | 1.108831| 1.123868| 1.231940| 1.123399| 1.167788| 8.808878|
+|3  |binCounts(x[idxs]) | 1.106742| 1.126956| 1.148843| 1.128638| 1.325751| 1.110030|
 _Figure: Benchmarking of binCounts_x_S(), binCounts(x,idxs)() and binCounts(x[idxs])() on integer+unsorted data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/binCounts_x_S,integer,unsorted,benchmark.png)
 
@@ -76,8 +76,8 @@ _Figure: Benchmarking of binCounts_x_S(), binCounts(x,idxs)() and binCounts(x[id
 > x_S <- x[idxs]
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 599038 32.0    1168576 62.5  1168576  62.5
-Vcells 937061  7.2    3550224 27.1 46931553 358.1
+Ncells 599397 32.1    1168576 62.5  1168576  62.5
+Vcells 937828  7.2    3550355 27.1 46932326 358.1
 > stats <- microbenchmark(binCounts_x_S = binCounts(x_S, bx = bx), `binCounts(x,idxs)` = binCounts(x, 
 +     idxs = idxs, bx = bx), `binCounts(x[idxs])` = binCounts(x[idxs], bx = bx), unit = "ms")
 ```
@@ -88,16 +88,16 @@ _Table: Benchmarking of binCounts_x_S(), binCounts(x,idxs)() and binCounts(x[idx
 
 |   |expr               |      min|       lq|     mean|   median|       uq|       max|
 |:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |binCounts_x_S      | 1.382741| 1.393023| 1.548608| 1.401391| 1.481145|  2.714696|
-|2  |binCounts(x,idxs)  | 1.702235| 1.718309| 2.408052| 1.738857| 1.872289| 43.152313|
-|3  |binCounts(x[idxs]) | 1.698021| 1.712325| 1.986065| 1.744999| 1.866493|  3.060006|
+|1  |binCounts_x_S      | 1.383372| 1.394516| 1.550951| 1.416272| 1.455777|  2.754419|
+|3  |binCounts(x[idxs]) | 1.694645| 1.717757| 1.993323| 1.754288| 1.892626|  3.139216|
+|2  |binCounts(x,idxs)  | 1.693901| 1.718282| 2.402984| 1.754679| 1.896636| 43.109891|
 
 
-|   |expr               |      min|       lq|     mean|   median|       uq|      max|
-|:--|:------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |binCounts_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
-|2  |binCounts(x,idxs)  | 1.231059| 1.233510| 1.554978| 1.240808| 1.264083| 15.89582|
-|3  |binCounts(x[idxs]) | 1.228011| 1.229214| 1.282484| 1.245191| 1.260169|  1.12720|
+|   |expr               |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |binCounts_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|3  |binCounts(x[idxs]) | 1.225010| 1.231794| 1.285227| 1.238666| 1.300080|  1.139702|
+|2  |binCounts(x,idxs)  | 1.224473| 1.232171| 1.549362| 1.238942| 1.302834| 15.651174|
 _Figure: Benchmarking of binCounts_x_S(), binCounts(x,idxs)() and binCounts(x[idxs])() on integer+sorted data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/binCounts_x_S,integer,sorted,benchmark.png)
 
@@ -128,8 +128,8 @@ _Figure: Benchmarking of binCounts_x_S(), binCounts(x,idxs)() and binCounts(x[id
 > x_S <- x[idxs]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  599050 32.0    1168576 62.5  1168576  62.5
-Vcells 1022581  7.9    3550224 27.1 46931553 358.1
+Ncells  599409 32.1    1168576 62.5  1168576  62.5
+Vcells 1023348  7.9    3550355 27.1 46932326 358.1
 > stats <- microbenchmark(binCounts_x_S = binCounts(x_S, bx = bx), `binCounts(x,idxs)` = binCounts(x, 
 +     idxs = idxs, bx = bx), `binCounts(x[idxs])` = binCounts(x[idxs], bx = bx), unit = "ms")
 ```
@@ -140,16 +140,16 @@ _Table: Benchmarking of binCounts_x_S(), binCounts(x,idxs)() and binCounts(x[idx
 
 |   |expr               |      min|       lq|     mean|   median|       uq|       max|
 |:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |binCounts_x_S      | 5.319892| 5.344243| 5.983487| 5.360081| 5.516607| 46.889456|
-|3  |binCounts(x[idxs]) | 5.754601| 5.802479| 6.223033| 5.942451| 6.612725|  7.682878|
-|2  |binCounts(x,idxs)  | 5.766351| 5.806213| 6.130907| 5.963731| 6.234571|  7.596884|
+|1  |binCounts_x_S      | 5.329174| 5.373599| 6.051050| 5.476287| 5.643459| 46.535540|
+|2  |binCounts(x,idxs)  | 5.733558| 5.843065| 6.139901| 5.948359| 6.151631|  8.152750|
+|3  |binCounts(x[idxs]) | 5.707147| 5.846496| 6.202714| 5.987222| 6.351975|  7.311572|
 
 
-|   |expr               |      min|       lq|     mean|  median|       uq|       max|
-|:--|:------------------|--------:|--------:|--------:|-------:|--------:|---------:|
-|1  |binCounts_x_S      | 1.000000| 1.000000| 1.000000| 1.00000| 1.000000| 1.0000000|
-|3  |binCounts(x[idxs]) | 1.081714| 1.085744| 1.040034| 1.10865| 1.198694| 0.1638509|
-|2  |binCounts(x,idxs)  | 1.083923| 1.086443| 1.024638| 1.11262| 1.130146| 0.1620169|
+|   |expr               |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |binCounts_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|2  |binCounts(x,idxs)  | 1.075881| 1.087365| 1.014684| 1.086203| 1.090046| 0.1751941|
+|3  |binCounts(x[idxs]) | 1.070925| 1.088004| 1.025064| 1.093300| 1.125547| 0.1571180|
 _Figure: Benchmarking of binCounts_x_S(), binCounts(x,idxs)() and binCounts(x[idxs])() on double+unsorted data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/binCounts_x_S,double,unsorted,benchmark.png)
 
@@ -164,8 +164,8 @@ _Figure: Benchmarking of binCounts_x_S(), binCounts(x,idxs)() and binCounts(x[id
 > x_S <- x[idxs]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  599062 32.0    1168576 62.5  1168576  62.5
-Vcells 1022589  7.9    3550224 27.1 46931553 358.1
+Ncells  599421 32.1    1168576 62.5  1168576  62.5
+Vcells 1023356  7.9    3550355 27.1 46932326 358.1
 > stats <- microbenchmark(binCounts_x_S = binCounts(x_S, bx = bx), `binCounts(x,idxs)` = binCounts(x, 
 +     idxs = idxs, bx = bx), `binCounts(x[idxs])` = binCounts(x[idxs], bx = bx), unit = "ms")
 ```
@@ -176,16 +176,16 @@ _Table: Benchmarking of binCounts_x_S(), binCounts(x,idxs)() and binCounts(x[idx
 
 |   |expr               |      min|       lq|     mean|   median|       uq|       max|
 |:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |binCounts_x_S      | 1.721702| 1.734296| 2.378972| 1.778023| 1.890157| 43.238174|
-|2  |binCounts(x,idxs)  | 2.047993| 2.064621| 2.347209| 2.114218| 2.243110|  3.420587|
-|3  |binCounts(x[idxs]) | 2.044619| 2.062356| 2.341375| 2.120579| 2.238595|  3.409154|
+|1  |binCounts_x_S      | 1.719209| 1.738722| 1.902163| 1.775375| 1.826185|  2.954259|
+|2  |binCounts(x,idxs)  | 2.042698| 2.065260| 2.351811| 2.105475| 2.251448|  3.318481|
+|3  |binCounts(x[idxs]) | 2.034286| 2.059589| 2.775147| 2.119133| 2.266848| 43.446493|
 
 
-|   |expr               |      min|       lq|      mean|   median|       uq|       max|
-|:--|:------------------|--------:|--------:|---------:|--------:|--------:|---------:|
-|1  |binCounts_x_S      | 1.000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
-|2  |binCounts(x,idxs)  | 1.189517| 1.190466| 0.9866488| 1.189084| 1.186732| 0.0791103|
-|3  |binCounts(x[idxs]) | 1.187557| 1.189161| 0.9841963| 1.192661| 1.184343| 0.0788459|
+|   |expr               |      min|       lq|     mean|   median|       uq|       max|
+|:--|:------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |binCounts_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|2  |binCounts(x,idxs)  | 1.188162| 1.187804| 1.236388| 1.185933| 1.232870|  1.123287|
+|3  |binCounts(x[idxs]) | 1.183269| 1.184543| 1.458942| 1.193625| 1.241303| 14.706393|
 _Figure: Benchmarking of binCounts_x_S(), binCounts(x,idxs)() and binCounts(x[idxs])() on double+sorted data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/binCounts_x_S,double,sorted,benchmark.png)
 
@@ -199,7 +199,7 @@ _Figure: Benchmarking of binCounts_x_S(), binCounts(x,idxs)() and binCounts(x[id
 ```r
 R version 3.2.1 RC (2015-06-10 r68509)
 Platform: x86_64-pc-linux-gnu (64-bit)
-Running under: Ubuntu 14.04.2 LTS
+Running under: Ubuntu 14.04.3 LTS
 
 locale:
  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
@@ -242,7 +242,7 @@ html <- matrixStats:::benchmark('binCounts_subset')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Dongcan Jiang. Last updated on 2015-07-27 23:36:21 (+0800 UTC). Powered by [RSP].
+Copyright Dongcan Jiang. Last updated on 2015-08-18 15:05:41 (+0800 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

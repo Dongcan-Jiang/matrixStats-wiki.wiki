@@ -35,8 +35,8 @@ This report benchmark the performance of binMeans() on subsetted computation.
 > y_S <- y[idxs]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  600692 32.1    1168576 62.5  1168576  62.5
-Vcells 1186372  9.1    2840179 21.7 46931553 358.1
+Ncells  601054 32.1    1168576 62.5  1168576  62.5
+Vcells 1187144  9.1    2840284 21.7 46932326 358.1
 > stats <- microbenchmark(binMeans_x_y_S = binMeans(x = x_S, y = y_S, bx = bx, count = TRUE), `binMeans(x,y,idxs)` = binMeans(x = x, 
 +     y = y, idxs = idxs, bx = bx, count = TRUE), `binMeans(x[idxs],y[idxs])` = binMeans(x = x[idxs], 
 +     y = y[idxs], bx = bx, count = TRUE), unit = "ms")
@@ -48,16 +48,16 @@ _Table: Benchmarking of binMeans_x_y_S(), binMeans(x,y,idxs)() and binMeans(x[id
 
 |   |expr                      |      min|       lq|      mean|    median|        uq|      max|
 |:--|:-------------------------|--------:|--------:|---------:|---------:|---------:|--------:|
-|1  |binMeans_x_y_S            | 6.809249| 6.852949|  8.420798|  7.957791|  8.045143| 50.97202|
-|3  |binMeans(x[idxs],y[idxs]) | 8.059263| 9.192116| 12.129448|  9.285896|  9.946321| 51.73374|
-|2  |binMeans(x,y,idxs)        | 8.729654| 9.933092| 12.351235| 10.087048| 10.931009| 51.75444|
+|1  |binMeans_x_y_S            | 6.800241| 6.949202|  9.644159|  7.987702|  8.118536| 49.08642|
+|3  |binMeans(x[idxs],y[idxs]) | 8.120163| 9.196752| 11.186716|  9.299020|  9.427513| 49.96186|
+|2  |binMeans(x,y,idxs)        | 8.703195| 9.927155| 10.942842| 10.044746| 10.660378| 50.30292|
 
 
 |   |expr                      |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |binMeans_x_y_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |binMeans(x[idxs],y[idxs]) | 1.183576| 1.341337| 1.440416| 1.166894| 1.236314| 1.014944|
-|2  |binMeans(x,y,idxs)        | 1.282029| 1.449462| 1.466754| 1.267569| 1.358709| 1.015350|
+|3  |binMeans(x[idxs],y[idxs]) | 1.194099| 1.323426| 1.159947| 1.164167| 1.161233| 1.017835|
+|2  |binMeans(x,y,idxs)        | 1.279836| 1.428532| 1.134660| 1.257526| 1.313091| 1.024783|
 _Figure: Benchmarking of binMeans_x_y_S(), binMeans(x,y,idxs)() and binMeans(x[idxs],y[idxs])() on unsorted data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/binMeans_x_y_S,unsorted,benchmark.png)
 
@@ -72,8 +72,8 @@ _Figure: Benchmarking of binMeans_x_y_S(), binMeans(x,y,idxs)() and binMeans(x[i
 > y_S <- y[idxs]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  599570 32.1    1168576 62.5  1168576  62.5
-Vcells 1183626  9.1    2840179 21.7 46931553 358.1
+Ncells  599929 32.1    1168576 62.5  1168576  62.5
+Vcells 1184393  9.1    2840284 21.7 46932326 358.1
 > stats <- microbenchmark(binMeans_x_y_S = binMeans(x = x_S, y = y_S, bx = bx, count = TRUE), `binMeans(x,y,idxs)` = binMeans(x = x, 
 +     y = y, idxs = idxs, bx = bx, count = TRUE), `binMeans(x[idxs],y[idxs])` = binMeans(x = x[idxs], 
 +     y = y[idxs], bx = bx, count = TRUE), unit = "ms")
@@ -85,16 +85,16 @@ _Table: Benchmarking of binMeans_x_y_S(), binMeans(x,y,idxs)() and binMeans(x[id
 
 |   |expr                      |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |binMeans_x_y_S            | 3.062939| 3.094178| 4.988663| 4.162909| 4.213676| 44.68019|
-|3  |binMeans(x[idxs],y[idxs]) | 3.706634| 4.154415| 7.537693| 4.835733| 5.035608| 46.22361|
-|2  |binMeans(x,y,idxs)        | 4.547804| 5.666160| 7.105952| 5.700059| 6.348377| 47.77971|
+|1  |binMeans_x_y_S            | 3.069994| 3.165712| 5.004866| 4.158503| 4.248493| 43.90461|
+|3  |binMeans(x[idxs],y[idxs]) | 3.705230| 4.063427| 7.048869| 4.837361| 4.992153| 45.91701|
+|2  |binMeans(x,y,idxs)        | 4.554462| 5.648632| 8.353221| 5.810004| 6.638323| 46.44337|
 
 
 |   |expr                      |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |binMeans_x_y_S            | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |binMeans(x[idxs],y[idxs]) | 1.210156| 1.342656| 1.510965| 1.161624| 1.195063| 1.034544|
-|2  |binMeans(x,y,idxs)        | 1.484784| 1.831233| 1.424420| 1.369249| 1.506613| 1.069371|
+|3  |binMeans(x[idxs],y[idxs]) | 1.206918| 1.283574| 1.408403| 1.163246| 1.175041| 1.045835|
+|2  |binMeans(x,y,idxs)        | 1.483541| 1.784317| 1.669020| 1.397139| 1.562513| 1.057824|
 _Figure: Benchmarking of binMeans_x_y_S(), binMeans(x,y,idxs)() and binMeans(x[idxs],y[idxs])() on sorted data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/binMeans_x_y_S,sorted,benchmark.png)
 
@@ -105,7 +105,7 @@ _Figure: Benchmarking of binMeans_x_y_S(), binMeans(x,y,idxs)() and binMeans(x[i
 ```r
 R version 3.2.1 RC (2015-06-10 r68509)
 Platform: x86_64-pc-linux-gnu (64-bit)
-Running under: Ubuntu 14.04.2 LTS
+Running under: Ubuntu 14.04.3 LTS
 
 locale:
  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
@@ -131,7 +131,7 @@ loaded via a namespace (and not attached):
 [17] mime_0.3.1       labeling_0.3     stringi_0.4-1    scales_0.2.4    
 [21] proto_0.3-10    
 ```
-Total processing time was 5.8 secs.
+Total processing time was 5.74 secs.
 
 
 ### Reproducibility
@@ -148,7 +148,7 @@ html <- matrixStats:::benchmark('binMeans')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Dongcan Jiang. Last updated on 2015-07-27 23:37:38 (+0800 UTC). Powered by [RSP].
+Copyright Dongcan Jiang. Last updated on 2015-08-18 15:06:58 (+0800 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

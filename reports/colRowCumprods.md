@@ -65,15 +65,15 @@ This report benchmark the performance of colCumprods() and rowCumprods() against
 > X <- data[["10x10"]]
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 612082 32.7    1168576 62.5  1168576  62.5
-Vcells 944297  7.3    2840179 21.7 46931553 358.1
+Ncells 611996 32.7    1168576 62.5  1168576  62.5
+Vcells 944170  7.3    2790672 21.3 46932326 358.1
 > colStats <- microbenchmark(colCumprods = colCumprods(X), `apply+cumprod` = apply(X, MARGIN = 2L, 
 +     FUN = cumprod), unit = "ms")
 > X <- t(X)
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 610987 32.7    1168576 62.5  1168576  62.5
-Vcells 941411  7.2    2840179 21.7 46931553 358.1
+Ncells 610923 32.7    1168576 62.5  1168576  62.5
+Vcells 941322  7.2    2790672 21.3 46932326 358.1
 > rowStats <- microbenchmark(rowCumprods = rowCumprods(X), `apply+cumprod` = apply(X, MARGIN = 1L, 
 +     FUN = cumprod), unit = "ms")
 ```
@@ -82,30 +82,30 @@ _Table: Benchmarking of colCumprods() and apply+cumprod() on integer+10x10 data.
 
 
 
-|   |expr          |      min|        lq|      mean|    median|       uq|      max|
-|:--|:-------------|--------:|---------:|---------:|---------:|--------:|--------:|
-|1  |colCumprods   | 0.002758| 0.0033020| 0.0048695| 0.0043425| 0.005118| 0.071427|
-|2  |apply+cumprod | 0.036212| 0.0380045| 0.0395216| 0.0389380| 0.039703| 0.091449|
+|   |expr          |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colCumprods   | 0.002917| 0.0034715| 0.0050903| 0.0044370| 0.0051165| 0.075639|
+|2  |apply+cumprod | 0.036214| 0.0378590| 0.0395336| 0.0385425| 0.0396495| 0.088082|
 
 
-|   |expr          |     min|       lq|     mean|   median|       uq|      max|
-|:--|:-------------|-------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colCumprods   |  1.0000|  1.00000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |apply+cumprod | 13.1298| 11.50954| 8.116162| 8.966724| 7.757523| 1.280314|
+|   |expr          |      min|       lq|     mean|   median|      uq|      max|
+|:--|:-------------|--------:|--------:|--------:|--------:|-------:|--------:|
+|1  |colCumprods   |  1.00000|  1.00000| 1.000000| 1.000000| 1.00000| 1.000000|
+|2  |apply+cumprod | 12.41481| 10.90566| 7.766408| 8.686613| 7.74934| 1.164505|
 _Table: Benchmarking of rowCumprods() and apply+cumprod() on integer+10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr          |      min|        lq|      mean|    median|       uq|      max|
-|:--|:-------------|--------:|---------:|---------:|---------:|--------:|--------:|
-|1  |rowCumprods   | 0.002878| 0.0033415| 0.0049612| 0.0041610| 0.005356| 0.065756|
-|2  |apply+cumprod | 0.036402| 0.0379420| 0.0396305| 0.0390425| 0.039976| 0.088775|
+|   |expr          |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowCumprods   | 0.002945| 0.0035620| 0.0050443| 0.0044405| 0.0052565| 0.063524|
+|2  |apply+cumprod | 0.035992| 0.0375625| 0.0395168| 0.0385475| 0.0397490| 0.090913|
 
 
-|   |expr          |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowCumprods   |  1.00000|  1.00000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |apply+cumprod | 12.64837| 11.35478| 7.988084| 9.382961| 7.463779| 1.350067|
+|   |expr          |      min|       lq|     mean|   median|       uq|     max|
+|:--|:-------------|--------:|--------:|--------:|--------:|--------:|-------:|
+|1  |rowCumprods   |  1.00000|  1.00000| 1.000000| 1.000000| 1.000000| 1.00000|
+|2  |apply+cumprod | 12.22139| 10.54534| 7.834015| 8.680892| 7.561876| 1.43116|
 _Figure: Benchmarking of colCumprods() and apply+cumprod() on integer+10x10 data  as well as rowCumprods() and apply+cumprod() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colCumprods,integer,10x10,benchmark.png)
@@ -114,16 +114,16 @@ _Table: Benchmarking of colCumprods() and rowCumprods() on integer+10x10 data (o
 
 
 
-|   |expr        |   min|     lq|   mean| median|    uq|    max|
-|:--|:-----------|-----:|------:|------:|------:|-----:|------:|
-|2  |rowCumprods | 2.878| 3.3415| 4.9612| 4.1610| 5.356| 65.756|
-|1  |colCumprods | 2.758| 3.3020| 4.8695| 4.3425| 5.118| 71.427|
+|   |expr        |   min|     lq|    mean| median|     uq|    max|
+|:--|:-----------|-----:|------:|-------:|------:|------:|------:|
+|1  |colCumprods | 2.917| 3.4715| 5.09033| 4.4370| 5.1165| 75.639|
+|2  |rowCumprods | 2.945| 3.5620| 5.04426| 4.4405| 5.2565| 63.524|
 
 
-|   |expr        |       min|       lq|      mean|   median|        uq|      max|
-|:--|:-----------|---------:|--------:|---------:|--------:|---------:|--------:|
-|2  |rowCumprods | 1.0000000| 1.000000| 1.0000000| 1.000000| 1.0000000| 1.000000|
-|1  |colCumprods | 0.9583044| 0.988179| 0.9815166| 1.043619| 0.9555639| 1.086243|
+|   |expr        |      min|       lq|      mean|   median|       uq|       max|
+|:--|:-----------|--------:|--------:|---------:|--------:|--------:|---------:|
+|1  |colCumprods | 1.000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
+|2  |rowCumprods | 1.009599| 1.026069| 0.9909495| 1.000789| 1.027362| 0.8398313|
 _Figure: Benchmarking of colCumprods() and rowCumprods() on integer+10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colCumprods_vs_rowCumprods,integer,10x10,benchmark.png)
@@ -134,15 +134,15 @@ _Figure: Benchmarking of colCumprods() and rowCumprods() on integer+10x10 data (
 > X <- data[["100x100"]]
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 611081 32.7    1168576 62.5  1168576  62.5
-Vcells 942495  7.2    2840179 21.7 46931553 358.1
+Ncells 611018 32.7    1168576 62.5  1168576  62.5
+Vcells 942409  7.2    2790672 21.3 46932326 358.1
 > colStats <- microbenchmark(colCumprods = colCumprods(X), `apply+cumprod` = apply(X, MARGIN = 2L, 
 +     FUN = cumprod), unit = "ms")
 > X <- t(X)
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 611075 32.7    1168576 62.5  1168576  62.5
-Vcells 947538  7.3    2840179 21.7 46931553 358.1
+Ncells 611012 32.7    1168576 62.5  1168576  62.5
+Vcells 947452  7.3    2790672 21.3 46932326 358.1
 > rowStats <- microbenchmark(rowCumprods = rowCumprods(X), `apply+cumprod` = apply(X, MARGIN = 1L, 
 +     FUN = cumprod), unit = "ms")
 ```
@@ -151,30 +151,30 @@ _Table: Benchmarking of colCumprods() and apply+cumprod() on integer+100x100 dat
 
 
 
-|   |expr          |      min|        lq|      mean|    median|       uq|       max|
-|:--|:-------------|--------:|---------:|---------:|---------:|--------:|---------:|
-|1  |colCumprods   | 0.025914| 0.0266875| 0.0290371| 0.0284625| 0.029312|  0.046459|
-|2  |apply+cumprod | 0.353181| 0.3589695| 0.8463016| 0.3635150| 0.373023| 43.747668|
+|   |expr          |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colCumprods   | 0.026681| 0.0273930| 0.0520887| 0.0291405| 0.0300055| 2.235949|
+|2  |apply+cumprod | 0.351296| 0.3600225| 0.4143503| 0.3662360| 0.3761320| 2.548967|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colCumprods   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|   1.0000|
-|2  |apply+cumprod | 13.62897| 13.45085| 29.14551| 12.77172| 12.72595| 941.6403|
+|1  |colCumprods   |  1.00000|  1.00000| 1.000000|  1.00000|  1.00000| 1.000000|
+|2  |apply+cumprod | 13.16652| 13.14287| 7.954706| 12.56794| 12.53544| 1.139993|
 _Table: Benchmarking of rowCumprods() and apply+cumprod() on integer+100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr          |      min|        lq|      mean|    median|        uq|      max|
-|:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowCumprods   | 0.034495| 0.0364545| 0.0609270| 0.0378095| 0.0395710| 2.257338|
-|2  |apply+cumprod | 0.365350| 0.3691240| 0.4278986| 0.3776350| 0.3912355| 2.674814|
+|   |expr          |      min|       lq|      mean|    median|        uq|      max|
+|:--|:-------------|--------:|--------:|---------:|---------:|---------:|--------:|
+|1  |rowCumprods   | 0.033755| 0.034258| 0.0366990| 0.0359245| 0.0374530| 0.053088|
+|2  |apply+cumprod | 0.352841| 0.357319| 0.4340724| 0.3654660| 0.3739545| 2.616052|
 
 
-|   |expr          |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowCumprods   |  1.00000|  1.00000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |apply+cumprod | 10.59139| 10.12561| 7.023139| 9.987834| 9.886925| 1.184942|
+|   |expr          |    min|       lq|    mean|   median|       uq|      max|
+|:--|:-------------|------:|--------:|-------:|--------:|--------:|--------:|
+|1  |rowCumprods   |  1.000|  1.00000|  1.0000|  1.00000| 1.000000|  1.00000|
+|2  |apply+cumprod | 10.453| 10.43024| 11.8279| 10.17317| 9.984634| 49.27765|
 _Figure: Benchmarking of colCumprods() and apply+cumprod() on integer+100x100 data  as well as rowCumprods() and apply+cumprod() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colCumprods,integer,100x100,benchmark.png)
@@ -183,16 +183,16 @@ _Table: Benchmarking of colCumprods() and rowCumprods() on integer+100x100 data 
 
 
 
-|   |expr        |    min|      lq|     mean|  median|     uq|      max|
-|:--|:-----------|------:|-------:|--------:|-------:|------:|--------:|
-|1  |colCumprods | 25.914| 26.6875| 29.03712| 28.4625| 29.312|   46.459|
-|2  |rowCumprods | 34.495| 36.4545| 60.92697| 37.8095| 39.571| 2257.338|
+|   |expr        |    min|     lq|     mean|  median|      uq|      max|
+|:--|:-----------|------:|------:|--------:|-------:|-------:|--------:|
+|1  |colCumprods | 26.681| 27.393| 52.08870| 29.1405| 30.0055| 2235.949|
+|2  |rowCumprods | 33.755| 34.258| 36.69904| 35.9245| 37.4530|   53.088|
 
 
-|   |expr        |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-----------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colCumprods | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
-|2  |rowCumprods | 1.331134| 1.365977| 2.098244| 1.328397| 1.349993| 48.58774|
+|   |expr        |      min|       lq|     mean|   median|       uq|       max|
+|:--|:-----------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |colCumprods | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|2  |rowCumprods | 1.265132| 1.250611| 0.704549| 1.232803| 1.248204| 0.0237429|
 _Figure: Benchmarking of colCumprods() and rowCumprods() on integer+100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colCumprods_vs_rowCumprods,integer,100x100,benchmark.png)
@@ -203,15 +203,15 @@ _Figure: Benchmarking of colCumprods() and rowCumprods() on integer+100x100 data
 > X <- data[["1000x10"]]
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 611116 32.7    1168576 62.5  1168576  62.5
-Vcells 942728  7.2    2840179 21.7 46931553 358.1
+Ncells 611053 32.7    1168576 62.5  1168576  62.5
+Vcells 942641  7.2    2790672 21.3 46932326 358.1
 > colStats <- microbenchmark(colCumprods = colCumprods(X), `apply+cumprod` = apply(X, MARGIN = 2L, 
 +     FUN = cumprod), unit = "ms")
 > X <- t(X)
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 611110 32.7    1168576 62.5  1168576  62.5
-Vcells 947771  7.3    2840179 21.7 46931553 358.1
+Ncells 611047 32.7    1168576 62.5  1168576  62.5
+Vcells 947684  7.3    2790672 21.3 46932326 358.1
 > rowStats <- microbenchmark(rowCumprods = rowCumprods(X), `apply+cumprod` = apply(X, MARGIN = 1L, 
 +     FUN = cumprod), unit = "ms")
 ```
@@ -220,30 +220,30 @@ _Table: Benchmarking of colCumprods() and apply+cumprod() on integer+1000x10 dat
 
 
 
-|   |expr          |      min|        lq|      mean|   median|        uq|      max|
-|:--|:-------------|--------:|---------:|---------:|--------:|---------:|--------:|
-|1  |colCumprods   | 0.025369| 0.0259910| 0.0409964| 0.027906| 0.0282420| 1.335943|
-|2  |apply+cumprod | 0.261013| 0.2645505| 0.2944084| 0.266920| 0.2691315| 1.615542|
+|   |expr          |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colCumprods   | 0.026163| 0.0269680| 0.0413512| 0.0286065| 0.0292205| 1.286438|
+|2  |apply+cumprod | 0.259461| 0.2625225| 0.2953733| 0.2642190| 0.2717155| 1.525027|
 
 
-|   |expr          |      min|       lq|     mean|   median|       uq|     max|
-|:--|:-------------|--------:|--------:|--------:|--------:|--------:|-------:|
-|1  |colCumprods   |  1.00000|  1.00000| 1.000000| 1.000000| 1.000000| 1.00000|
-|2  |apply+cumprod | 10.28866| 10.17854| 7.181319| 9.564968| 9.529477| 1.20929|
+|   |expr          |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colCumprods   | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |apply+cumprod | 9.917097| 9.734593| 7.143036| 9.236327| 9.298797| 1.185465|
 _Table: Benchmarking of rowCumprods() and apply+cumprod() on integer+1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr          |      min|        lq|      mean|    median|        uq|      max|
-|:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowCumprods   | 0.036084| 0.0368795| 0.0388423| 0.0387825| 0.0393120| 0.057851|
-|2  |apply+cumprod | 0.275945| 0.2802535| 0.3282724| 0.2828260| 0.2899375| 1.794407|
+|   |expr          |      min|        lq|      mean|   median|        uq|      max|
+|:--|:-------------|--------:|---------:|---------:|--------:|---------:|--------:|
+|1  |rowCumprods   | 0.034096| 0.0346625| 0.0497285| 0.036518| 0.0368565| 1.320907|
+|2  |apply+cumprod | 0.258842| 0.2622075| 0.2914865| 0.264139| 0.2688140| 1.527170|
 
 
-|   |expr          |      min|       lq|    mean|   median|       uq|      max|
-|:--|:-------------|--------:|--------:|-------:|--------:|--------:|--------:|
-|1  |rowCumprods   | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000|  1.00000|
-|2  |apply+cumprod | 7.647295| 7.599168| 8.45141| 7.292619| 7.375292| 31.01774|
+|   |expr          |      min|       lq|     mean|   median|      uq|      max|
+|:--|:-------------|--------:|--------:|--------:|--------:|-------:|--------:|
+|1  |rowCumprods   | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.000000|
+|2  |apply+cumprod | 7.591565| 7.564587| 5.861559| 7.233118| 7.29353| 1.156153|
 _Figure: Benchmarking of colCumprods() and apply+cumprod() on integer+1000x10 data  as well as rowCumprods() and apply+cumprod() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colCumprods,integer,1000x10,benchmark.png)
@@ -252,16 +252,16 @@ _Table: Benchmarking of colCumprods() and rowCumprods() on integer+1000x10 data 
 
 
 
-|   |expr        |    min|      lq|     mean|  median|     uq|      max|
-|:--|:-----------|------:|-------:|--------:|-------:|------:|--------:|
-|1  |colCumprods | 25.369| 25.9910| 40.99642| 27.9060| 28.242| 1335.943|
-|2  |rowCumprods | 36.084| 36.8795| 38.84233| 38.7825| 39.312|   57.851|
+|   |expr        |    min|      lq|     mean|  median|      uq|      max|
+|:--|:-----------|------:|-------:|--------:|-------:|-------:|--------:|
+|1  |colCumprods | 26.163| 26.9680| 41.35123| 28.6065| 29.2205| 1286.438|
+|2  |rowCumprods | 34.096| 34.6625| 49.72849| 36.5180| 36.8565| 1320.907|
 
 
-|   |expr        |      min|       lq|      mean|   median|       uq|       max|
-|:--|:-----------|--------:|--------:|---------:|--------:|--------:|---------:|
-|1  |colCumprods | 1.000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
-|2  |rowCumprods | 1.422366| 1.418934| 0.9474566| 1.389755| 1.391969| 0.0433035|
+|   |expr        |      min|      lq|     mean|   median|       uq|      max|
+|:--|:-----------|--------:|-------:|--------:|--------:|--------:|--------:|
+|1  |colCumprods | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |rowCumprods | 1.303214| 1.28532| 1.202588| 1.276563| 1.261323| 1.026794|
 _Figure: Benchmarking of colCumprods() and rowCumprods() on integer+1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colCumprods_vs_rowCumprods,integer,1000x10,benchmark.png)
@@ -272,15 +272,15 @@ _Figure: Benchmarking of colCumprods() and rowCumprods() on integer+1000x10 data
 > X <- data[["10x1000"]]
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 611154 32.7    1168576 62.5  1168576  62.5
-Vcells 943313  7.2    2840179 21.7 46931553 358.1
+Ncells 611091 32.7    1168576 62.5  1168576  62.5
+Vcells 943227  7.2    2790672 21.3 46932326 358.1
 > colStats <- microbenchmark(colCumprods = colCumprods(X), `apply+cumprod` = apply(X, MARGIN = 2L, 
 +     FUN = cumprod), unit = "ms")
 > X <- t(X)
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 611148 32.7    1168576 62.5  1168576  62.5
-Vcells 948356  7.3    2840179 21.7 46931553 358.1
+Ncells 611085 32.7    1168576 62.5  1168576  62.5
+Vcells 948270  7.3    2790672 21.3 46932326 358.1
 > rowStats <- microbenchmark(rowCumprods = rowCumprods(X), `apply+cumprod` = apply(X, MARGIN = 1L, 
 +     FUN = cumprod), unit = "ms")
 ```
@@ -289,30 +289,30 @@ _Table: Benchmarking of colCumprods() and apply+cumprod() on integer+10x1000 dat
 
 
 
-|   |expr          |      min|        lq|      mean|   median|       uq|      max|
-|:--|:-------------|--------:|---------:|---------:|--------:|--------:|--------:|
-|1  |colCumprods   | 0.026351| 0.0268295| 0.0295983| 0.028877| 0.030230| 0.044523|
-|2  |apply+cumprod | 1.153611| 1.1783650| 1.2543541| 1.187107| 1.198237| 4.102037|
+|   |expr          |      min|       lq|      mean|    median|        uq|      max|
+|:--|:-------------|--------:|--------:|---------:|---------:|---------:|--------:|
+|1  |colCumprods   | 0.027578| 0.028261| 0.0422336| 0.0302565| 0.0317785| 1.146247|
+|2  |apply+cumprod | 1.140884| 1.177034| 1.2356114| 1.1922060| 1.2173845| 2.351560|
 
 
-|   |expr          |      min|      lq|     mean|  median|       uq|      max|
-|:--|:-------------|--------:|-------:|--------:|-------:|--------:|--------:|
-|1  |colCumprods   |  1.00000|  1.0000|  1.00000|  1.0000|  1.00000|  1.00000|
-|2  |apply+cumprod | 43.77864| 43.9205| 42.37926| 41.1091| 39.63735| 92.13299|
+|   |expr          |      min|      lq|     mean|  median|       uq|     max|
+|:--|:-------------|--------:|-------:|--------:|-------:|--------:|-------:|
+|1  |colCumprods   |  1.00000|  1.0000|  1.00000|  1.0000|  1.00000| 1.00000|
+|2  |apply+cumprod | 41.36935| 41.6487| 29.25661| 39.4033| 38.30843| 2.05153|
 _Table: Benchmarking of rowCumprods() and apply+cumprod() on integer+10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr          |      min|        lq|      mean|    median|        uq|      max|
-|:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowCumprods   | 0.032289| 0.0328635| 0.0357061| 0.0347005| 0.0368725| 0.050301|
-|2  |apply+cumprod | 1.156816| 1.1845535| 1.2453338| 1.1914975| 1.2075935| 2.476812|
+|   |expr          |      min|        lq|      mean|    median|       uq|      max|
+|:--|:-------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|1  |rowCumprods   | 0.031731| 0.0326585| 0.0358714| 0.0346845| 0.037048| 0.050756|
+|2  |apply+cumprod | 1.151711| 1.1782060| 1.2603124| 1.2014890| 1.237787| 2.476092|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |rowCumprods   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
-|2  |apply+cumprod | 35.82694| 36.04465| 34.87735| 34.33661| 32.75052| 49.23982|
+|2  |apply+cumprod | 36.29608| 36.07655| 35.13415| 34.64052| 33.41036| 48.78422|
 _Figure: Benchmarking of colCumprods() and apply+cumprod() on integer+10x1000 data  as well as rowCumprods() and apply+cumprod() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colCumprods,integer,10x1000,benchmark.png)
@@ -321,16 +321,16 @@ _Table: Benchmarking of colCumprods() and rowCumprods() on integer+10x1000 data 
 
 
 
-|   |expr        |    min|      lq|     mean|  median|      uq|    max|
-|:--|:-----------|------:|-------:|--------:|-------:|-------:|------:|
-|1  |colCumprods | 26.351| 26.8295| 29.59830| 28.8770| 30.2300| 44.523|
-|2  |rowCumprods | 32.289| 32.8635| 35.70609| 34.7005| 36.8725| 50.301|
+|   |expr        |    min|      lq|     mean|  median|      uq|      max|
+|:--|:-----------|------:|-------:|--------:|-------:|-------:|--------:|
+|1  |colCumprods | 27.578| 28.2610| 42.23358| 30.2565| 31.7785| 1146.247|
+|2  |rowCumprods | 31.731| 32.6585| 35.87143| 34.6845| 37.0480|   50.756|
 
 
-|   |expr        |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-----------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colCumprods | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowCumprods | 1.225343| 1.224902| 1.206356| 1.201666| 1.219732| 1.129776|
+|   |expr        |      min|       lq|     mean|   median|      uq|       max|
+|:--|:-----------|--------:|--------:|--------:|--------:|-------:|---------:|
+|1  |colCumprods | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.0000000|
+|2  |rowCumprods | 1.150591| 1.155603| 0.849358| 1.146349| 1.16582| 0.0442802|
 _Figure: Benchmarking of colCumprods() and rowCumprods() on integer+10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colCumprods_vs_rowCumprods,integer,10x1000,benchmark.png)
@@ -341,15 +341,15 @@ _Figure: Benchmarking of colCumprods() and rowCumprods() on integer+10x1000 data
 > X <- data[["100x1000"]]
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 611189 32.7    1168576 62.5  1168576  62.5
-Vcells 943706  7.2    2840179 21.7 46931553 358.1
+Ncells 611126 32.7    1168576 62.5  1168576  62.5
+Vcells 943619  7.2    2790672 21.3 46932326 358.1
 > colStats <- microbenchmark(colCumprods = colCumprods(X), `apply+cumprod` = apply(X, MARGIN = 2L, 
 +     FUN = cumprod), unit = "ms")
 > X <- t(X)
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 611183 32.7    1168576 62.5  1168576  62.5
-Vcells 993749  7.6    2840179 21.7 46931553 358.1
+Ncells 611120 32.7    1168576 62.5  1168576  62.5
+Vcells 993662  7.6    2790672 21.3 46932326 358.1
 > rowStats <- microbenchmark(rowCumprods = rowCumprods(X), `apply+cumprod` = apply(X, MARGIN = 1L, 
 +     FUN = cumprod), unit = "ms")
 ```
@@ -358,30 +358,30 @@ _Table: Benchmarking of colCumprods() and apply+cumprod() on integer+100x1000 da
 
 
 
-|   |expr          |      min|       lq|      mean|   median|        uq|       max|
-|:--|:-------------|--------:|--------:|---------:|--------:|---------:|---------:|
-|1  |colCumprods   | 0.232963| 0.235154| 0.3224668| 0.245854| 0.2526905|  2.361057|
-|2  |apply+cumprod | 3.322847| 3.430728| 4.7278321| 3.534249| 5.3673000| 46.662642|
+|   |expr          |      min|       lq|      mean|    median|       uq|       max|
+|:--|:-------------|--------:|--------:|---------:|---------:|--------:|---------:|
+|1  |colCumprods   | 0.239948| 0.243135| 0.3801948| 0.2546785| 0.263964|  2.272118|
+|2  |apply+cumprod | 3.317391| 3.460707| 4.7405500| 3.5687590| 5.391057| 45.462320|
 
 
 |   |expr          |      min|       lq|     mean|  median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|-------:|--------:|--------:|
 |1  |colCumprods   |  1.00000|  1.00000|  1.00000|  1.0000|  1.00000|  1.00000|
-|2  |apply+cumprod | 14.26341| 14.58928| 14.66145| 14.3754| 21.24061| 19.76345|
+|2  |apply+cumprod | 13.82546| 14.23368| 12.46874| 14.0128| 20.42345| 20.00878|
 _Table: Benchmarking of rowCumprods() and apply+cumprod() on integer+100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr          |      min|        lq|     mean|    median|       uq|       max|
-|:--|:-------------|--------:|---------:|--------:|---------:|--------:|---------:|
-|1  |rowCumprods   | 0.310315| 0.3217125| 0.407901| 0.3291465| 0.339379|  2.487766|
-|2  |apply+cumprod | 3.341972| 3.5484290| 4.879318| 3.7166645| 5.483336| 48.706582|
+|   |expr          |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowCumprods   | 0.306570| 0.3101465| 0.7758788| 0.3218715| 0.3276845| 43.38916|
+|2  |apply+cumprod | 3.368203| 3.5526585| 4.8749630| 4.0131005| 5.4319430| 45.00163|
 
 
-|   |expr          |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowCumprods   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
-|2  |apply+cumprod | 10.76961| 11.02981| 11.96202| 11.29182| 16.15697| 19.57844|
+|   |expr          |      min|       lq|    mean|   median|       uq|      max|
+|:--|:-------------|--------:|--------:|-------:|--------:|--------:|--------:|
+|1  |rowCumprods   |  1.00000|  1.00000| 1.00000|  1.00000|  1.00000| 1.000000|
+|2  |apply+cumprod | 10.98673| 11.45478| 6.28315| 12.46802| 16.57675| 1.037163|
 _Figure: Benchmarking of colCumprods() and apply+cumprod() on integer+100x1000 data  as well as rowCumprods() and apply+cumprod() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colCumprods,integer,100x1000,benchmark.png)
@@ -390,16 +390,16 @@ _Table: Benchmarking of colCumprods() and rowCumprods() on integer+100x1000 data
 
 
 
-|   |expr        |     min|       lq|     mean|   median|       uq|      max|
-|:--|:-----------|-------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colCumprods | 232.963| 235.1540| 322.4668| 245.8540| 252.6905| 2361.057|
-|2  |rowCumprods | 310.315| 321.7125| 407.9010| 329.1465| 339.3790| 2487.766|
+|   |expr        |     min|       lq|     mean|   median|       uq|       max|
+|:--|:-----------|-------:|--------:|--------:|--------:|--------:|---------:|
+|1  |colCumprods | 239.948| 243.1350| 380.1947| 254.6785| 263.9640|  2272.118|
+|2  |rowCumprods | 306.570| 310.1465| 775.8788| 321.8715| 327.6845| 43389.161|
 
 
-|   |expr        |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-----------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colCumprods | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowCumprods | 1.332036| 1.368093| 1.264939| 1.338788| 1.343062| 1.053666|
+|   |expr        |      min|       lq|    mean|   median|       uq|      max|
+|:--|:-----------|--------:|--------:|-------:|--------:|--------:|--------:|
+|1  |colCumprods | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000|  1.00000|
+|2  |rowCumprods | 1.277652| 1.275614| 2.04074| 1.263835| 1.241398| 19.09635|
 _Figure: Benchmarking of colCumprods() and rowCumprods() on integer+100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colCumprods_vs_rowCumprods,integer,100x1000,benchmark.png)
@@ -410,15 +410,15 @@ _Figure: Benchmarking of colCumprods() and rowCumprods() on integer+100x1000 dat
 > X <- data[["1000x100"]]
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 611225 32.7    1168576 62.5  1168576  62.5
-Vcells 944175  7.3    2840179 21.7 46931553 358.1
+Ncells 611164 32.7    1168576 62.5  1168576  62.5
+Vcells 944091  7.3    2790672 21.3 46932326 358.1
 > colStats <- microbenchmark(colCumprods = colCumprods(X), `apply+cumprod` = apply(X, MARGIN = 2L, 
 +     FUN = cumprod), unit = "ms")
 > X <- t(X)
 > gc()
          used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells 611219 32.7    1168576 62.5  1168576  62.5
-Vcells 994218  7.6    2840179 21.7 46931553 358.1
+Ncells 611158 32.7    1168576 62.5  1168576  62.5
+Vcells 994134  7.6    2790672 21.3 46932326 358.1
 > rowStats <- microbenchmark(rowCumprods = rowCumprods(X), `apply+cumprod` = apply(X, MARGIN = 1L, 
 +     FUN = cumprod), unit = "ms")
 ```
@@ -427,30 +427,30 @@ _Table: Benchmarking of colCumprods() and apply+cumprod() on integer+1000x100 da
 
 
 
-|   |expr          |      min|       lq|      mean|    median|       uq|       max|
-|:--|:-------------|--------:|--------:|---------:|---------:|--------:|---------:|
-|1  |colCumprods   | 0.228022| 0.234671| 0.2730772| 0.2450475| 0.259265|  1.567857|
-|2  |apply+cumprod | 2.390012| 2.427303| 3.9776808| 2.7018990| 3.827351| 46.470599|
-
-
-|   |expr          |     min|       lq|     mean|   median|       uq|      max|
-|:--|:-------------|-------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colCumprods   |  1.0000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
-|2  |apply+cumprod | 10.4815| 10.34343| 14.56614| 11.02602| 14.76231| 29.63956|
-_Table: Benchmarking of rowCumprods() and apply+cumprod() on integer+1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
-
-
-
-|   |expr          |      min|       lq|      mean|   median|        uq|       max|
-|:--|:-------------|--------:|--------:|---------:|--------:|---------:|---------:|
-|1  |rowCumprods   | 0.315511| 0.319359| 0.3821784| 0.323538| 0.3354165|  1.711542|
-|2  |apply+cumprod | 2.401137| 2.424923| 3.4907308| 2.634638| 3.7686560| 46.481856|
+|   |expr          |      min|        lq|      mean|    median|        uq|       max|
+|:--|:-------------|--------:|---------:|---------:|---------:|---------:|---------:|
+|1  |colCumprods   | 0.235220| 0.2363895| 0.3423871| 0.2434375| 0.2521075|  1.579923|
+|2  |apply+cumprod | 2.365622| 2.4032455| 3.3347367| 2.4712265| 3.5929780| 43.526015|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowCumprods   | 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|  1.00000|
-|2  |apply+cumprod | 7.610311| 7.593096| 9.133774| 8.143212| 11.23575| 27.15788|
+|1  |colCumprods   |  1.00000|  1.00000| 1.000000|  1.00000|  1.00000|  1.00000|
+|2  |apply+cumprod | 10.05706| 10.16646| 9.739669| 10.15138| 14.25177| 27.54945|
+_Table: Benchmarking of rowCumprods() and apply+cumprod() on integer+1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
+
+
+
+|   |expr          |      min|       lq|      mean|    median|        uq|       max|
+|:--|:-------------|--------:|--------:|---------:|---------:|---------:|---------:|
+|1  |rowCumprods   | 0.312010| 0.321597| 0.4058554| 0.3278975| 0.3387125|  1.668927|
+|2  |apply+cumprod | 2.386914| 2.460240| 3.3960895| 2.5660815| 3.6440465| 43.296066|
+
+
+|   |expr          |     min|       lq|     mean|   median|       uq|      max|
+|:--|:-------------|-------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowCumprods   | 1.00000| 1.000000| 1.000000| 1.000000|  1.00000|  1.00000|
+|2  |apply+cumprod | 7.65012| 7.650073| 8.367732| 7.825865| 10.75852| 25.94246|
 _Figure: Benchmarking of colCumprods() and apply+cumprod() on integer+1000x100 data  as well as rowCumprods() and apply+cumprod() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colCumprods,integer,1000x100,benchmark.png)
@@ -459,16 +459,16 @@ _Table: Benchmarking of colCumprods() and rowCumprods() on integer+1000x100 data
 
 
 
-|   |expr        |     min|      lq|     mean|   median|       uq|      max|
-|:--|:-----------|-------:|-------:|--------:|--------:|--------:|--------:|
-|1  |colCumprods | 228.022| 234.671| 273.0772| 245.0475| 259.2650| 1567.857|
-|2  |rowCumprods | 315.511| 319.359| 382.1784| 323.5380| 335.4165| 1711.542|
+|   |expr        |    min|       lq|     mean|   median|       uq|      max|
+|:--|:-----------|------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colCumprods | 235.22| 236.3895| 342.3870| 243.4375| 252.1075| 1579.923|
+|2  |rowCumprods | 312.01| 321.5970| 405.8554| 327.8975| 338.7125| 1668.927|
 
 
-|   |expr        |      min|      lq|     mean|   median|       uq|      max|
-|:--|:-----------|--------:|-------:|--------:|--------:|--------:|--------:|
-|1  |colCumprods | 1.000000| 1.00000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |rowCumprods | 1.383687| 1.36088| 1.399525| 1.320307| 1.293721| 1.091644|
+|   |expr        |     min|       lq|    mean|   median|       uq|      max|
+|:--|:-----------|-------:|--------:|-------:|--------:|--------:|--------:|
+|1  |colCumprods | 1.00000| 1.000000| 1.00000| 1.000000| 1.000000| 1.000000|
+|2  |rowCumprods | 1.32646| 1.360454| 1.18537| 1.346947| 1.343524| 1.056334|
 _Figure: Benchmarking of colCumprods() and rowCumprods() on integer+1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colCumprods_vs_rowCumprods,integer,1000x100,benchmark.png)
@@ -520,15 +520,15 @@ _Figure: Benchmarking of colCumprods() and rowCumprods() on integer+1000x100 dat
 > X <- data[["10x10"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  611269 32.7    1168576 62.5  1168576  62.5
-Vcells 1060419  8.1    2840179 21.7 46931553 358.1
+Ncells  611199 32.7    1168576 62.5  1168576  62.5
+Vcells 1060335  8.1    2790672 21.3 46932326 358.1
 > colStats <- microbenchmark(colCumprods = colCumprods(X), `apply+cumprod` = apply(X, MARGIN = 2L, 
 +     FUN = cumprod), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  611254 32.7    1168576 62.5  1168576  62.5
-Vcells 1060547  8.1    2840179 21.7 46931553 358.1
+Ncells  611193 32.7    1168576 62.5  1168576  62.5
+Vcells 1060478  8.1    2790672 21.3 46932326 358.1
 > rowStats <- microbenchmark(rowCumprods = rowCumprods(X), `apply+cumprod` = apply(X, MARGIN = 1L, 
 +     FUN = cumprod), unit = "ms")
 ```
@@ -539,28 +539,28 @@ _Table: Benchmarking of colCumprods() and apply+cumprod() on double+10x10 data. 
 
 |   |expr          |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colCumprods   | 0.002665| 0.0031675| 0.0041983| 0.0041725| 0.0049140| 0.019248|
-|2  |apply+cumprod | 0.036067| 0.0372155| 0.0386575| 0.0380650| 0.0389005| 0.086684|
+|1  |colCumprods   | 0.002797| 0.0033680| 0.0043533| 0.0042855| 0.0050665| 0.018749|
+|2  |apply+cumprod | 0.035824| 0.0373845| 0.0389796| 0.0382545| 0.0392700| 0.086193|
 
 
-|   |expr          |      min|       lq|     mean|   median|      uq|      max|
-|:--|:-------------|--------:|--------:|--------:|--------:|-------:|--------:|
-|1  |colCumprods   |  1.00000|  1.00000| 1.000000| 1.000000| 1.00000| 1.000000|
-|2  |apply+cumprod | 13.53358| 11.74917| 9.207826| 9.122828| 7.91626| 4.503533|
+|   |expr          |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colCumprods   |  1.00000|  1.00000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |apply+cumprod | 12.80801| 11.09991| 8.954129| 8.926496| 7.750913| 4.597205|
 _Table: Benchmarking of rowCumprods() and apply+cumprod() on double+10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr          |      min|        lq|      mean|    median|       uq|      max|
-|:--|:-------------|--------:|---------:|---------:|---------:|--------:|--------:|
-|1  |rowCumprods   | 0.002639| 0.0032360| 0.0043107| 0.0043205| 0.005085| 0.020122|
-|2  |apply+cumprod | 0.035700| 0.0370865| 0.0386727| 0.0381610| 0.039116| 0.086684|
+|   |expr          |      min|       lq|      mean|   median|        uq|      max|
+|:--|:-------------|--------:|--------:|---------:|--------:|---------:|--------:|
+|1  |rowCumprods   | 0.003027| 0.003468| 0.0044838| 0.004136| 0.0051920| 0.020020|
+|2  |apply+cumprod | 0.036652| 0.037805| 0.0399448| 0.038823| 0.0398805| 0.087758|
 
 
 |   |expr          |      min|      lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|-------:|--------:|--------:|--------:|--------:|
 |1  |rowCumprods   |  1.00000|  1.0000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |apply+cumprod | 13.52785| 11.4606| 8.971403| 8.832543| 7.692429| 4.307922|
+|2  |apply+cumprod | 12.10836| 10.9011| 8.908685| 9.386605| 7.681144| 4.383516|
 _Figure: Benchmarking of colCumprods() and apply+cumprod() on double+10x10 data  as well as rowCumprods() and apply+cumprod() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colCumprods,double,10x10,benchmark.png)
@@ -569,16 +569,16 @@ _Table: Benchmarking of colCumprods() and rowCumprods() on double+10x10 data (or
 
 
 
-|   |expr        |   min|     lq|    mean| median|    uq|    max|
-|:--|:-----------|-----:|------:|-------:|------:|-----:|------:|
-|1  |colCumprods | 2.665| 3.1675| 4.19833| 4.1725| 4.914| 19.248|
-|2  |rowCumprods | 2.639| 3.2360| 4.31066| 4.3205| 5.085| 20.122|
+|   |expr        |   min|    lq|    mean| median|     uq|    max|
+|:--|:-----------|-----:|-----:|-------:|------:|------:|------:|
+|2  |rowCumprods | 3.027| 3.468| 4.48380| 4.1360| 5.1920| 20.020|
+|1  |colCumprods | 2.797| 3.368| 4.35326| 4.2855| 5.0665| 18.749|
 
 
-|   |expr        |       min|       lq|     mean|  median|       uq|      max|
-|:--|:-----------|---------:|--------:|--------:|-------:|--------:|--------:|
-|1  |colCumprods | 1.0000000| 1.000000| 1.000000| 1.00000| 1.000000| 1.000000|
-|2  |rowCumprods | 0.9902439| 1.021626| 1.026756| 1.03547| 1.034798| 1.045407|
+|   |expr        |       min|        lq|      mean|   median|        uq|       max|
+|:--|:-----------|---------:|---------:|---------:|--------:|---------:|---------:|
+|2  |rowCumprods | 1.0000000| 1.0000000| 1.0000000| 1.000000| 1.0000000| 1.0000000|
+|1  |colCumprods | 0.9240172| 0.9711649| 0.9708863| 1.036146| 0.9758282| 0.9365135|
 _Figure: Benchmarking of colCumprods() and rowCumprods() on double+10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colCumprods_vs_rowCumprods,double,10x10,benchmark.png)
@@ -589,15 +589,15 @@ _Figure: Benchmarking of colCumprods() and rowCumprods() on double+10x10 data (o
 > X <- data[["100x100"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  611297 32.7    1168576 62.5  1168576  62.5
-Vcells 1060430  8.1    2840179 21.7 46931553 358.1
+Ncells  611236 32.7    1168576 62.5  1168576  62.5
+Vcells 1060361  8.1    2790672 21.3 46932326 358.1
 > colStats <- microbenchmark(colCumprods = colCumprods(X), `apply+cumprod` = apply(X, MARGIN = 2L, 
 +     FUN = cumprod), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  611291 32.7    1168576 62.5  1168576  62.5
-Vcells 1070473  8.2    2840179 21.7 46931553 358.1
+Ncells  611230 32.7    1168576 62.5  1168576  62.5
+Vcells 1070404  8.2    2790672 21.3 46932326 358.1
 > rowStats <- microbenchmark(rowCumprods = rowCumprods(X), `apply+cumprod` = apply(X, MARGIN = 1L, 
 +     FUN = cumprod), unit = "ms")
 ```
@@ -608,28 +608,28 @@ _Table: Benchmarking of colCumprods() and apply+cumprod() on double+100x100 data
 
 |   |expr          |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colCumprods   | 0.015655| 0.0164875| 0.0181553| 0.0179640| 0.0183675| 0.035412|
-|2  |apply+cumprod | 0.339272| 0.3470820| 0.4094674| 0.3501955| 0.3572555| 2.277524|
+|1  |colCumprods   | 0.016627| 0.0175390| 0.0193144| 0.0187385| 0.0192385| 0.036411|
+|2  |apply+cumprod | 0.344516| 0.3481535| 0.4096872| 0.3532110| 0.3592665| 2.180588|
 
 
-|   |expr          |     min|       lq|     mean|   median|       uq|      max|
-|:--|:-------------|-------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colCumprods   |  1.0000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
-|2  |apply+cumprod | 21.6718| 21.05122| 22.55355| 19.49429| 19.45042| 64.31503|
+|   |expr          |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colCumprods   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
+|2  |apply+cumprod | 20.72027| 19.85025| 21.21149| 18.84948| 18.67435| 59.88817|
 _Table: Benchmarking of rowCumprods() and apply+cumprod() on double+100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr          |      min|       lq|      mean|    median|       uq|      max|
-|:--|:-------------|--------:|--------:|---------:|---------:|--------:|--------:|
-|1  |rowCumprods   | 0.012219| 0.012937| 0.0150050| 0.0142085| 0.015402| 0.034342|
-|2  |apply+cumprod | 0.350546| 0.370599| 0.4404353| 0.3794355| 0.389161| 2.364136|
+|   |expr          |      min|        lq|      mean|   median|       uq|      max|
+|:--|:-------------|--------:|---------:|---------:|--------:|--------:|--------:|
+|1  |rowCumprods   | 0.012723| 0.0132920| 0.0150997| 0.014263| 0.015343| 0.034946|
+|2  |apply+cumprod | 0.347257| 0.3500905| 0.4203759| 0.358295| 0.365936| 2.343957|
 
 
-|   |expr          |     min|       lq|     mean|   median|       uq|      max|
-|:--|:-------------|-------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowCumprods   |  1.0000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
-|2  |apply+cumprod | 28.6886| 28.64644| 29.35265| 26.70482| 25.26691| 68.84095|
+|   |expr          |      min|       lq|  mean|   median|       uq|      max|
+|:--|:-------------|--------:|--------:|-----:|--------:|--------:|--------:|
+|1  |rowCumprods   |  1.00000|  1.00000|  1.00|  1.00000|  1.00000|  1.00000|
+|2  |apply+cumprod | 27.29364| 26.33844| 27.84| 25.12059| 23.85036| 67.07369|
 _Figure: Benchmarking of colCumprods() and apply+cumprod() on double+100x100 data  as well as rowCumprods() and apply+cumprod() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colCumprods,double,100x100,benchmark.png)
@@ -638,16 +638,16 @@ _Table: Benchmarking of colCumprods() and rowCumprods() on double+100x100 data (
 
 
 
-|   |expr        |    min|      lq|     mean|  median|      uq|    max|
-|:--|:-----------|------:|-------:|--------:|-------:|-------:|------:|
-|2  |rowCumprods | 12.219| 12.9370| 15.00496| 14.2085| 15.4020| 34.342|
-|1  |colCumprods | 15.655| 16.4875| 18.15534| 17.9640| 18.3675| 35.412|
+|   |expr        |    min|     lq|     mean|  median|      uq|    max|
+|:--|:-----------|------:|------:|--------:|-------:|-------:|------:|
+|2  |rowCumprods | 12.723| 13.292| 15.09971| 14.2630| 15.3430| 34.946|
+|1  |colCumprods | 16.627| 17.539| 19.31440| 18.7385| 19.2385| 36.411|
 
 
-|   |expr        |      min|       lq|     mean|   median|      uq|      max|
-|:--|:-----------|--------:|--------:|--------:|--------:|-------:|--------:|
-|2  |rowCumprods | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000| 1.000000|
-|1  |colCumprods | 1.281201| 1.274445| 1.209956| 1.264314| 1.19254| 1.031157|
+|   |expr        |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-----------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowCumprods | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colCumprods | 1.306846| 1.319516| 1.279124| 1.313784| 1.253894| 1.041922|
 _Figure: Benchmarking of colCumprods() and rowCumprods() on double+100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colCumprods_vs_rowCumprods,double,100x100,benchmark.png)
@@ -658,15 +658,15 @@ _Figure: Benchmarking of colCumprods() and rowCumprods() on double+100x100 data 
 > X <- data[["1000x10"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  611332 32.7    1168576 62.5  1168576  62.5
-Vcells 1061207  8.1    2840179 21.7 46931553 358.1
+Ncells  611271 32.7    1168576 62.5  1168576  62.5
+Vcells 1061141  8.1    2790672 21.3 46932326 358.1
 > colStats <- microbenchmark(colCumprods = colCumprods(X), `apply+cumprod` = apply(X, MARGIN = 2L, 
 +     FUN = cumprod), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  611326 32.7    1168576 62.5  1168576  62.5
-Vcells 1071250  8.2    2840179 21.7 46931553 358.1
+Ncells  611265 32.7    1168576 62.5  1168576  62.5
+Vcells 1071184  8.2    2790672 21.3 46932326 358.1
 > rowStats <- microbenchmark(rowCumprods = rowCumprods(X), `apply+cumprod` = apply(X, MARGIN = 1L, 
 +     FUN = cumprod), unit = "ms")
 ```
@@ -677,28 +677,28 @@ _Table: Benchmarking of colCumprods() and apply+cumprod() on double+1000x10 data
 
 |   |expr          |      min|        lq|      mean|   median|        uq|      max|
 |:--|:-------------|--------:|---------:|---------:|--------:|---------:|--------:|
-|1  |colCumprods   | 0.030697| 0.0315655| 0.0334982| 0.033141| 0.0345255| 0.050452|
-|2  |apply+cumprod | 0.456745| 0.4642385| 0.5202514| 0.467291| 0.5054865| 1.847579|
+|1  |colCumprods   | 0.030880| 0.0318965| 0.0461302| 0.033005| 0.0339065| 1.247171|
+|2  |apply+cumprod | 0.459833| 0.4620585| 0.4937714| 0.463959| 0.4751075| 1.691159|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colCumprods   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
-|2  |apply+cumprod | 14.87914| 14.70715| 15.53073| 14.10009| 14.64096| 36.62053|
+|1  |colCumprods   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000| 1.000000|
+|2  |apply+cumprod | 14.89096| 14.48618| 10.70387| 14.05723| 14.01228| 1.355996|
 _Table: Benchmarking of rowCumprods() and apply+cumprod() on double+1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr          |      min|        lq|      mean|    median|       uq|      max|
-|:--|:-------------|--------:|---------:|---------:|---------:|--------:|--------:|
-|1  |rowCumprods   | 0.029500| 0.0305610| 0.0449124| 0.0319425| 0.032530| 1.304717|
-|2  |apply+cumprod | 0.460982| 0.4645085| 0.4940349| 0.4659115| 0.468055| 1.784607|
+|   |expr          |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |rowCumprods   | 0.030447| 0.0312140| 0.0445079| 0.0324415| 0.0334245| 1.226548|
+|2  |apply+cumprod | 0.459925| 0.4633765| 0.4954768| 0.4650415| 0.4765045| 1.680105|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |rowCumprods   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000| 1.000000|
-|2  |apply+cumprod | 15.62651| 15.19939| 10.99996| 14.58594| 14.38841| 1.367812|
+|2  |apply+cumprod | 15.10576| 14.84515| 11.13233| 14.33477| 14.25614| 1.369783|
 _Figure: Benchmarking of colCumprods() and apply+cumprod() on double+1000x10 data  as well as rowCumprods() and apply+cumprod() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colCumprods,double,1000x10,benchmark.png)
@@ -709,14 +709,14 @@ _Table: Benchmarking of colCumprods() and rowCumprods() on double+1000x10 data (
 
 |   |expr        |    min|      lq|     mean|  median|      uq|      max|
 |:--|:-----------|------:|-------:|--------:|-------:|-------:|--------:|
-|2  |rowCumprods | 29.500| 30.5610| 44.91243| 31.9425| 32.5300| 1304.717|
-|1  |colCumprods | 30.697| 31.5655| 33.49820| 33.1410| 34.5255|   50.452|
+|2  |rowCumprods | 30.447| 31.2140| 44.50793| 32.4415| 33.4245| 1226.548|
+|1  |colCumprods | 30.880| 31.8965| 46.13019| 33.0050| 33.9065| 1247.171|
 
 
-|   |expr        |      min|       lq|      mean|   median|       uq|       max|
-|:--|:-----------|--------:|--------:|---------:|--------:|--------:|---------:|
-|2  |rowCumprods | 1.000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
-|1  |colCumprods | 1.040576| 1.032869| 0.7458559| 1.037521| 1.061343| 0.0386689|
+|   |expr        |      min|       lq|     mean|  median|       uq|      max|
+|:--|:-----------|--------:|--------:|--------:|-------:|--------:|--------:|
+|2  |rowCumprods | 1.000000| 1.000000| 1.000000| 1.00000| 1.000000| 1.000000|
+|1  |colCumprods | 1.014221| 1.021865| 1.036449| 1.01737| 1.014421| 1.016814|
 _Figure: Benchmarking of colCumprods() and rowCumprods() on double+1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colCumprods_vs_rowCumprods,double,1000x10,benchmark.png)
@@ -727,15 +727,15 @@ _Figure: Benchmarking of colCumprods() and rowCumprods() on double+1000x10 data 
 > X <- data[["10x1000"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  611370 32.7    1168576 62.5  1168576  62.5
-Vcells 1062138  8.2    2840179 21.7 46931553 358.1
+Ncells  611309 32.7    1168576 62.5  1168576  62.5
+Vcells 1062080  8.2    2790672 21.3 46932326 358.1
 > colStats <- microbenchmark(colCumprods = colCumprods(X), `apply+cumprod` = apply(X, MARGIN = 2L, 
 +     FUN = cumprod), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  611364 32.7    1168576 62.5  1168576  62.5
-Vcells 1072181  8.2    2840179 21.7 46931553 358.1
+Ncells  611303 32.7    1168576 62.5  1168576  62.5
+Vcells 1072123  8.2    2790672 21.3 46932326 358.1
 > rowStats <- microbenchmark(rowCumprods = rowCumprods(X), `apply+cumprod` = apply(X, MARGIN = 1L, 
 +     FUN = cumprod), unit = "ms")
 ```
@@ -744,30 +744,30 @@ _Table: Benchmarking of colCumprods() and apply+cumprod() on double+10x1000 data
 
 
 
-|   |expr          |      min|        lq|      mean|    median|       uq|      max|
-|:--|:-------------|--------:|---------:|---------:|---------:|--------:|--------:|
-|1  |colCumprods   | 0.014050| 0.0149755| 0.0176439| 0.0165795| 0.017987| 0.039961|
-|2  |apply+cumprod | 1.102916| 1.1381790| 1.2054732| 1.1490285| 1.158782| 2.354531|
+|   |expr          |      min|       lq|      mean|    median|        uq|      max|
+|:--|:-------------|--------:|--------:|---------:|---------:|---------:|--------:|
+|1  |colCumprods   | 0.014781| 0.015329| 0.0294329| 0.0168215| 0.0184445| 1.155780|
+|2  |apply+cumprod | 1.115558| 1.142919| 1.2053606| 1.1639060| 1.1979155| 2.440349|
 
 
-|   |expr          |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colCumprods   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
-|2  |apply+cumprod | 78.49936| 76.00274| 68.32222| 69.30417| 64.42331| 58.92072|
+|   |expr          |      min|       lq|     mean|   median|       uq|     max|
+|:--|:-------------|--------:|--------:|--------:|--------:|--------:|-------:|
+|1  |colCumprods   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000| 1.00000|
+|2  |apply+cumprod | 75.47243| 74.55927| 40.95287| 69.19157| 64.94703| 2.11143|
 _Table: Benchmarking of rowCumprods() and apply+cumprod() on double+10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr          |      min|        lq|      mean|   median|        uq|      max|
-|:--|:-------------|--------:|---------:|---------:|--------:|---------:|--------:|
-|1  |rowCumprods   | 0.010827| 0.0120655| 0.0147188| 0.013831| 0.0158225| 0.027902|
-|2  |apply+cumprod | 1.108913| 1.1351200| 1.2195957| 1.150182| 1.2265055| 2.506511|
+|   |expr          |      min|        lq|     mean|   median|       uq|      max|
+|:--|:-------------|--------:|---------:|--------:|--------:|--------:|--------:|
+|1  |rowCumprods   | 0.012041| 0.0129875| 0.015950| 0.014331| 0.015944| 0.042537|
+|2  |apply+cumprod | 1.102402| 1.1342665| 1.204142| 1.147422| 1.174373| 2.439277|
 
 
-|   |expr          |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowCumprods   |   1.0000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
-|2  |apply+cumprod | 102.4211| 94.07981| 82.85967| 83.15971| 77.51654| 89.83266|
+|   |expr          |      min|       lq|     mean|  median|       uq|      max|
+|:--|:-------------|--------:|--------:|--------:|-------:|--------:|--------:|
+|1  |rowCumprods   |  1.00000|  1.00000|  1.00000|  1.0000|  1.00000|  1.00000|
+|2  |apply+cumprod | 91.55402| 87.33525| 75.49478| 80.0657| 73.65614| 57.34483|
 _Figure: Benchmarking of colCumprods() and apply+cumprod() on double+10x1000 data  as well as rowCumprods() and apply+cumprod() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colCumprods,double,10x1000,benchmark.png)
@@ -776,16 +776,16 @@ _Table: Benchmarking of colCumprods() and rowCumprods() on double+10x1000 data (
 
 
 
-|   |expr        |    min|      lq|     mean|  median|      uq|    max|
-|:--|:-----------|------:|-------:|--------:|-------:|-------:|------:|
-|2  |rowCumprods | 10.827| 12.0655| 14.71881| 13.8310| 15.8225| 27.902|
-|1  |colCumprods | 14.050| 14.9755| 17.64394| 16.5795| 17.9870| 39.961|
+|   |expr        |    min|      lq|     mean|  median|      uq|      max|
+|:--|:-----------|------:|-------:|--------:|-------:|-------:|--------:|
+|2  |rowCumprods | 12.041| 12.9875| 15.95000| 14.3310| 15.9440|   42.537|
+|1  |colCumprods | 14.781| 15.3290| 29.43287| 16.8215| 18.4445| 1155.780|
 
 
-|   |expr        |      min|       lq|     mean|  median|       uq|      max|
-|:--|:-----------|--------:|--------:|--------:|-------:|--------:|--------:|
-|2  |rowCumprods | 1.000000| 1.000000| 1.000000| 1.00000| 1.000000| 1.000000|
-|1  |colCumprods | 1.297682| 1.241183| 1.198734| 1.19872| 1.136799| 1.432191|
+|   |expr        |      min|       lq|     mean|   median|      uq|      max|
+|:--|:-----------|--------:|--------:|--------:|--------:|-------:|--------:|
+|2  |rowCumprods | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000|  1.00000|
+|1  |colCumprods | 1.227556| 1.180289| 1.845321| 1.173784| 1.15683| 27.17117|
 _Figure: Benchmarking of colCumprods() and rowCumprods() on double+10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colCumprods_vs_rowCumprods,double,10x1000,benchmark.png)
@@ -796,15 +796,15 @@ _Figure: Benchmarking of colCumprods() and rowCumprods() on double+10x1000 data 
 > X <- data[["100x1000"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  611396 32.7    1168576 62.5  1168576  62.5
-Vcells 1062146  8.2    2840179 21.7 46931553 358.1
+Ncells  611344 32.7    1168576 62.5  1168576  62.5
+Vcells 1062103  8.2    2790672 21.3 46932326 358.1
 > colStats <- microbenchmark(colCumprods = colCumprods(X), `apply+cumprod` = apply(X, MARGIN = 2L, 
 +     FUN = cumprod), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  611399 32.7    1168576 62.5  1168576  62.5
-Vcells 1162204  8.9    2840179 21.7 46931553 358.1
+Ncells  611338 32.7    1168576 62.5  1168576  62.5
+Vcells 1162146  8.9    2790672 21.3 46932326 358.1
 > rowStats <- microbenchmark(rowCumprods = rowCumprods(X), `apply+cumprod` = apply(X, MARGIN = 1L, 
 +     FUN = cumprod), unit = "ms")
 ```
@@ -815,28 +815,28 @@ _Table: Benchmarking of colCumprods() and apply+cumprod() on double+100x1000 dat
 
 |   |expr          |      min|        lq|      mean|    median|        uq|       max|
 |:--|:-------------|--------:|---------:|---------:|---------:|---------:|---------:|
-|1  |colCumprods   | 0.130136| 0.1319295| 0.2206506| 0.1436605| 0.1533425|  1.854327|
-|2  |apply+cumprod | 3.215802| 3.2944810| 4.6427178| 4.7214895| 5.0792165| 46.294611|
+|1  |colCumprods   | 0.138661| 0.1429735| 0.3318922| 0.1488725| 0.1619235|  2.301838|
+|2  |apply+cumprod | 3.218306| 3.3682240| 5.0513451| 3.8520510| 5.0974545| 46.601824|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |colCumprods   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
-|2  |apply+cumprod | 24.71109| 24.97153| 21.04104| 32.86561| 33.12334| 24.96572|
+|2  |apply+cumprod | 23.20989| 23.55838| 15.21984| 25.87483| 31.48063| 20.24548|
 _Table: Benchmarking of rowCumprods() and apply+cumprod() on double+100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr          |      min|       lq|      mean|    median|        uq|       max|
-|:--|:-------------|--------:|--------:|---------:|---------:|---------:|---------:|
-|1  |rowCumprods   | 0.082740| 0.088561| 0.2736369| 0.1177705| 0.1342845|  2.026027|
-|2  |apply+cumprod | 3.263439| 3.383669| 5.1013724| 4.2523700| 5.0997525| 46.537332|
+|   |expr          |      min|       lq|      mean|    median|       uq|      max|
+|:--|:-------------|--------:|--------:|---------:|---------:|--------:|--------:|
+|1  |rowCumprods   | 0.096657| 0.104029| 0.2708215| 0.1108175| 0.126341|  1.91963|
+|2  |apply+cumprod | 3.296592| 3.437770| 5.1766820| 4.8992610| 5.180935| 46.26076|
 
 
-|   |expr          |     min|       lq|     mean|   median|       uq|      max|
-|:--|:-------------|-------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowCumprods   |  1.0000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
-|2  |apply+cumprod | 39.4421| 38.20721| 18.64285| 36.10726| 37.97722| 22.96975|
+|   |expr          |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowCumprods   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
+|2  |apply+cumprod | 34.10609| 33.04627| 19.11474| 44.21017| 41.00755| 24.09879|
 _Figure: Benchmarking of colCumprods() and apply+cumprod() on double+100x1000 data  as well as rowCumprods() and apply+cumprod() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colCumprods,double,100x1000,benchmark.png)
@@ -847,14 +847,14 @@ _Table: Benchmarking of colCumprods() and rowCumprods() on double+100x1000 data 
 
 |   |expr        |     min|       lq|     mean|   median|       uq|      max|
 |:--|:-----------|-------:|--------:|--------:|--------:|--------:|--------:|
-|2  |rowCumprods |  82.740|  88.5610| 273.6369| 117.7705| 134.2845| 2026.027|
-|1  |colCumprods | 130.136| 131.9295| 220.6506| 143.6605| 153.3425| 1854.327|
+|2  |rowCumprods |  96.657| 104.0290| 270.8215| 110.8175| 126.3410| 1919.630|
+|1  |colCumprods | 138.661| 142.9735| 331.8922| 148.8725| 161.9235| 2301.838|
 
 
-|   |expr        |      min|       lq|      mean|   median|       uq|       max|
-|:--|:-----------|--------:|--------:|---------:|--------:|--------:|---------:|
-|2  |rowCumprods | 1.000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
-|1  |colCumprods | 1.572831| 1.489702| 0.8063629| 1.219834| 1.141923| 0.9152529|
+|   |expr        |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-----------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowCumprods | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colCumprods | 1.434568| 1.374362| 1.225502| 1.343402| 1.281639| 1.199105|
 _Figure: Benchmarking of colCumprods() and rowCumprods() on double+100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colCumprods_vs_rowCumprods,double,100x1000,benchmark.png)
@@ -865,15 +865,15 @@ _Figure: Benchmarking of colCumprods() and rowCumprods() on double+100x1000 data
 > X <- data[["1000x100"]]
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  611441 32.7    1168576 62.5  1168576  62.5
-Vcells 1063282  8.2    2840179 21.7 46931553 358.1
+Ncells  611380 32.7    1168576 62.5  1168576  62.5
+Vcells 1063214  8.2    2790672 21.3 46932326 358.1
 > colStats <- microbenchmark(colCumprods = colCumprods(X), `apply+cumprod` = apply(X, MARGIN = 2L, 
 +     FUN = cumprod), unit = "ms")
 > X <- t(X)
 > gc()
           used (Mb) gc trigger (Mb) max used  (Mb)
-Ncells  611435 32.7    1168576 62.5  1168576  62.5
-Vcells 1163325  8.9    2840179 21.7 46931553 358.1
+Ncells  611374 32.7    1168576 62.5  1168576  62.5
+Vcells 1163257  8.9    2790672 21.3 46932326 358.1
 > rowStats <- microbenchmark(rowCumprods = rowCumprods(X), `apply+cumprod` = apply(X, MARGIN = 1L, 
 +     FUN = cumprod), unit = "ms")
 ```
@@ -882,30 +882,30 @@ _Table: Benchmarking of colCumprods() and apply+cumprod() on double+1000x100 dat
 
 
 
-|   |expr          |      min|        lq|      mean|    median|       uq|      max|
-|:--|:-------------|--------:|---------:|---------:|---------:|--------:|--------:|
-|1  |colCumprods   | 0.287627| 0.2922825| 0.3887122| 0.2981345| 0.304195|  1.62967|
-|2  |apply+cumprod | 4.378588| 4.3970560| 5.9681287| 4.9437125| 5.741149| 50.03620|
+|   |expr          |      min|       lq|     mean|    median|       uq|       max|
+|:--|:-------------|--------:|--------:|--------:|---------:|--------:|---------:|
+|1  |colCumprods   | 0.287125| 0.291096| 0.424441| 0.3048475| 0.316165|  1.594602|
+|2  |apply+cumprod | 4.362810| 4.423388| 5.853276| 4.7848005| 5.657201| 46.138338|
 
 
 |   |expr          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |colCumprods   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
-|2  |apply+cumprod | 15.22315| 15.04386| 15.35359| 16.58216| 18.87325| 30.70327|
+|2  |apply+cumprod | 15.19481| 15.19563| 13.79055| 15.69572| 17.89319| 28.93408|
 _Table: Benchmarking of rowCumprods() and apply+cumprod() on double+1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr          |      min|        lq|      mean|   median|       uq|       max|
-|:--|:-------------|--------:|---------:|---------:|--------:|--------:|---------:|
-|1  |rowCumprods   | 0.234111| 0.2478295| 0.3739411| 0.255666| 0.268607|  1.620233|
-|2  |apply+cumprod | 4.429643| 4.5709770| 6.1744633| 5.693750| 5.850265| 48.793312|
+|   |expr          |      min|       lq|      mean|    median|        uq|       max|
+|:--|:-------------|--------:|--------:|---------:|---------:|---------:|---------:|
+|1  |rowCumprods   | 0.244982| 0.254489| 0.3793186| 0.2622855| 0.2732075|  1.480776|
+|2  |apply+cumprod | 4.405616| 4.554481| 5.9887486| 5.6017235| 5.7169685| 47.050963|
 
 
-|   |expr          |      min|       lq|     mean|   median|       uq|    max|
-|:--|:-------------|--------:|--------:|--------:|--------:|--------:|------:|
-|1  |rowCumprods   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.000|
-|2  |apply+cumprod | 18.92112| 18.44404| 16.51186| 22.27026| 21.78002| 30.115|
+|   |expr          |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowCumprods   |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
+|2  |apply+cumprod | 17.98343| 17.89658| 15.78817| 21.35735| 20.92537| 31.77453|
 _Figure: Benchmarking of colCumprods() and apply+cumprod() on double+1000x100 data  as well as rowCumprods() and apply+cumprod() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colCumprods,double,1000x100,benchmark.png)
@@ -914,16 +914,16 @@ _Table: Benchmarking of colCumprods() and rowCumprods() on double+1000x100 data 
 
 
 
-|   |expr        |     min|       lq|     mean|   median|      uq|      max|
-|:--|:-----------|-------:|--------:|--------:|--------:|-------:|--------:|
-|2  |rowCumprods | 234.111| 247.8295| 373.9411| 255.6660| 268.607| 1620.233|
-|1  |colCumprods | 287.627| 292.2825| 388.7122| 298.1345| 304.195| 1629.670|
+|   |expr        |     min|      lq|     mean|   median|       uq|      max|
+|:--|:-----------|-------:|-------:|--------:|--------:|--------:|--------:|
+|2  |rowCumprods | 244.982| 254.489| 379.3186| 262.2855| 273.2075| 1480.776|
+|1  |colCumprods | 287.125| 291.096| 424.4410| 304.8475| 316.1650| 1594.602|
 
 
 |   |expr        |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-----------|--------:|--------:|--------:|--------:|--------:|--------:|
 |2  |rowCumprods | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |colCumprods | 1.228592| 1.179369| 1.039501| 1.166109| 1.132491| 1.005824|
+|1  |colCumprods | 1.172025| 1.143845| 1.118956| 1.162274| 1.157234| 1.076869|
 _Figure: Benchmarking of colCumprods() and rowCumprods() on double+1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colCumprods_vs_rowCumprods,double,1000x100,benchmark.png)
@@ -937,7 +937,7 @@ _Figure: Benchmarking of colCumprods() and rowCumprods() on double+1000x100 data
 ```r
 R version 3.2.1 RC (2015-06-10 r68509)
 Platform: x86_64-pc-linux-gnu (64-bit)
-Running under: Ubuntu 14.04.2 LTS
+Running under: Ubuntu 14.04.3 LTS
 
 locale:
  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
@@ -963,7 +963,7 @@ loaded via a namespace (and not attached):
 [17] mime_0.3.1       labeling_0.3     stringi_0.4-1    scales_0.2.4    
 [21] proto_0.3-10    
 ```
-Total processing time was 12.6 secs.
+Total processing time was 12.34 secs.
 
 
 ### Reproducibility
@@ -980,7 +980,7 @@ html <- matrixStats:::benchmark('colCumprods')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2015-07-27 23:40:15 (+0800 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2015-08-18 15:09:36 (+0800 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

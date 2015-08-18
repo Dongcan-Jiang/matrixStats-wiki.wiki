@@ -60,8 +60,8 @@ This report benchmark the performance of weightedMedian() against alternative me
 > w <- runif(length(x))
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1782536 95.2    3205452 171.2  2637877 140.9
-Vcells 1754264 13.4    9966480  76.1 86222569 657.9
+Ncells 1782500 95.2    3205452 171.2  2637877 140.9
+Vcells 1754276 13.4    9966565  76.1 86222577 657.9
 > stats <- microbenchmark(weightedMedian = weightedMedian(x, w = w, ties = "mean", na.rm = FALSE), 
 +     `limma::weighted.median` = limma_weighted.median(x, w = w, na.rm = FALSE), `cwhmisc::w.median` = cwhmisc_w.median(x, 
 +         w = w), `laeken::weightedMedian` = laeken_weightedMedian(x, w = w), unit = "ms")
@@ -71,20 +71,20 @@ _Table: Benchmarking of weightedMedian(), limma::weighted.median(), cwhmisc::w.m
 
 
 
-|   |expr                   |      min|        lq|      mean|   median|        uq|      max|
-|:--|:----------------------|--------:|---------:|---------:|--------:|---------:|--------:|
-|1  |weightedMedian         | 0.057333| 0.0633775| 0.0677285| 0.067086| 0.0708140| 0.100164|
-|2  |limma::weighted.median | 0.128183| 0.1327825| 0.1378546| 0.135267| 0.1421300| 0.180398|
-|4  |laeken::weightedMedian | 0.164245| 0.1705735| 0.1802195| 0.175789| 0.1844040| 0.372432|
-|3  |cwhmisc::w.median      | 0.174860| 0.1817525| 0.1905649| 0.185138| 0.1965555| 0.260695|
+|   |expr                   |      min|        lq|      mean|    median|        uq|      max|
+|:--|:----------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |weightedMedian         | 0.055633| 0.0607850| 0.0656207| 0.0661595| 0.0695225| 0.092348|
+|2  |limma::weighted.median | 0.127596| 0.1316970| 0.1349430| 0.1343470| 0.1377300| 0.163678|
+|4  |laeken::weightedMedian | 0.164095| 0.1680045| 0.1751156| 0.1735720| 0.1767120| 0.372231|
+|3  |cwhmisc::w.median      | 0.174375| 0.1800180| 0.1878103| 0.1859200| 0.1912300| 0.258022|
 
 
 |   |expr                   |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |weightedMedian         | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |limma::weighted.median | 2.235763| 2.095105| 2.035400| 2.016322| 2.007089| 1.801026|
-|4  |laeken::weightedMedian | 2.864755| 2.691389| 2.660910| 2.620353| 2.604061| 3.718222|
-|3  |cwhmisc::w.median      | 3.049901| 2.867776| 2.813658| 2.759711| 2.775659| 2.602682|
+|2  |limma::weighted.median | 2.293531| 2.166604| 2.056408| 2.030653| 1.981085| 1.772404|
+|4  |laeken::weightedMedian | 2.949598| 2.763914| 2.668602| 2.623539| 2.541796| 4.030742|
+|3  |cwhmisc::w.median      | 3.134381| 2.961553| 2.862058| 2.810178| 2.750620| 2.794018|
 _Figure: Benchmarking of weightedMedian(), limma::weighted.median(), cwhmisc::w.median() and laeken::weightedMedian() on n=1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/weightedMedian,n=1000,benchmark.png)
 
@@ -95,8 +95,8 @@ _Figure: Benchmarking of weightedMedian(), limma::weighted.median(), cwhmisc::w.
 > w <- runif(length(x))
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1782930 95.3    3205452 171.2  2898550 154.8
-Vcells 1764207 13.5    6378547  48.7 86222569 657.9
+Ncells 1782894 95.3    3205452 171.2  2899522 154.9
+Vcells 1764219 13.5    6378601  48.7 86222577 657.9
 > stats <- microbenchmark(weightedMedian = weightedMedian(x, w = w, ties = "mean", na.rm = FALSE), 
 +     `limma::weighted.median` = limma_weighted.median(x, w = w, na.rm = FALSE), `cwhmisc::w.median` = cwhmisc_w.median(x, 
 +         w = w), `laeken::weightedMedian` = laeken_weightedMedian(x, w = w), unit = "ms")
@@ -106,20 +106,20 @@ _Table: Benchmarking of weightedMedian(), limma::weighted.median(), cwhmisc::w.m
 
 
 
-|   |expr                   |      min|        lq|      mean|   median|       uq|      max|
-|:--|:----------------------|--------:|---------:|---------:|--------:|--------:|--------:|
-|1  |weightedMedian         | 0.663404| 0.6846615| 0.6990705| 0.693369| 0.707469| 0.797201|
-|2  |limma::weighted.median | 1.460147| 1.4670530| 1.5464985| 1.471034| 1.535297| 3.553168|
-|4  |laeken::weightedMedian | 1.542920| 1.5500345| 1.6296258| 1.556323| 1.618257| 3.671489|
-|3  |cwhmisc::w.median      | 1.675352| 1.6867165| 1.7635443| 1.715223| 1.784525| 3.939936|
+|   |expr                   |      min|        lq|      mean|    median|       uq|      max|
+|:--|:----------------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|1  |weightedMedian         | 0.662690| 0.6855285| 0.6962215| 0.6917115| 0.707280| 0.831000|
+|2  |limma::weighted.median | 1.461216| 1.4678675| 1.5295847| 1.4756120| 1.508473| 3.567802|
+|4  |laeken::weightedMedian | 1.541363| 1.5507530| 1.6204378| 1.5689265| 1.611606| 3.451334|
+|3  |cwhmisc::w.median      | 1.677755| 1.6862715| 1.7300027| 1.7021485| 1.729186| 3.544843|
 
 
 |   |expr                   |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |weightedMedian         | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |limma::weighted.median | 2.200992| 2.142742| 2.212221| 2.121574| 2.170126| 4.457054|
-|4  |laeken::weightedMedian | 2.325762| 2.263943| 2.331132| 2.244581| 2.287389| 4.605475|
-|3  |cwhmisc::w.median      | 2.525387| 2.463577| 2.522699| 2.473752| 2.522407| 4.942212|
+|2  |limma::weighted.median | 2.204977| 2.141220| 2.196980| 2.133277| 2.132780| 4.293384|
+|4  |laeken::weightedMedian | 2.325919| 2.262128| 2.327474| 2.268180| 2.278597| 4.153230|
+|3  |cwhmisc::w.median      | 2.531734| 2.459812| 2.484845| 2.460778| 2.444839| 4.265756|
 _Figure: Benchmarking of weightedMedian(), limma::weighted.median(), cwhmisc::w.median() and laeken::weightedMedian() on n=10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/weightedMedian,n=10000,benchmark.png)
 
@@ -130,8 +130,8 @@ _Figure: Benchmarking of weightedMedian(), limma::weighted.median(), cwhmisc::w.
 > w <- runif(length(x))
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1782942 95.3    3205452 171.2  2898550 154.8
-Vcells 1854727 14.2    6378547  48.7 86222569 657.9
+Ncells 1782906 95.3    3205452 171.2  2899522 154.9
+Vcells 1854739 14.2    6378601  48.7 86222577 657.9
 > stats <- microbenchmark(weightedMedian = weightedMedian(x, w = w, ties = "mean", na.rm = FALSE), 
 +     `limma::weighted.median` = limma_weighted.median(x, w = w, na.rm = FALSE), `cwhmisc::w.median` = cwhmisc_w.median(x, 
 +         w = w), `laeken::weightedMedian` = laeken_weightedMedian(x, w = w), unit = "ms")
@@ -141,20 +141,20 @@ _Table: Benchmarking of weightedMedian(), limma::weighted.median(), cwhmisc::w.m
 
 
 
-|   |expr                   |       min|       lq|      mean|   median|        uq|        max|
-|:--|:----------------------|---------:|--------:|---------:|--------:|---------:|----------:|
-|1  |weightedMedian         |  7.777759|  7.93567|  8.067226|  7.96413|  8.131982|   9.191075|
-|2  |limma::weighted.median | 20.590422| 20.75526| 22.875564| 20.89377| 22.736860| 145.267123|
-|4  |laeken::weightedMedian | 21.162252| 21.28764| 22.390458| 21.88123| 23.556800|  25.846475|
-|3  |cwhmisc::w.median      | 21.773814| 22.68562| 23.597381| 23.65837| 24.539399|  26.553655|
+|   |expr                   |       min|        lq|      mean|    median|        uq|        max|
+|:--|:----------------------|---------:|---------:|---------:|---------:|---------:|----------:|
+|1  |weightedMedian         |  7.800267|  7.950069|  8.104803|  8.049387|  8.161085|   9.175628|
+|2  |limma::weighted.median | 20.943247| 21.128976| 21.884059| 21.277830| 22.942936|  24.982125|
+|4  |laeken::weightedMedian | 21.508406| 21.673489| 23.596630| 21.825760| 23.180913| 141.170602|
+|3  |cwhmisc::w.median      | 22.107883| 23.055049| 24.972884| 23.979771| 24.518861| 141.357646|
 
 
 |   |expr                   |      min|       lq|     mean|   median|       uq|       max|
 |:--|:----------------------|--------:|--------:|--------:|--------:|--------:|---------:|
 |1  |weightedMedian         | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|2  |limma::weighted.median | 2.647346| 2.615439| 2.835617| 2.623485| 2.795980| 15.805238|
-|4  |laeken::weightedMedian | 2.720868| 2.682526| 2.775484| 2.747473| 2.896809|  2.812127|
-|3  |cwhmisc::w.median      | 2.799497| 2.858690| 2.925092| 2.970616| 3.017641|  2.889070|
+|2  |limma::weighted.median | 2.684940| 2.657710| 2.700134| 2.643410| 2.811260|  2.722661|
+|4  |laeken::weightedMedian | 2.757394| 2.726201| 2.911438| 2.711481| 2.840421| 15.385389|
+|3  |cwhmisc::w.median      | 2.834247| 2.899981| 3.081245| 2.979080| 3.004363| 15.405773|
 _Figure: Benchmarking of weightedMedian(), limma::weighted.median(), cwhmisc::w.median() and laeken::weightedMedian() on n=100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/weightedMedian,n=100000,benchmark.png)
 
@@ -165,7 +165,7 @@ _Figure: Benchmarking of weightedMedian(), limma::weighted.median(), cwhmisc::w.
 ```r
 R version 3.2.1 RC (2015-06-10 r68509)
 Platform: x86_64-pc-linux-gnu (64-bit)
-Running under: Ubuntu 14.04.2 LTS
+Running under: Ubuntu 14.04.3 LTS
 
 locale:
  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
@@ -199,7 +199,7 @@ loaded via a namespace (and not attached):
 [37] mime_0.3.1           colorspace_1.2-6     xtable_1.7-4        
 [40] labeling_0.3         stringi_0.4-1        munsell_0.4.2       
 ```
-Total processing time was 10.84 secs.
+Total processing time was 11.03 secs.
 
 
 ### Reproducibility
@@ -216,7 +216,7 @@ html <- matrixStats:::benchmark('weightedMedian')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2015-07-28 00:14:04 (+0800 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2015-08-18 15:42:53 (+0800 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

@@ -56,8 +56,8 @@ This report benchmark the performance of varDiff() on subsetted computation.
 > x_S <- x[idxs]
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1742547 93.1    2637877 140.9  2637877 140.9
-Vcells 2167807 16.6   16695165 127.4 86222569 657.9
+Ncells 1742511 93.1    2637877 140.9  2637877 140.9
+Vcells 2167819 16.6   16695080 127.4 86222577 657.9
 > stats <- microbenchmark(varDiff_x_S = varDiff(x_S), `varDiff(x,idxs)` = varDiff(x, idxs = idxs), 
 +     `varDiff(x[idxs])` = varDiff(x[idxs]), unit = "ms")
 ```
@@ -66,18 +66,18 @@ _Table: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])() 
 
 
 
-|   |expr             |      min|        lq|      mean|    median|       uq|      max|
-|:--|:----------------|--------:|---------:|---------:|---------:|--------:|--------:|
-|1  |varDiff_x_S      | 0.027302| 0.0282030| 0.0287384| 0.0285355| 0.029019| 0.037716|
-|2  |varDiff(x,idxs)  | 0.031357| 0.0327010| 0.0333369| 0.0331135| 0.033587| 0.042188|
-|3  |varDiff(x[idxs]) | 0.032222| 0.0331405| 0.0346477| 0.0336320| 0.033981| 0.089451|
+|   |expr             |      min|       lq|      mean|   median|        uq|      max|
+|:--|:----------------|--------:|--------:|---------:|--------:|---------:|--------:|
+|1  |varDiff_x_S      | 0.027368| 0.028114| 0.0286975| 0.028561| 0.0291050| 0.040872|
+|2  |varDiff(x,idxs)  | 0.032032| 0.032991| 0.0337668| 0.033532| 0.0340725| 0.050379|
+|3  |varDiff(x[idxs]) | 0.031791| 0.033030| 0.0347513| 0.033592| 0.0341735| 0.097094|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |varDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |varDiff(x,idxs)  | 1.148524| 1.159487| 1.160011| 1.160432| 1.157414| 1.118570|
-|3  |varDiff(x[idxs]) | 1.180207| 1.175070| 1.205621| 1.178602| 1.170991| 2.371699|
+|2  |varDiff(x,idxs)  | 1.170418| 1.173472| 1.176648| 1.174049| 1.170675| 1.232604|
+|3  |varDiff(x[idxs]) | 1.161612| 1.174859| 1.210952| 1.176149| 1.174145| 2.375563|
 _Figure: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])() on integer+n=1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/varDiff_x_S,integer,n=1000,benchmark.png)
 
@@ -90,8 +90,8 @@ _Figure: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])()
 > x_S <- x[idxs]
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1742567 93.1    2637877 140.9  2637877 140.9
-Vcells 2174680 16.6   10684905  81.6 86222569 657.9
+Ncells 1742531 93.1    2637877 140.9  2637877 140.9
+Vcells 2174692 16.6   10684851  81.6 86222577 657.9
 > stats <- microbenchmark(varDiff_x_S = varDiff(x_S), `varDiff(x,idxs)` = varDiff(x, idxs = idxs), 
 +     `varDiff(x[idxs])` = varDiff(x[idxs]), unit = "ms")
 ```
@@ -102,16 +102,16 @@ _Table: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])() 
 
 |   |expr             |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |varDiff_x_S      | 0.074168| 0.0754130| 0.0794015| 0.0778275| 0.0804710| 0.098011|
-|2  |varDiff(x,idxs)  | 0.106015| 0.1072535| 0.1118011| 0.1103835| 0.1116530| 0.137890|
-|3  |varDiff(x[idxs]) | 0.106376| 0.1078920| 0.1136284| 0.1111910| 0.1142165| 0.171430|
+|1  |varDiff_x_S      | 0.074572| 0.0755425| 0.0790604| 0.0762060| 0.0790090| 0.135247|
+|2  |varDiff(x,idxs)  | 0.106714| 0.1079205| 0.1127508| 0.1086765| 0.1118905| 0.156872|
+|3  |varDiff(x[idxs]) | 0.106964| 0.1080395| 0.1133539| 0.1089635| 0.1144375| 0.164912|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |varDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |varDiff(x,idxs)  | 1.429390| 1.422215| 1.408047| 1.418310| 1.387494| 1.406883|
-|3  |varDiff(x[idxs]) | 1.434257| 1.430682| 1.431061| 1.428685| 1.419350| 1.749089|
+|2  |varDiff(x,idxs)  | 1.431020| 1.428606| 1.426135| 1.426089| 1.416174| 1.159893|
+|3  |varDiff(x[idxs]) | 1.434372| 1.430182| 1.433763| 1.429855| 1.448411| 1.219339|
 _Figure: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])() on integer+n=10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/varDiff_x_S,integer,n=10000,benchmark.png)
 
@@ -124,8 +124,8 @@ _Figure: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])()
 > x_S <- x[idxs]
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1742579 93.1    2637877 140.9  2637877 140.9
-Vcells 2238200 17.1    6838339  52.2 86222569 657.9
+Ncells 1742543 93.1    2637877 140.9  2637877 140.9
+Vcells 2238212 17.1    6838304  52.2 86222577 657.9
 > stats <- microbenchmark(varDiff_x_S = varDiff(x_S), `varDiff(x,idxs)` = varDiff(x, idxs = idxs), 
 +     `varDiff(x[idxs])` = varDiff(x[idxs]), unit = "ms")
 ```
@@ -136,16 +136,16 @@ _Table: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])() 
 
 |   |expr             |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |varDiff_x_S      | 0.525709| 0.5281385| 0.5362983| 0.5300670| 0.5324360| 0.609996|
-|2  |varDiff(x,idxs)  | 0.866383| 0.8710610| 1.0208097| 0.8818620| 0.9070710| 3.116063|
-|3  |varDiff(x[idxs]) | 0.870317| 0.8742045| 0.9749692| 0.8850845| 0.9065285| 2.896024|
+|1  |varDiff_x_S      | 0.524232| 0.5287115| 0.5457103| 0.5336185| 0.5462215| 0.665915|
+|3  |varDiff(x[idxs]) | 0.869064| 0.8759665| 0.9824926| 0.8901045| 0.9315195| 2.773341|
+|2  |varDiff(x,idxs)  | 0.868604| 0.8786890| 1.0156728| 0.8936645| 0.9395755| 2.801270|
 
 
-|   |expr             |      min|       lq|     mean|  median|       uq|      max|
-|:--|:----------------|--------:|--------:|--------:|-------:|--------:|--------:|
-|1  |varDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.00000| 1.000000| 1.000000|
-|2  |varDiff(x,idxs)  | 1.648028| 1.649304| 1.903437| 1.66368| 1.703625| 5.108333|
-|3  |varDiff(x[idxs]) | 1.655511| 1.655256| 1.817961| 1.66976| 1.702606| 4.747611|
+|   |expr             |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |varDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|3  |varDiff(x[idxs]) | 1.657785| 1.656795| 1.800392| 1.668054| 1.705388| 4.164707|
+|2  |varDiff(x,idxs)  | 1.656908| 1.661944| 1.861194| 1.674726| 1.720136| 4.206648|
 _Figure: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])() on integer+n=100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/varDiff_x_S,integer,n=100000,benchmark.png)
 
@@ -158,8 +158,8 @@ _Figure: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])()
 > x_S <- x[idxs]
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1742591 93.1    2637877 140.9  2637877 140.9
-Vcells 2868208 21.9    6838339  52.2 86222569 657.9
+Ncells 1742555 93.1    2637877 140.9  2637877 140.9
+Vcells 2868220 21.9    6838304  52.2 86222577 657.9
 > stats <- microbenchmark(varDiff_x_S = varDiff(x_S), `varDiff(x,idxs)` = varDiff(x, idxs = idxs), 
 +     `varDiff(x[idxs])` = varDiff(x[idxs]), unit = "ms")
 ```
@@ -170,16 +170,16 @@ _Table: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])() 
 
 |   |expr             |       min|        lq|     mean|    median|        uq|      max|
 |:--|:----------------|---------:|---------:|--------:|---------:|---------:|--------:|
-|1  |varDiff_x_S      |  5.139865|  5.161471| 10.79618|  5.341229|  6.963504| 128.5782|
-|2  |varDiff(x,idxs)  | 10.498390| 11.420207| 12.22807| 12.378044| 12.511584|  15.2923|
-|3  |varDiff(x[idxs]) | 10.507816| 11.732650| 14.69244| 12.407608| 12.646466| 132.7405|
+|1  |varDiff_x_S      |  5.141528|  5.199797|  8.32488|  5.433078|  6.935869| 123.4109|
+|2  |varDiff(x,idxs)  | 11.108027| 11.381017| 14.82473| 12.929457| 13.231939| 128.3768|
+|3  |varDiff(x[idxs]) | 11.126561| 11.520839| 13.72057| 12.964731| 13.258755| 127.3167|
 
 
-|   |expr             |      min|       lq|     mean|   median|       uq|       max|
-|:--|:----------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |varDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|2  |varDiff(x,idxs)  | 2.042542| 2.212588| 1.132629| 2.317452| 1.796737| 0.1189338|
-|3  |varDiff(x[idxs]) | 2.044376| 2.273121| 1.360893| 2.322987| 1.816107| 1.0323713|
+|   |expr             |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |varDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|2  |varDiff(x,idxs)  | 2.160452| 2.188742| 1.780774| 2.379766| 1.907755| 1.040239|
+|3  |varDiff(x[idxs]) | 2.164057| 2.215632| 1.648140| 2.386259| 1.911621| 1.031648|
 _Figure: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])() on integer+n=1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/varDiff_x_S,integer,n=1000000,benchmark.png)
 
@@ -226,8 +226,8 @@ _Figure: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])()
 > x_S <- x[idxs]
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1742603 93.1    2637877 140.9  2637877 140.9
-Vcells 2724972 20.8   13634639 104.1 86222569 657.9
+Ncells 1742567 93.1    2637877 140.9  2637877 140.9
+Vcells 2724985 20.8   13634652 104.1 86222577 657.9
 > stats <- microbenchmark(varDiff_x_S = varDiff(x_S), `varDiff(x,idxs)` = varDiff(x, idxs = idxs), 
 +     `varDiff(x[idxs])` = varDiff(x[idxs]), unit = "ms")
 ```
@@ -238,16 +238,16 @@ _Table: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])() 
 
 |   |expr             |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |varDiff_x_S      | 0.026413| 0.0274990| 0.0282023| 0.0281445| 0.0287150| 0.036698|
-|2  |varDiff(x,idxs)  | 0.031661| 0.0324915| 0.0333113| 0.0332700| 0.0337805| 0.042546|
-|3  |varDiff(x[idxs]) | 0.031548| 0.0328550| 0.0340878| 0.0335700| 0.0340955| 0.090119|
+|1  |varDiff_x_S      | 0.026411| 0.0271875| 0.0277823| 0.0276285| 0.0279305| 0.036851|
+|2  |varDiff(x,idxs)  | 0.031409| 0.0322735| 0.0331325| 0.0327540| 0.0331475| 0.069872|
+|3  |varDiff(x[idxs]) | 0.031405| 0.0325000| 0.0337611| 0.0329405| 0.0333835| 0.088581|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |varDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |varDiff(x,idxs)  | 1.198690| 1.181552| 1.181156| 1.182114| 1.176406| 1.159355|
-|3  |varDiff(x[idxs]) | 1.194412| 1.194771| 1.208690| 1.192773| 1.187376| 2.455692|
+|2  |varDiff(x,idxs)  | 1.189239| 1.187071| 1.192576| 1.185515| 1.186785| 1.896068|
+|3  |varDiff(x[idxs]) | 1.189088| 1.195402| 1.215202| 1.192265| 1.195235| 2.403761|
 _Figure: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])() on double+n=1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/varDiff_x_S,double,n=1000,benchmark.png)
 
@@ -260,8 +260,8 @@ _Figure: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])()
 > x_S <- x[idxs]
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1742615 93.1    2637877 140.9  2637877 140.9
-Vcells 2734682 20.9    8726168  66.6 86222569 657.9
+Ncells 1742579 93.1    2637877 140.9  2637877 140.9
+Vcells 2734693 20.9    8726176  66.6 86222577 657.9
 > stats <- microbenchmark(varDiff_x_S = varDiff(x_S), `varDiff(x,idxs)` = varDiff(x, idxs = idxs), 
 +     `varDiff(x[idxs])` = varDiff(x[idxs]), unit = "ms")
 ```
@@ -270,18 +270,18 @@ _Table: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])() 
 
 
 
-|   |expr             |      min|       lq|      mean|    median|        uq|      max|
-|:--|:----------------|--------:|--------:|---------:|---------:|---------:|--------:|
-|1  |varDiff_x_S      | 0.067194| 0.068199| 0.0687616| 0.0686275| 0.0691285| 0.072457|
-|2  |varDiff(x,idxs)  | 0.100495| 0.101303| 0.1025846| 0.1015010| 0.1021615| 0.126695|
-|3  |varDiff(x[idxs]) | 0.100742| 0.101565| 0.1034578| 0.1020790| 0.1026790| 0.162608|
+|   |expr             |      min|        lq|      mean|    median|       uq|      max|
+|:--|:----------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|1  |varDiff_x_S      | 0.066812| 0.0684775| 0.0695461| 0.0691735| 0.069986| 0.077748|
+|2  |varDiff(x,idxs)  | 0.100163| 0.1015535| 0.1034604| 0.1023000| 0.104155| 0.156606|
+|3  |varDiff(x[idxs]) | 0.100169| 0.1018955| 0.1048300| 0.1028375| 0.104758| 0.167504|
 
 
-|   |expr             |      min|       lq|     mean|   median|       uq|      max|
-|:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |varDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |varDiff(x,idxs)  | 1.495595| 1.485403| 1.491888| 1.479013| 1.477849| 1.748554|
-|3  |varDiff(x[idxs]) | 1.499271| 1.489245| 1.504587| 1.487436| 1.485335| 2.244200|
+|   |expr             |      min|       lq|     mean|  median|       uq|      max|
+|:--|:----------------|--------:|--------:|--------:|-------:|--------:|--------:|
+|1  |varDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.00000| 1.000000| 1.000000|
+|2  |varDiff(x,idxs)  | 1.499177| 1.483020| 1.487653| 1.47889| 1.488226| 2.014277|
+|3  |varDiff(x[idxs]) | 1.499267| 1.488014| 1.507346| 1.48666| 1.496842| 2.154448|
 _Figure: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])() on double+n=10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/varDiff_x_S,double,n=10000,benchmark.png)
 
@@ -294,8 +294,8 @@ _Figure: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])()
 > x_S <- x[idxs]
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1742627 93.1    2637877 140.9  2637877 140.9
-Vcells 2829491 21.6    8726168  66.6 86222569 657.9
+Ncells 1742591 93.1    2637877 140.9  2637877 140.9
+Vcells 2829502 21.6    8726176  66.6 86222577 657.9
 > stats <- microbenchmark(varDiff_x_S = varDiff(x_S), `varDiff(x,idxs)` = varDiff(x, idxs = idxs), 
 +     `varDiff(x[idxs])` = varDiff(x[idxs]), unit = "ms")
 ```
@@ -306,16 +306,16 @@ _Table: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])() 
 
 |   |expr             |      min|        lq|      mean|    median|        uq|      max|
 |:--|:----------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |varDiff_x_S      | 0.452231| 0.4682980| 0.5455255| 0.4931575| 0.5081995| 2.331985|
-|2  |varDiff(x,idxs)  | 0.816955| 0.8307265| 0.9269753| 0.8652340| 0.9118635| 2.992522|
-|3  |varDiff(x[idxs]) | 0.818577| 0.8362295| 0.9190644| 0.8666605| 0.9064615| 2.836035|
+|1  |varDiff_x_S      | 0.452595| 0.4679225| 0.5396963| 0.4822780| 0.5023910| 2.224567|
+|3  |varDiff(x[idxs]) | 0.815216| 0.8257180| 0.8889287| 0.8413215| 0.8678290| 2.576715|
+|2  |varDiff(x,idxs)  | 0.813588| 0.8276860| 0.9071743| 0.8445410| 0.8748755| 2.775883|
 
 
 |   |expr             |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |varDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|2  |varDiff(x,idxs)  | 1.806499| 1.773927| 1.699234| 1.754478| 1.794302| 1.283251|
-|3  |varDiff(x[idxs]) | 1.810086| 1.785678| 1.684732| 1.757371| 1.783673| 1.216146|
+|3  |varDiff(x[idxs]) | 1.801204| 1.764647| 1.647091| 1.744474| 1.727398| 1.158300|
+|2  |varDiff(x,idxs)  | 1.797607| 1.768853| 1.680898| 1.751150| 1.741424| 1.247831|
 _Figure: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])() on double+n=100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/varDiff_x_S,double,n=100000,benchmark.png)
 
@@ -328,8 +328,8 @@ _Figure: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])()
 > x_S <- x[idxs]
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1742639 93.1    2637877 140.9  2637877 140.9
-Vcells 3774863 28.8    8726168  66.6 86222569 657.9
+Ncells 1742603 93.1    2637877 140.9  2637877 140.9
+Vcells 3774874 28.9    8726176  66.6 86222577 657.9
 > stats <- microbenchmark(varDiff_x_S = varDiff(x_S), `varDiff(x,idxs)` = varDiff(x, idxs = idxs), 
 +     `varDiff(x[idxs])` = varDiff(x[idxs]), unit = "ms")
 ```
@@ -338,18 +338,18 @@ _Table: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])() 
 
 
 
-|   |expr             |       min|       lq|      mean|    median|        uq|        max|
-|:--|:----------------|---------:|--------:|---------:|---------:|---------:|----------:|
-|1  |varDiff_x_S      |  4.582899|  4.60085|  4.960098|  4.618676|  4.748776|   6.772868|
-|2  |varDiff(x,idxs)  | 14.645963| 14.87888| 18.692522| 16.583346| 17.366398| 140.481716|
-|3  |varDiff(x[idxs]) | 14.654301| 14.96145| 18.670300| 16.697520| 17.236345| 139.335125|
+|   |expr             |       min|        lq|      mean|    median|        uq|        max|
+|:--|:----------------|---------:|---------:|---------:|---------:|---------:|----------:|
+|1  |varDiff_x_S      |  4.578658|  4.606788|  5.125989|  4.704182|  5.193289|   8.096248|
+|2  |varDiff(x,idxs)  | 14.509330| 14.674034| 15.536373| 15.039065| 16.335608|  17.846103|
+|3  |varDiff(x[idxs]) | 14.480240| 14.682536| 20.341575| 16.268644| 16.360192| 132.391306|
 
 
-|   |expr             |      min|       lq|     mean|   median|       uq|      max|
-|:--|:----------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |varDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
-|2  |varDiff(x,idxs)  | 3.195786| 3.233941| 3.768579| 3.590498| 3.657026| 20.74184|
-|3  |varDiff(x[idxs]) | 3.197605| 3.251887| 3.764099| 3.615218| 3.629639| 20.57254|
+|   |expr             |      min|       lq|     mean|   median|       uq|       max|
+|:--|:----------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |varDiff_x_S      | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|2  |varDiff(x,idxs)  | 3.168905| 3.185307| 3.030902| 3.196956| 3.145522|  2.204244|
+|3  |varDiff(x[idxs]) | 3.162551| 3.187153| 3.968322| 3.458336| 3.150256| 16.352180|
 _Figure: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])() on double+n=1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/varDiff_x_S,double,n=1000000,benchmark.png)
 
@@ -361,7 +361,7 @@ _Figure: Benchmarking of varDiff_x_S(), varDiff(x,idxs)() and varDiff(x[idxs])()
 ```r
 R version 3.2.1 RC (2015-06-10 r68509)
 Platform: x86_64-pc-linux-gnu (64-bit)
-Running under: Ubuntu 14.04.2 LTS
+Running under: Ubuntu 14.04.3 LTS
 
 locale:
  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
@@ -394,7 +394,7 @@ loaded via a namespace (and not attached):
 [34] xtable_1.7-4         labeling_0.3         stringi_0.4-1       
 [37] munsell_0.4.2       
 ```
-Total processing time was 13.03 secs.
+Total processing time was 12.7 secs.
 
 
 ### Reproducibility
@@ -411,7 +411,7 @@ html <- matrixStats:::benchmark('varDiff_subset')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Dongcan Jiang. Last updated on 2015-07-28 00:13:21 (+0800 UTC). Powered by [RSP].
+Copyright Dongcan Jiang. Last updated on 2015-08-18 15:42:10 (+0800 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

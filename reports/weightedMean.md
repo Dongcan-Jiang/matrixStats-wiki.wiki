@@ -59,8 +59,8 @@ This report benchmark the performance of weightedMean() against alternative meth
 > w <- runif(length(x))
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1742747 93.1    2637877 140.9  2637877 140.9
-Vcells 2168660 16.6   13356550 102.0 86222569 657.9
+Ncells 1742711 93.1    2637877 140.9  2637877 140.9
+Vcells 2168672 16.6   13356636 102.0 86222577 657.9
 > stats <- microbenchmark(weightedMean = weightedMean(x, w = w, na.rm = FALSE), `stats::weighted.mean` = weighted.mean(x, 
 +     w = w, na.rm = FALSE), `stats:::weighted.mean.default` = weighted.mean.default(x, w = w, na.rm = FALSE), 
 +     unit = "ms")
@@ -70,18 +70,18 @@ _Table: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weigh
 
 
 
-|   |expr                          |      min|        lq|      mean|    median|        uq|      max|
-|:--|:-----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |weightedMean                  | 0.004931| 0.0053785| 0.0067349| 0.0060100| 0.0064530| 0.079823|
-|3  |stats:::weighted.mean.default | 0.016793| 0.0174400| 0.0182318| 0.0177325| 0.0184565| 0.027131|
-|2  |stats::weighted.mean          | 0.019616| 0.0203770| 0.0215381| 0.0212300| 0.0218520| 0.041761|
+|   |expr                          |      min|        lq|      mean|    median|       uq|      max|
+|:--|:-----------------------------|--------:|---------:|---------:|---------:|--------:|--------:|
+|1  |weightedMean                  | 0.004824| 0.0053465| 0.0067254| 0.0061335| 0.006445| 0.080225|
+|3  |stats:::weighted.mean.default | 0.016676| 0.0176030| 0.0183303| 0.0180260| 0.018560| 0.028566|
+|2  |stats::weighted.mean          | 0.019573| 0.0206385| 0.0214064| 0.0210630| 0.021650| 0.042094|
 
 
 |   |expr                          |      min|       lq|     mean|   median|       uq|       max|
 |:--|:-----------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
 |1  |weightedMean                  | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|3  |stats:::weighted.mean.default | 3.405597| 3.242540| 2.707057| 2.950499| 2.860143| 0.3398895|
-|2  |stats::weighted.mean          | 3.978098| 3.788603| 3.197973| 3.532446| 3.386332| 0.5231700|
+|3  |stats:::weighted.mean.default | 3.456882| 3.292434| 2.725548| 2.938942| 2.879752| 0.3560735|
+|2  |stats::weighted.mean          | 4.057421| 3.860189| 3.182940| 3.434092| 3.359193| 0.5246993|
 _Figure: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weighted.mean.default() on integer+n=1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/weightedMean,integer,n=1000,benchmark.png)
 
@@ -92,8 +92,8 @@ _Figure: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weig
 > w <- runif(length(x))
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1742809 93.1    2637877 140.9  2637877 140.9
-Vcells 2178306 16.7    6838553  52.2 86222569 657.9
+Ncells 1742773 93.1    2637877 140.9  2637877 140.9
+Vcells 2178318 16.7    6838596  52.2 86222577 657.9
 > stats <- microbenchmark(weightedMean = weightedMean(x, w = w, na.rm = FALSE), `stats::weighted.mean` = weighted.mean(x, 
 +     w = w, na.rm = FALSE), `stats:::weighted.mean.default` = weighted.mean.default(x, w = w, na.rm = FALSE), 
 +     unit = "ms")
@@ -105,16 +105,16 @@ _Table: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weigh
 
 |   |expr                          |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |weightedMean                  | 0.030178| 0.0308635| 0.0323400| 0.0323285| 0.0328975| 0.051359|
-|3  |stats:::weighted.mean.default | 0.157054| 0.1577950| 0.1613739| 0.1581395| 0.1589370| 0.192820|
-|2  |stats::weighted.mean          | 0.161416| 0.1621290| 0.1853922| 0.1626010| 0.1637680| 2.117572|
+|1  |weightedMean                  | 0.027543| 0.0283890| 0.0300339| 0.0298615| 0.0304105| 0.048266|
+|3  |stats:::weighted.mean.default | 0.144283| 0.1453770| 0.1523641| 0.1457850| 0.1503330| 0.233156|
+|2  |stats::weighted.mean          | 0.148145| 0.1489715| 0.1742353| 0.1499625| 0.1578865| 1.978520|
 
 
 |   |expr                          |      min|       lq|     mean|   median|       uq|       max|
 |:--|:-----------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
 |1  |weightedMean                  | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|3  |stats:::weighted.mean.default | 5.204255| 5.112673| 4.989920| 4.891644| 4.831279|  3.754357|
-|2  |stats::weighted.mean          | 5.348797| 5.253098| 5.732602| 5.029649| 4.978129| 41.230787|
+|3  |stats:::weighted.mean.default | 5.238463| 5.120892| 5.073076| 4.882039| 4.943457|  4.830647|
+|2  |stats::weighted.mean          | 5.378681| 5.247508| 5.801294| 5.021935| 5.191842| 40.992003|
 _Figure: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weighted.mean.default() on integer+n=10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/weightedMean,integer,n=10000,benchmark.png)
 
@@ -125,8 +125,8 @@ _Figure: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weig
 > w <- runif(length(x))
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1742821 93.1    2637877 140.9  2637877 140.9
-Vcells 2268826 17.4    6838553  52.2 86222569 657.9
+Ncells 1742785 93.1    2637877 140.9  2637877 140.9
+Vcells 2268838 17.4    6838596  52.2 86222577 657.9
 > stats <- microbenchmark(weightedMean = weightedMean(x, w = w, na.rm = FALSE), `stats::weighted.mean` = weighted.mean(x, 
 +     w = w, na.rm = FALSE), `stats:::weighted.mean.default` = weighted.mean.default(x, w = w, na.rm = FALSE), 
 +     unit = "ms")
@@ -136,18 +136,18 @@ _Table: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weigh
 
 
 
-|   |expr                          |      min|        lq|      mean|    median|        uq|      max|
-|:--|:-----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |weightedMean                  | 0.254392| 0.2556815| 0.2660983| 0.2638885| 0.2708145| 0.328492|
-|3  |stats:::weighted.mean.default | 1.420678| 1.4283115| 1.6179099| 1.4366815| 1.4548150| 3.458158|
-|2  |stats::weighted.mean          | 1.431626| 1.4451455| 1.5784371| 1.4532750| 1.4708890| 3.701887|
+|   |expr                          |      min|       lq|      mean|   median|       uq|      max|
+|:--|:-----------------------------|--------:|--------:|---------:|--------:|--------:|--------:|
+|1  |weightedMean                  | 0.254594| 0.258939| 0.2663702| 0.267191| 0.270908| 0.304293|
+|2  |stats::weighted.mean          | 1.432295| 1.442824| 1.5720915| 1.460273| 1.483591| 3.277476|
+|3  |stats:::weighted.mean.default | 1.421841| 1.438401| 1.6214672| 1.468573| 1.485136| 3.225245|
 
 
 |   |expr                          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-----------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |weightedMean                  | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
-|3  |stats:::weighted.mean.default | 5.584602| 5.586292| 6.080122| 5.444275| 5.371998| 10.52737|
-|2  |stats::weighted.mean          | 5.627638| 5.652132| 5.931782| 5.507155| 5.431353| 11.26934|
+|2  |stats::weighted.mean          | 5.625800| 5.572063| 5.901904| 5.465278| 5.476365| 10.77079|
+|3  |stats:::weighted.mean.default | 5.584739| 5.554980| 6.087269| 5.496340| 5.482068| 10.59914|
 _Figure: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weighted.mean.default() on integer+n=100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/weightedMean,integer,n=100000,benchmark.png)
 
@@ -158,8 +158,8 @@ _Figure: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weig
 > w <- runif(length(x))
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1742833 93.1    2637877 140.9  2637877 140.9
-Vcells 3168834 24.2    6838553  52.2 86222569 657.9
+Ncells 1742797 93.1    2637877 140.9  2637877 140.9
+Vcells 3168846 24.2    6838596  52.2 86222577 657.9
 > stats <- microbenchmark(weightedMean = weightedMean(x, w = w, na.rm = FALSE), `stats::weighted.mean` = weighted.mean(x, 
 +     w = w, na.rm = FALSE), `stats:::weighted.mean.default` = weighted.mean.default(x, w = w, na.rm = FALSE), 
 +     unit = "ms")
@@ -171,16 +171,16 @@ _Table: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weigh
 
 |   |expr                          |       min|        lq|      mean|    median|        uq|        max|
 |:--|:-----------------------------|---------:|---------:|---------:|---------:|---------:|----------:|
-|1  |weightedMean                  |  2.535123|  2.544068|  2.597748|  2.552084|  2.573927|   3.036442|
-|3  |stats:::weighted.mean.default | 14.445349| 16.483801| 17.974015| 16.526409| 16.734413| 139.556369|
-|2  |stats::weighted.mean          | 16.497065| 16.523006| 18.023785| 16.561543| 16.846180| 139.365452|
+|1  |weightedMean                  |  2.542505|  2.557053|  2.616243|  2.603394|  2.644579|   2.872347|
+|2  |stats::weighted.mean          | 16.213502| 16.334076| 16.542785| 16.367987| 16.601131|  17.999707|
+|3  |stats:::weighted.mean.default | 14.686104| 16.331961| 18.788079| 16.372870| 16.517853| 132.909863|
 
 
-|   |expr                          |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-----------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |weightedMean                  | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
-|3  |stats:::weighted.mean.default | 5.698086| 6.479308| 6.919076| 6.475652| 6.501509| 45.96049|
-|2  |stats::weighted.mean          | 6.507402| 6.494719| 6.938235| 6.489419| 6.544932| 45.89762|
+|   |expr                          |      min|       lq|     mean|   median|      uq|      max|
+|:--|:-----------------------------|--------:|--------:|--------:|--------:|-------:|--------:|
+|1  |weightedMean                  | 1.000000| 1.000000| 1.000000| 1.000000| 1.00000|  1.00000|
+|2  |stats::weighted.mean          | 6.376979| 6.387853| 6.323108| 6.287174| 6.27742|  6.26655|
+|3  |stats:::weighted.mean.default | 5.776234| 6.387026| 7.181321| 6.289049| 6.24593| 46.27222|
 _Figure: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weighted.mean.default() on integer+n=1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/weightedMean,integer,n=1000000,benchmark.png)
 
@@ -225,8 +225,8 @@ _Figure: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weig
 > w <- runif(length(x))
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1742845 93.1    2637877 140.9  2637877 140.9
-Vcells 2725819 20.8   11138640  85.0 86222569 657.9
+Ncells 1742809 93.1    2637877 140.9  2637877 140.9
+Vcells 2725828 20.8   11138648  85.0 86222577 657.9
 > stats <- microbenchmark(weightedMean = weightedMean(x, w = w, na.rm = FALSE), `stats::weighted.mean` = weighted.mean(x, 
 +     w = w, na.rm = FALSE), `stats:::weighted.mean.default` = weighted.mean.default(x, w = w, na.rm = FALSE), 
 +     unit = "ms")
@@ -236,18 +236,18 @@ _Table: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weigh
 
 
 
-|   |expr                          |      min|        lq|      mean|    median|        uq|      max|
-|:--|:-----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |weightedMean                  | 0.003931| 0.0044655| 0.0052320| 0.0051905| 0.0055330| 0.021636|
-|3  |stats:::weighted.mean.default | 0.015248| 0.0159790| 0.0165753| 0.0163195| 0.0166860| 0.025895|
-|2  |stats::weighted.mean          | 0.018173| 0.0189050| 0.0196637| 0.0195155| 0.0199795| 0.033418|
+|   |expr                          |      min|       lq|      mean|    median|        uq|      max|
+|:--|:-----------------------------|--------:|--------:|---------:|---------:|---------:|--------:|
+|1  |weightedMean                  | 0.003981| 0.004471| 0.0053166| 0.0053435| 0.0056720| 0.021165|
+|3  |stats:::weighted.mean.default | 0.015848| 0.016351| 0.0171149| 0.0167820| 0.0173215| 0.028232|
+|2  |stats::weighted.mean          | 0.018619| 0.019538| 0.0202604| 0.0200145| 0.0204080| 0.035208|
 
 
 |   |expr                          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-----------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |weightedMean                  | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |stats:::weighted.mean.default | 3.878911| 3.578323| 3.168068| 3.144109| 3.015724| 1.196848|
-|2  |stats::weighted.mean          | 4.622997| 4.233568| 3.758363| 3.759850| 3.610971| 1.544555|
+|3  |stats:::weighted.mean.default | 3.980909| 3.657124| 3.219163| 3.140638| 3.053861| 1.333900|
+|2  |stats::weighted.mean          | 4.676966| 4.369940| 3.810799| 3.745579| 3.598025| 1.663501|
 _Figure: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weighted.mean.default() on double+n=1000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/weightedMean,double,n=1000,benchmark.png)
 
@@ -258,8 +258,8 @@ _Figure: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weig
 > w <- runif(length(x))
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1742857 93.1    2637877 140.9  2637877 140.9
-Vcells 2734827 20.9    8910912  68.0 86222569 657.9
+Ncells 1742821 93.1    2637877 140.9  2637877 140.9
+Vcells 2734836 20.9    8910918  68.0 86222577 657.9
 > stats <- microbenchmark(weightedMean = weightedMean(x, w = w, na.rm = FALSE), `stats::weighted.mean` = weighted.mean(x, 
 +     w = w, na.rm = FALSE), `stats:::weighted.mean.default` = weighted.mean.default(x, w = w, na.rm = FALSE), 
 +     unit = "ms")
@@ -271,16 +271,16 @@ _Table: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weigh
 
 |   |expr                          |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-----------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |weightedMean                  | 0.018013| 0.0189130| 0.0203670| 0.0201420| 0.0205955| 0.041848|
-|3  |stats:::weighted.mean.default | 0.134034| 0.1348530| 0.1367265| 0.1351330| 0.1355410| 0.160593|
-|2  |stats::weighted.mean          | 0.138224| 0.1392015| 0.1599656| 0.1395035| 0.1400340| 2.085630|
+|1  |weightedMean                  | 0.017358| 0.0184355| 0.0198764| 0.0196380| 0.0203890| 0.041462|
+|3  |stats:::weighted.mean.default | 0.130680| 0.1320875| 0.1363622| 0.1329255| 0.1358915| 0.184254|
+|2  |stats::weighted.mean          | 0.134593| 0.1360340| 0.1599180| 0.1387680| 0.1415045| 2.028441|
 
 
-|   |expr                          |      min|       lq|     mean|   median|       uq|       max|
-|:--|:-----------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |weightedMean                  | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|3  |stats:::weighted.mean.default | 7.440959| 7.130175| 6.713140| 6.709016| 6.581098|  3.837531|
-|2  |stats::weighted.mean          | 7.673569| 7.360096| 7.854158| 6.926000| 6.799252| 49.838224|
+|   |expr                          |      min|       lq|     mean|  median|       uq|       max|
+|:--|:-----------------------------|--------:|--------:|--------:|-------:|--------:|---------:|
+|1  |weightedMean                  | 1.000000| 1.000000| 1.000000| 1.00000| 1.000000|  1.000000|
+|3  |stats:::weighted.mean.default | 7.528517| 7.164845| 6.860506| 6.76879| 6.664942|  4.443925|
+|2  |stats::weighted.mean          | 7.753946| 7.378916| 8.045615| 7.06630| 6.940237| 48.922893|
 _Figure: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weighted.mean.default() on double+n=10000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/weightedMean,double,n=10000,benchmark.png)
 
@@ -291,8 +291,8 @@ _Figure: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weig
 > w <- runif(length(x))
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1742869 93.1    2637877 140.9  2637877 140.9
-Vcells 2825202 21.6    8910912  68.0 86222569 657.9
+Ncells 1742833 93.1    2637877 140.9  2637877 140.9
+Vcells 2825210 21.6    8910918  68.0 86222577 657.9
 > stats <- microbenchmark(weightedMean = weightedMean(x, w = w, na.rm = FALSE), `stats::weighted.mean` = weighted.mean(x, 
 +     w = w, na.rm = FALSE), `stats:::weighted.mean.default` = weighted.mean.default(x, w = w, na.rm = FALSE), 
 +     unit = "ms")
@@ -302,18 +302,18 @@ _Table: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weigh
 
 
 
-|   |expr                          |      min|        lq|      mean|    median|       uq|      max|
-|:--|:-----------------------------|--------:|---------:|---------:|---------:|--------:|--------:|
-|1  |weightedMean                  | 0.155363| 0.1577335| 0.1643434| 0.1658445| 0.169918| 0.176160|
-|3  |stats:::weighted.mean.default | 1.300145| 1.3107360| 1.4618289| 1.3169405| 1.322985| 3.467946|
-|2  |stats::weighted.mean          | 1.311523| 1.3252020| 1.4376606| 1.3326905| 1.341977| 3.416796|
+|   |expr                          |      min|        lq|     mean|    median|        uq|      max|
+|:--|:-----------------------------|--------:|---------:|--------:|---------:|---------:|--------:|
+|1  |weightedMean                  | 0.151455| 0.1559545| 0.165772| 0.1678755| 0.1723745| 0.227184|
+|3  |stats:::weighted.mean.default | 1.298703| 1.3134890| 1.476156| 1.3312110| 1.3601210| 3.169996|
+|2  |stats::weighted.mean          | 1.303529| 1.3237275| 1.423381| 1.3422875| 1.3675850| 3.196893|
 
 
 |   |expr                          |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-----------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |weightedMean                  | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.00000|
-|3  |stats:::weighted.mean.default | 8.368434| 8.309814| 8.894969| 7.940815| 7.786017| 19.68634|
-|2  |stats::weighted.mean          | 8.441669| 8.401525| 8.747908| 8.035784| 7.897792| 19.39598|
+|3  |stats:::weighted.mean.default | 8.574844| 8.422258| 8.904739| 7.929752| 7.890500| 13.95343|
+|2  |stats::weighted.mean          | 8.606708| 8.487908| 8.586377| 7.995732| 7.933801| 14.07182|
 _Figure: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weighted.mean.default() on double+n=100000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/weightedMean,double,n=100000,benchmark.png)
 
@@ -324,8 +324,8 @@ _Figure: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weig
 > w <- runif(length(x))
 > gc()
           used (Mb) gc trigger  (Mb) max used  (Mb)
-Ncells 1742881 93.1    2637877 140.9  2637877 140.9
-Vcells 3725596 28.5    8910912  68.0 86222569 657.9
+Ncells 1742845 93.1    2637877 140.9  2637877 140.9
+Vcells 3725603 28.5    8910918  68.0 86222577 657.9
 > stats <- microbenchmark(weightedMean = weightedMean(x, w = w, na.rm = FALSE), `stats::weighted.mean` = weighted.mean(x, 
 +     w = w, na.rm = FALSE), `stats:::weighted.mean.default` = weighted.mean.default(x, w = w, na.rm = FALSE), 
 +     unit = "ms")
@@ -335,18 +335,18 @@ _Table: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weigh
 
 
 
-|   |expr                          |       min|        lq|      mean|    median|       uq|        max|
-|:--|:-----------------------------|---------:|---------:|---------:|---------:|--------:|----------:|
-|1  |weightedMean                  |  1.518495|  1.524432|  1.569677|  1.537967|  1.57143|   1.859674|
-|3  |stats:::weighted.mean.default | 14.113531| 15.777749| 22.152102| 15.822129| 16.43062| 138.945708|
-|2  |stats::weighted.mean          | 15.752380| 15.828382| 24.569001| 15.883104| 16.38543| 138.279185|
+|   |expr                          |       min|       lq|      mean|    median|        uq|        max|
+|:--|:-----------------------------|---------:|--------:|---------:|---------:|---------:|----------:|
+|1  |weightedMean                  |  1.523253|  1.54258|  1.588334|  1.572161|  1.616352|   1.746544|
+|2  |stats::weighted.mean          | 15.466502| 15.58673| 21.459502| 15.636405| 15.759277| 131.237539|
+|3  |stats:::weighted.mean.default | 14.054276| 15.60250| 22.713493| 15.658722| 16.099479| 131.665861|
 
 
-|   |expr                          |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-----------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |weightedMean                  |  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|  1.00000|
-|3  |stats:::weighted.mean.default |  9.29442| 10.34992| 14.11252| 10.28769| 10.45584| 74.71509|
-|2  |stats::weighted.mean          | 10.37368| 10.38313| 15.65227| 10.32733| 10.42708| 74.35668|
+|   |expr                          |       min|       lq|     mean|   median|       uq|      max|
+|:--|:-----------------------------|---------:|--------:|--------:|--------:|--------:|--------:|
+|1  |weightedMean                  |  1.000000|  1.00000|  1.00000| 1.000000| 1.000000|  1.00000|
+|2  |stats::weighted.mean          | 10.153600| 10.10433| 13.51069| 9.945804| 9.749904| 75.14127|
+|3  |stats:::weighted.mean.default |  9.226488| 10.11455| 14.30020| 9.959999| 9.960379| 75.38651|
 _Figure: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weighted.mean.default() on double+n=1000000 data.  Outliers are displayed as crosses.  Times are in milliseconds._
 ![](figures/weightedMean,double,n=1000000,benchmark.png)
 
@@ -358,7 +358,7 @@ _Figure: Benchmarking of weightedMean(), stats::weighted.mean() and stats:::weig
 ```r
 R version 3.2.1 RC (2015-06-10 r68509)
 Platform: x86_64-pc-linux-gnu (64-bit)
-Running under: Ubuntu 14.04.2 LTS
+Running under: Ubuntu 14.04.3 LTS
 
 locale:
  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
@@ -391,7 +391,7 @@ loaded via a namespace (and not attached):
 [34] xtable_1.7-4         labeling_0.3         stringi_0.4-1       
 [37] munsell_0.4.2       
 ```
-Total processing time was 14.91 secs.
+Total processing time was 14.43 secs.
 
 
 ### Reproducibility
@@ -408,7 +408,7 @@ html <- matrixStats:::benchmark('weightedMean')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Henrik Bengtsson. Last updated on 2015-07-28 00:13:37 (+0800 UTC). Powered by [RSP].
+Copyright Henrik Bengtsson. Last updated on 2015-08-18 15:42:26 (+0800 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');

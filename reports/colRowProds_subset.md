@@ -82,44 +82,44 @@ _Table: Benchmarking of colProds_X_S w/ direct(), colProds_X_S w/ expSumLog(), c
 
 |   |expr                                |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-----------------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colProds_X_S w/ direct              | 0.009558| 0.0106260| 0.0113106| 0.0113505| 0.0118100| 0.015709|
-|3  |colProds(X,rows,cols) w/ direct     | 0.010844| 0.0117055| 0.0123944| 0.0123910| 0.0129775| 0.016029|
-|5  |colProds(X[rows,cols]) w/ direct    | 0.010757| 0.0121420| 0.0127975| 0.0128600| 0.0132785| 0.015720|
-|2  |colProds_X_S w/ expSumLog           | 0.026643| 0.0276950| 0.0286695| 0.0280230| 0.0286435| 0.067195|
-|4  |colProds(X,rows,cols) w/ expSumLog  | 0.028231| 0.0289885| 0.0295863| 0.0294155| 0.0300230| 0.035467|
-|6  |colProds(X[rows,cols]) w/ expSumLog | 0.028473| 0.0293595| 0.0299224| 0.0298360| 0.0302190| 0.033863|
+|1  |colProds_X_S w/ direct              | 0.009664| 0.0111465| 0.0117692| 0.0118070| 0.0123315| 0.019313|
+|3  |colProds(X,rows,cols) w/ direct     | 0.010577| 0.0122365| 0.0132081| 0.0130320| 0.0138780| 0.020349|
+|5  |colProds(X[rows,cols]) w/ direct    | 0.011044| 0.0127690| 0.0137155| 0.0134575| 0.0141125| 0.029246|
+|2  |colProds_X_S w/ expSumLog           | 0.026921| 0.0291840| 0.0300673| 0.0297705| 0.0302355| 0.063571|
+|4  |colProds(X,rows,cols) w/ expSumLog  | 0.028222| 0.0308755| 0.0310754| 0.0311900| 0.0315070| 0.033835|
+|6  |colProds(X[rows,cols]) w/ expSumLog | 0.028156| 0.0310755| 0.0319288| 0.0316810| 0.0321180| 0.048157|
 
 
 |   |expr                                |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-----------------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
 |1  |colProds_X_S w/ direct              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |colProds(X,rows,cols) w/ direct     | 1.134547| 1.101590| 1.095819| 1.091670| 1.098857| 1.020371|
-|5  |colProds(X[rows,cols]) w/ direct    | 1.125445| 1.142669| 1.131458| 1.132990| 1.124344| 1.000700|
-|2  |colProds_X_S w/ expSumLog           | 2.787508| 2.606343| 2.534742| 2.468878| 2.425360| 4.277484|
-|4  |colProds(X,rows,cols) w/ expSumLog  | 2.953651| 2.728073| 2.615796| 2.591560| 2.542168| 2.257750|
-|6  |colProds(X[rows,cols]) w/ expSumLog | 2.978970| 2.762987| 2.645517| 2.628607| 2.558764| 2.155643|
+|3  |colProds(X,rows,cols) w/ direct     | 1.094474| 1.097789| 1.122256| 1.103752| 1.125411| 1.053643|
+|5  |colProds(X[rows,cols]) w/ direct    | 1.142798| 1.145561| 1.165368| 1.139790| 1.144427| 1.514317|
+|2  |colProds_X_S w/ expSumLog           | 2.785700| 2.618221| 2.554736| 2.521428| 2.451891| 3.291617|
+|4  |colProds(X,rows,cols) w/ expSumLog  | 2.920323| 2.769973| 2.640392| 2.641653| 2.555001| 1.751929|
+|6  |colProds(X[rows,cols]) w/ expSumLog | 2.913493| 2.787915| 2.712908| 2.683239| 2.604549| 2.493502|
 _Table: Benchmarking of rowProds_X_S w/ direct(), rowProds_X_S w/ expSumLog(), rowProds(X,cols,rows) w/ direct(), rowProds(X,cols,rows) w/ expSumLog(), rowProds(X[cols,rows]) w/ direct() and rowProds(X[cols,rows]) w/ expSumLog() on 10x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr                                |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-----------------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowProds_X_S w/ direct              | 0.010683| 0.0115605| 0.0122088| 0.0123335| 0.0126665| 0.017235|
-|3  |rowProds(X,cols,rows) w/ direct     | 0.011639| 0.0127120| 0.0134068| 0.0134195| 0.0139480| 0.017041|
-|5  |rowProds(X[cols,rows]) w/ direct    | 0.011783| 0.0130330| 0.0136948| 0.0137145| 0.0141625| 0.019773|
-|2  |rowProds_X_S w/ expSumLog           | 0.029252| 0.0300170| 0.0309958| 0.0304110| 0.0309620| 0.065879|
-|4  |rowProds(X,cols,rows) w/ expSumLog  | 0.030205| 0.0315950| 0.0321369| 0.0319790| 0.0324030| 0.041552|
-|6  |rowProds(X[cols,rows]) w/ expSumLog | 0.031017| 0.0317725| 0.0324144| 0.0322285| 0.0326025| 0.039074|
+|1  |rowProds_X_S w/ direct              | 0.009400| 0.0105730| 0.0113292| 0.0112945| 0.0119255| 0.019299|
+|3  |rowProds(X,cols,rows) w/ direct     | 0.010626| 0.0116475| 0.0127333| 0.0124300| 0.0130535| 0.022295|
+|5  |rowProds(X[cols,rows]) w/ direct    | 0.010774| 0.0121245| 0.0131019| 0.0128760| 0.0133130| 0.030075|
+|2  |rowProds_X_S w/ expSumLog           | 0.026636| 0.0273565| 0.0295112| 0.0278950| 0.0297505| 0.059150|
+|4  |rowProds(X,cols,rows) w/ expSumLog  | 0.027978| 0.0286235| 0.0298725| 0.0291000| 0.0309040| 0.048332|
+|6  |rowProds(X[cols,rows]) w/ expSumLog | 0.027926| 0.0289210| 0.0307074| 0.0301390| 0.0315670| 0.048465|
 
 
-|   |expr                                |      min|       lq|     mean|   median|       uq|       max|
-|:--|:-----------------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |rowProds_X_S w/ direct              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|3  |rowProds(X,cols,rows) w/ direct     | 1.089488| 1.099606| 1.098124| 1.088053| 1.101172| 0.9887438|
-|5  |rowProds(X[cols,rows]) w/ direct    | 1.102967| 1.127373| 1.121716| 1.111971| 1.118107| 1.1472585|
-|2  |rowProds_X_S w/ expSumLog           | 2.738182| 2.596514| 2.538808| 2.465723| 2.444401| 3.8223963|
-|4  |rowProds(X,cols,rows) w/ expSumLog  | 2.827389| 2.733013| 2.632272| 2.592857| 2.558165| 2.4109080|
-|6  |rowProds(X[cols,rows]) w/ expSumLog | 2.903398| 2.748367| 2.655005| 2.613086| 2.573915| 2.2671308|
+|   |expr                                |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-----------------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |rowProds_X_S w/ direct              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|3  |rowProds(X,cols,rows) w/ direct     | 1.130426| 1.101627| 1.123937| 1.100536| 1.094587| 1.155241|
+|5  |rowProds(X[cols,rows]) w/ direct    | 1.146170| 1.146742| 1.156476| 1.140024| 1.116347| 1.558371|
+|2  |rowProds_X_S w/ expSumLog           | 2.833617| 2.587392| 2.604885| 2.469786| 2.494696| 3.064926|
+|4  |rowProds(X,cols,rows) w/ expSumLog  | 2.976383| 2.707226| 2.636777| 2.576475| 2.591422| 2.504379|
+|6  |rowProds(X[cols,rows]) w/ expSumLog | 2.970851| 2.735364| 2.710468| 2.668467| 2.647017| 2.511270|
 _Figure: Benchmarking of colProds_X_S w/ direct(), colProds_X_S w/ expSumLog(), colProds(X,rows,cols) w/ direct(), colProds(X,rows,cols) w/ expSumLog(), colProds(X[rows,cols]) w/ direct() and colProds(X[rows,cols]) w/ expSumLog() on 10x10 data  as well as rowProds_X_S w/ direct(), rowProds_X_S w/ expSumLog(), rowProds(X,cols,rows) w/ direct(), rowProds(X,cols,rows) w/ expSumLog(), rowProds(X[cols,rows]) w/ direct() and rowProds(X[cols,rows]) w/ expSumLog() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colProds_X_S w/ direct,10x10,benchmark.png)
@@ -128,16 +128,16 @@ _Table: Benchmarking of colProds_X_S w/ direct() and rowProds_X_S w/ direct() on
 
 
 
-|   |expr                   |    min|      lq|     mean|  median|      uq|    max|
-|:--|:----------------------|------:|-------:|--------:|-------:|-------:|------:|
-|1  |colProds_X_S w/ direct |  9.558| 10.6260| 11.31062| 11.3505| 11.8100| 15.709|
-|2  |rowProds_X_S w/ direct | 10.683| 11.5605| 12.20880| 12.3335| 12.6665| 17.235|
+|   |expr                   |   min|      lq|     mean|  median|      uq|    max|
+|:--|:----------------------|-----:|-------:|--------:|-------:|-------:|------:|
+|2  |rowProds_X_S w/ direct | 9.400| 10.5730| 11.32918| 11.2945| 11.9255| 19.299|
+|1  |colProds_X_S w/ direct | 9.664| 11.1465| 11.76923| 11.8070| 12.3315| 19.313|
 
 
-|   |expr                   |      min|       lq|    mean|   median|       uq|      max|
-|:--|:----------------------|--------:|--------:|-------:|--------:|--------:|--------:|
-|1  |colProds_X_S w/ direct | 1.000000| 1.000000| 1.00000| 1.000000| 1.000000| 1.000000|
-|2  |rowProds_X_S w/ direct | 1.117702| 1.087945| 1.07941| 1.086604| 1.072523| 1.097142|
+|   |expr                   |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowProds_X_S w/ direct | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colProds_X_S w/ direct | 1.028085| 1.054242| 1.038842| 1.045376| 1.034045| 1.000725|
 _Figure: Benchmarking of colProds_X_S w/ direct() and rowProds_X_S w/ direct() on 10x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colProds_X_S w/ direct_vs_rowProds_X_S w/ direct,10x10,benchmark.png)
@@ -172,44 +172,44 @@ _Table: Benchmarking of colProds_X_S w/ direct(), colProds_X_S w/ expSumLog(), c
 
 |   |expr                                |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-----------------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |colProds_X_S w/ direct              | 0.109700| 0.1138235| 0.1813567| 0.1171625| 0.1222255| 3.335773|
-|3  |colProds(X,rows,cols) w/ direct     | 0.126951| 0.1305170| 0.1350099| 0.1336795| 0.1387650| 0.168315|
-|5  |colProds(X[rows,cols]) w/ direct    | 0.127134| 0.1314750| 0.2010278| 0.1345915| 0.1402875| 3.506512|
-|2  |colProds_X_S w/ expSumLog           | 0.453283| 0.4636420| 0.4822944| 0.4749500| 0.5003615| 0.635911|
-|6  |colProds(X[rows,cols]) w/ expSumLog | 0.471526| 0.4814265| 0.4979209| 0.4918965| 0.5137095| 0.577833|
-|4  |colProds(X,rows,cols) w/ expSumLog  | 0.471787| 0.4857885| 0.4990018| 0.4929090| 0.5064670| 0.674078|
+|1  |colProds_X_S w/ direct              | 0.109509| 0.1115750| 0.1141048| 0.1129395| 0.1148905| 0.168016|
+|3  |colProds(X,rows,cols) w/ direct     | 0.126277| 0.1283770| 0.1588558| 0.1294680| 0.1321615| 2.901139|
+|5  |colProds(X[rows,cols]) w/ direct    | 0.127210| 0.1288775| 0.1597507| 0.1302335| 0.1331805| 2.920167|
+|2  |colProds_X_S w/ expSumLog           | 0.451489| 0.4568165| 0.4936848| 0.4609400| 0.4698845| 3.379747|
+|4  |colProds(X,rows,cols) w/ expSumLog  | 0.469455| 0.4733835| 0.4848879| 0.4778745| 0.4887135| 0.572970|
+|6  |colProds(X[rows,cols]) w/ expSumLog | 0.467434| 0.4749285| 0.5110226| 0.4782290| 0.4873670| 3.286845|
 
 
-|   |expr                                |      min|       lq|      mean|   median|       uq|       max|
-|:--|:-----------------------------------|--------:|--------:|---------:|--------:|--------:|---------:|
-|1  |colProds_X_S w/ direct              | 1.000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
-|3  |colProds(X,rows,cols) w/ direct     | 1.157256| 1.146661| 0.7444438| 1.140975| 1.135320| 0.0504576|
-|5  |colProds(X[rows,cols]) w/ direct    | 1.158924| 1.155078| 1.1084663| 1.148759| 1.147776| 1.0511842|
-|2  |colProds_X_S w/ expSumLog           | 4.132024| 4.073342| 2.6593691| 4.053771| 4.093757| 0.1906338|
-|6  |colProds(X[rows,cols]) w/ expSumLog | 4.298323| 4.229588| 2.7455334| 4.198412| 4.202965| 0.1732231|
-|4  |colProds(X,rows,cols) w/ expSumLog  | 4.300702| 4.267910| 2.7514934| 4.207054| 4.143710| 0.2020755|
+|   |expr                                |      min|       lq|     mean|   median|       uq|       max|
+|:--|:-----------------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |colProds_X_S w/ direct              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|3  |colProds(X,rows,cols) w/ direct     | 1.153120| 1.150589| 1.392192| 1.146348| 1.150326| 17.267040|
+|5  |colProds(X[rows,cols]) w/ direct    | 1.161640| 1.155075| 1.400035| 1.153126| 1.159195| 17.380291|
+|2  |colProds_X_S w/ expSumLog           | 4.122848| 4.094255| 4.326591| 4.081300| 4.089846| 20.115626|
+|4  |colProds(X,rows,cols) w/ expSumLog  | 4.286908| 4.242738| 4.249497| 4.231243| 4.253733|  3.410211|
+|6  |colProds(X[rows,cols]) w/ expSumLog | 4.268453| 4.256585| 4.478538| 4.234382| 4.242013| 19.562690|
 _Table: Benchmarking of rowProds_X_S w/ direct(), rowProds_X_S w/ expSumLog(), rowProds(X,cols,rows) w/ direct(), rowProds(X,cols,rows) w/ expSumLog(), rowProds(X[cols,rows]) w/ direct() and rowProds(X[cols,rows]) w/ expSumLog() on 100x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr                                |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-----------------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowProds_X_S w/ direct              | 0.095415| 0.0999065| 0.1365947| 0.1049940| 0.1083695| 3.227260|
-|3  |rowProds(X,cols,rows) w/ direct     | 0.111869| 0.1215745| 0.1244699| 0.1241095| 0.1279820| 0.150547|
-|5  |rowProds(X[cols,rows]) w/ direct    | 0.112465| 0.1199140| 0.1562299| 0.1247285| 0.1283395| 3.351781|
-|2  |rowProds_X_S w/ expSumLog           | 0.448987| 0.4753555| 0.4846449| 0.4901285| 0.4950470| 0.552760|
-|4  |rowProds(X,cols,rows) w/ expSumLog  | 0.462264| 0.4934290| 0.5330835| 0.5063060| 0.5099890| 3.652236|
-|6  |rowProds(X[cols,rows]) w/ expSumLog | 0.461662| 0.4864165| 0.5324844| 0.5072795| 0.5119275| 3.688319|
+|1  |rowProds_X_S w/ direct              | 0.094289| 0.0974905| 0.1014857| 0.0987985| 0.1007200| 0.205668|
+|3  |rowProds(X,cols,rows) w/ direct     | 0.110297| 0.1129365| 0.1697689| 0.1144345| 0.1166130| 2.876171|
+|5  |rowProds(X[cols,rows]) w/ direct    | 0.110992| 0.1142440| 0.1445508| 0.1160065| 0.1180935| 2.854386|
+|2  |rowProds_X_S w/ expSumLog           | 0.442923| 0.4470540| 0.4558183| 0.4506355| 0.4605745| 0.529205|
+|4  |rowProds(X,cols,rows) w/ expSumLog  | 0.458499| 0.4635400| 0.5002930| 0.4677930| 0.4744255| 3.357029|
+|6  |rowProds(X[cols,rows]) w/ expSumLog | 0.458524| 0.4645355| 0.4740750| 0.4682220| 0.4796175| 0.521199|
 
 
-|   |expr                                |      min|       lq|      mean|   median|       uq|       max|
-|:--|:-----------------------------------|--------:|--------:|---------:|--------:|--------:|---------:|
-|1  |rowProds_X_S w/ direct              | 1.000000| 1.000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
-|3  |rowProds(X,cols,rows) w/ direct     | 1.172447| 1.216883| 0.9112349| 1.182063| 1.180978| 0.0466486|
-|5  |rowProds(X[cols,rows]) w/ direct    | 1.178693| 1.200262| 1.1437473| 1.187958| 1.184277| 1.0385841|
-|2  |rowProds_X_S w/ expSumLog           | 4.705623| 4.758004| 3.5480495| 4.668157| 4.568140| 0.1712784|
-|4  |rowProds(X,cols,rows) w/ expSumLog  | 4.844773| 4.938908| 3.9026644| 4.822237| 4.706020| 1.1316832|
-|6  |rowProds(X[cols,rows]) w/ expSumLog | 4.838464| 4.868717| 3.8982783| 4.831509| 4.723908| 1.1428639|
+|   |expr                                |      min|       lq|     mean|   median|       uq|       max|
+|:--|:-----------------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |rowProds_X_S w/ direct              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|3  |rowProds(X,cols,rows) w/ direct     | 1.169776| 1.158436| 1.672835| 1.158262| 1.157794| 13.984533|
+|5  |rowProds(X[cols,rows]) w/ direct    | 1.177147| 1.171847| 1.424346| 1.174173| 1.172493| 13.878610|
+|2  |rowProds_X_S w/ expSumLog           | 4.697504| 4.585616| 4.491452| 4.561157| 4.572821|  2.573103|
+|4  |rowProds(X,cols,rows) w/ expSumLog  | 4.862699| 4.754720| 4.929688| 4.734819| 4.710341| 16.322564|
+|6  |rowProds(X[cols,rows]) w/ expSumLog | 4.862964| 4.764931| 4.671347| 4.739161| 4.761889|  2.534176|
 _Figure: Benchmarking of colProds_X_S w/ direct(), colProds_X_S w/ expSumLog(), colProds(X,rows,cols) w/ direct(), colProds(X,rows,cols) w/ expSumLog(), colProds(X[rows,cols]) w/ direct() and colProds(X[rows,cols]) w/ expSumLog() on 100x100 data  as well as rowProds_X_S w/ direct(), rowProds_X_S w/ expSumLog(), rowProds(X,cols,rows) w/ direct(), rowProds(X,cols,rows) w/ expSumLog(), rowProds(X[cols,rows]) w/ direct() and rowProds(X[cols,rows]) w/ expSumLog() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colProds_X_S w/ direct,100x100,benchmark.png)
@@ -218,16 +218,16 @@ _Table: Benchmarking of colProds_X_S w/ direct() and rowProds_X_S w/ direct() on
 
 
 
-|   |expr                   |     min|       lq|     mean|   median|       uq|      max|
-|:--|:----------------------|-------:|--------:|--------:|--------:|--------:|--------:|
-|2  |rowProds_X_S w/ direct |  95.415|  99.9065| 136.5948| 104.9940| 108.3695| 3227.260|
-|1  |colProds_X_S w/ direct | 109.700| 113.8235| 181.3567| 117.1625| 122.2255| 3335.773|
+|   |expr                   |     min|       lq|     mean|   median|       uq|     max|
+|:--|:----------------------|-------:|--------:|--------:|--------:|--------:|-------:|
+|2  |rowProds_X_S w/ direct |  94.289|  97.4905| 101.4857|  98.7985| 100.7200| 205.668|
+|1  |colProds_X_S w/ direct | 109.509| 111.5750| 114.1048| 112.9395| 114.8905| 168.016|
 
 
-|   |expr                   |      min|     lq|     mean|   median|       uq|      max|
-|:--|:----------------------|--------:|------:|--------:|--------:|--------:|--------:|
-|2  |rowProds_X_S w/ direct | 1.000000| 1.0000| 1.000000| 1.000000| 1.000000| 1.000000|
-|1  |colProds_X_S w/ direct | 1.149714| 1.1393| 1.327699| 1.115897| 1.127859| 1.033624|
+|   |expr                   |      min|      lq|     mean|  median|       uq|       max|
+|:--|:----------------------|--------:|-------:|--------:|-------:|--------:|---------:|
+|2  |rowProds_X_S w/ direct | 1.000000| 1.00000| 1.000000| 1.00000| 1.000000| 1.0000000|
+|1  |colProds_X_S w/ direct | 1.161419| 1.14447| 1.124343| 1.14313| 1.140692| 0.8169283|
 _Figure: Benchmarking of colProds_X_S w/ direct() and rowProds_X_S w/ direct() on 100x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colProds_X_S w/ direct_vs_rowProds_X_S w/ direct,100x100,benchmark.png)
@@ -260,46 +260,46 @@ _Table: Benchmarking of colProds_X_S w/ direct(), colProds_X_S w/ expSumLog(), c
 
 
 
-|   |expr                                |      min|       lq|      mean|    median|        uq|      max|
-|:--|:-----------------------------------|--------:|--------:|---------:|---------:|---------:|--------:|
-|1  |colProds_X_S w/ direct              | 0.049412| 0.051794| 0.0539057| 0.0531190| 0.0555620| 0.069955|
-|3  |colProds(X,rows,cols) w/ direct     | 0.071624| 0.074474| 0.0765730| 0.0761545| 0.0787835| 0.083290|
-|5  |colProds(X[rows,cols]) w/ direct    | 0.071708| 0.073981| 0.1097777| 0.0763245| 0.0786100| 1.767792|
-|2  |colProds_X_S w/ expSumLog           | 0.248244| 0.256332| 0.2629103| 0.2629290| 0.2727890| 0.283734|
-|4  |colProds(X,rows,cols) w/ expSumLog  | 0.270406| 0.273297| 0.2842080| 0.2809450| 0.2915285| 0.319069|
-|6  |colProds(X[rows,cols]) w/ expSumLog | 0.270095| 0.274010| 0.3015979| 0.2815940| 0.2964750| 1.948148|
+|   |expr                                |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-----------------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colProds_X_S w/ direct              | 0.049727| 0.0513095| 0.0528120| 0.0519685| 0.0529405| 0.073142|
+|3  |colProds(X,rows,cols) w/ direct     | 0.070665| 0.0723010| 0.0735879| 0.0730875| 0.0738450| 0.113100|
+|5  |colProds(X[rows,cols]) w/ direct    | 0.070899| 0.0725145| 0.0891946| 0.0733230| 0.0743665| 1.525739|
+|2  |colProds_X_S w/ expSumLog           | 0.247559| 0.2490215| 0.2679420| 0.2498745| 0.2555345| 1.784430|
+|4  |colProds(X,rows,cols) w/ expSumLog  | 0.268519| 0.2700165| 0.2731052| 0.2709605| 0.2721610| 0.327116|
+|6  |colProds(X[rows,cols]) w/ expSumLog | 0.268568| 0.2706280| 0.3055652| 0.2718315| 0.2772160| 1.834755|
 
 
 |   |expr                                |      min|       lq|     mean|   median|       uq|       max|
 |:--|:-----------------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
 |1  |colProds_X_S w/ direct              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|3  |colProds(X,rows,cols) w/ direct     | 1.449526| 1.437889| 1.420499| 1.433658| 1.417938|  1.190622|
-|5  |colProds(X[rows,cols]) w/ direct    | 1.451226| 1.428370| 2.036476| 1.436859| 1.414816| 25.270417|
-|2  |colProds_X_S w/ expSumLog           | 5.023962| 4.949067| 4.877223| 4.949811| 4.909632|  4.055950|
-|4  |colProds(X,rows,cols) w/ expSumLog  | 5.472476| 5.276615| 5.272316| 5.288974| 5.246904|  4.561061|
-|6  |colProds(X[rows,cols]) w/ expSumLog | 5.466182| 5.290381| 5.594913| 5.301192| 5.335931| 27.848588|
+|3  |colProds(X,rows,cols) w/ direct     | 1.421059| 1.409115| 1.393393| 1.406381| 1.394868|  1.546307|
+|5  |colProds(X[rows,cols]) w/ direct    | 1.425765| 1.413276| 1.688907| 1.410912| 1.404718| 20.859957|
+|2  |colProds_X_S w/ expSumLog           | 4.978362| 4.853321| 5.073504| 4.808192| 4.826824| 24.396790|
+|4  |colProds(X,rows,cols) w/ expSumLog  | 5.399863| 5.262505| 5.171270| 5.213937| 5.140885|  4.472341|
+|6  |colProds(X[rows,cols]) w/ expSumLog | 5.400849| 5.274423| 5.785902| 5.230697| 5.236369| 25.084835|
 _Table: Benchmarking of rowProds_X_S w/ direct(), rowProds_X_S w/ expSumLog(), rowProds(X,cols,rows) w/ direct(), rowProds(X,cols,rows) w/ expSumLog(), rowProds(X[cols,rows]) w/ direct() and rowProds(X[cols,rows]) w/ expSumLog() on 1000x10 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
 |   |expr                                |      min|        lq|      mean|    median|        uq|      max|
 |:--|:-----------------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
-|1  |rowProds_X_S w/ direct              | 0.033665| 0.0352905| 0.0534414| 0.0364460| 0.0371685| 1.735531|
-|3  |rowProds(X,cols,rows) w/ direct     | 0.053177| 0.0549530| 0.0567602| 0.0557365| 0.0569860| 0.088099|
-|5  |rowProds(X[cols,rows]) w/ direct    | 0.053153| 0.0549840| 0.0563748| 0.0559180| 0.0572080| 0.073669|
-|2  |rowProds_X_S w/ expSumLog           | 0.233400| 0.2354775| 0.2388178| 0.2362130| 0.2375490| 0.310405|
-|6  |rowProds(X[cols,rows]) w/ expSumLog | 0.253448| 0.2553590| 0.3019042| 0.2563060| 0.2581935| 4.603336|
-|4  |rowProds(X,cols,rows) w/ expSumLog  | 0.253461| 0.2554120| 0.2920176| 0.2565450| 0.2583640| 1.971491|
+|1  |rowProds_X_S w/ direct              | 0.034004| 0.0354770| 0.0366369| 0.0362690| 0.0369975| 0.065190|
+|3  |rowProds(X,cols,rows) w/ direct     | 0.053036| 0.0546490| 0.0865423| 0.0552775| 0.0567170| 1.625445|
+|5  |rowProds(X[cols,rows]) w/ direct    | 0.052793| 0.0547645| 0.0558431| 0.0554665| 0.0566655| 0.074165|
+|2  |rowProds_X_S w/ expSumLog           | 0.231882| 0.2337440| 0.2393388| 0.2351800| 0.2414435| 0.301664|
+|4  |rowProds(X,cols,rows) w/ expSumLog  | 0.251432| 0.2533130| 0.2721134| 0.2543420| 0.2610675| 1.747936|
+|6  |rowProds(X[cols,rows]) w/ expSumLog | 0.251440| 0.2533115| 0.2731132| 0.2546165| 0.2612220| 1.747338|
 
 
 |   |expr                                |      min|       lq|     mean|   median|       uq|       max|
 |:--|:-----------------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |rowProds_X_S w/ direct              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|3  |rowProds(X,cols,rows) w/ direct     | 1.579593| 1.557161| 1.062102| 1.529290| 1.533180| 0.0507620|
-|5  |rowProds(X[cols,rows]) w/ direct    | 1.578880| 1.558040| 1.054891| 1.534270| 1.539153| 0.0424475|
-|2  |rowProds_X_S w/ expSumLog           | 6.933016| 6.672546| 4.468781| 6.481178| 6.391138| 0.1788530|
-|6  |rowProds(X[cols,rows]) w/ expSumLog | 7.528531| 7.235913| 5.649260| 7.032486| 6.946568| 2.6524078|
-|4  |rowProds(X,cols,rows) w/ expSumLog  | 7.528917| 7.237415| 5.464260| 7.039044| 6.951155| 1.1359584|
+|1  |rowProds_X_S w/ direct              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|3  |rowProds(X,cols,rows) w/ direct     | 1.559699| 1.540407| 2.362160| 1.524098| 1.532995| 24.933962|
+|5  |rowProds(X[cols,rows]) w/ direct    | 1.552553| 1.543662| 1.524229| 1.529309| 1.531603|  1.137674|
+|2  |rowProds_X_S w/ expSumLog           | 6.819257| 6.588607| 6.532717| 6.484325| 6.525941|  4.627458|
+|4  |rowProds(X,cols,rows) w/ expSumLog  | 7.394189| 7.140204| 7.427297| 7.012655| 7.056355| 26.812947|
+|6  |rowProds(X[cols,rows]) w/ expSumLog | 7.394424| 7.140161| 7.454584| 7.020224| 7.060531| 26.803774|
 _Figure: Benchmarking of colProds_X_S w/ direct(), colProds_X_S w/ expSumLog(), colProds(X,rows,cols) w/ direct(), colProds(X,rows,cols) w/ expSumLog(), colProds(X[rows,cols]) w/ direct() and colProds(X[rows,cols]) w/ expSumLog() on 1000x10 data  as well as rowProds_X_S w/ direct(), rowProds_X_S w/ expSumLog(), rowProds(X,cols,rows) w/ direct(), rowProds(X,cols,rows) w/ expSumLog(), rowProds(X[cols,rows]) w/ direct() and rowProds(X[cols,rows]) w/ expSumLog() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colProds_X_S w/ direct,1000x10,benchmark.png)
@@ -308,16 +308,16 @@ _Table: Benchmarking of colProds_X_S w/ direct() and rowProds_X_S w/ direct() on
 
 
 
-|   |expr                   |    min|      lq|     mean| median|      uq|      max|
-|:--|:----------------------|------:|-------:|--------:|------:|-------:|--------:|
-|2  |rowProds_X_S w/ direct | 33.665| 35.2905| 53.44137| 36.446| 37.1685| 1735.531|
-|1  |colProds_X_S w/ direct | 49.412| 51.7940| 53.90573| 53.119| 55.5620|   69.955|
+|   |expr                   |    min|      lq|     mean|  median|      uq|    max|
+|:--|:----------------------|------:|-------:|--------:|-------:|-------:|------:|
+|2  |rowProds_X_S w/ direct | 34.004| 35.4770| 36.63694| 36.2690| 36.9975| 65.190|
+|1  |colProds_X_S w/ direct | 49.727| 51.3095| 52.81202| 51.9685| 52.9405| 73.142|
 
 
-|   |expr                   |      min|       lq|     mean|   median|       uq|       max|
-|:--|:----------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|2  |rowProds_X_S w/ direct | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|1  |colProds_X_S w/ direct | 1.467756| 1.467647| 1.008689| 1.457471| 1.494868| 0.0403075|
+|   |expr                   |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowProds_X_S w/ direct | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colProds_X_S w/ direct | 1.462387| 1.446275| 1.441496| 1.432863| 1.430921| 1.121982|
 _Figure: Benchmarking of colProds_X_S w/ direct() and rowProds_X_S w/ direct() on 1000x10 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colProds_X_S w/ direct_vs_rowProds_X_S w/ direct,1000x10,benchmark.png)
@@ -350,46 +350,46 @@ _Table: Benchmarking of colProds_X_S w/ direct(), colProds_X_S w/ expSumLog(), c
 
 
 
-|   |expr                                |      min|        lq|      mean|    median|       uq|      max|
-|:--|:-----------------------------------|--------:|---------:|---------:|---------:|--------:|--------:|
-|1  |colProds_X_S w/ direct              | 0.620443| 0.6617015| 0.7057688| 0.6862345| 0.720394| 2.011929|
-|3  |colProds(X,rows,cols) w/ direct     | 0.633019| 0.6773525| 0.7286655| 0.6969845| 0.722868| 2.112889|
-|5  |colProds(X[rows,cols]) w/ direct    | 0.641479| 0.6872600| 0.7117691| 0.7031505| 0.732488| 0.971547|
-|2  |colProds_X_S w/ expSumLog           | 2.334668| 2.3959045| 2.4774361| 2.4266125| 2.486658| 3.864308|
-|4  |colProds(X,rows,cols) w/ expSumLog  | 2.339093| 2.4016350| 2.4958260| 2.4327035| 2.493956| 3.803778|
-|6  |colProds(X[rows,cols]) w/ expSumLog | 2.379608| 2.4260065| 2.5713507| 2.4617890| 2.593239| 4.063605|
-
-
-|   |expr                                |      min|       lq|     mean|   median|       uq|       max|
-|:--|:-----------------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |colProds_X_S w/ direct              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|3  |colProds(X,rows,cols) w/ direct     | 1.020269| 1.023653| 1.032442| 1.015665| 1.003434| 1.0501807|
-|5  |colProds(X[rows,cols]) w/ direct    | 1.033905| 1.038625| 1.008502| 1.024650| 1.016788| 0.4828933|
-|2  |colProds_X_S w/ expSumLog           | 3.762905| 3.620824| 3.510266| 3.536127| 3.451802| 1.9206980|
-|4  |colProds(X,rows,cols) w/ expSumLog  | 3.770037| 3.629484| 3.536322| 3.545003| 3.461933| 1.8906124|
-|6  |colProds(X[rows,cols]) w/ expSumLog | 3.835337| 3.666316| 3.643333| 3.587387| 3.599750| 2.0197557|
-_Table: Benchmarking of rowProds_X_S w/ direct(), rowProds_X_S w/ expSumLog(), rowProds(X,cols,rows) w/ direct(), rowProds(X,cols,rows) w/ expSumLog(), rowProds(X[cols,rows]) w/ direct() and rowProds(X[cols,rows]) w/ expSumLog() on 10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
-
-
-
-|   |expr                                |      min|       lq|      mean|    median|       uq|      max|
-|:--|:-----------------------------------|--------:|--------:|---------:|---------:|--------:|--------:|
-|1  |rowProds_X_S w/ direct              | 0.625289| 0.665352| 0.6993223| 0.6846005| 0.700180| 2.071005|
-|3  |rowProds(X,cols,rows) w/ direct     | 0.641450| 0.679006| 0.7123231| 0.6922210| 0.721137| 2.118936|
-|5  |rowProds(X[cols,rows]) w/ direct    | 0.639914| 0.688806| 0.7466773| 0.6997605| 0.727731| 2.075031|
-|4  |rowProds(X,cols,rows) w/ expSumLog  | 2.363963| 2.396301| 2.4770262| 2.4306570| 2.481011| 4.127340|
-|2  |rowProds_X_S w/ expSumLog           | 2.365506| 2.402798| 2.5208360| 2.4344125| 2.512369| 4.249464|
-|6  |rowProds(X[cols,rows]) w/ expSumLog | 2.373006| 2.422414| 2.5116926| 2.4552455| 2.528888| 4.315011|
+|   |expr                                |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-----------------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|1  |colProds_X_S w/ direct              | 0.609826| 0.6482205| 0.6933424| 0.6791255| 0.7013460| 1.941492|
+|3  |colProds(X,rows,cols) w/ direct     | 0.619188| 0.6662400| 0.7159793| 0.6911315| 0.7087085| 1.987242|
+|5  |colProds(X[rows,cols]) w/ direct    | 0.632558| 0.6681585| 0.6952342| 0.6963470| 0.7145655| 0.855299|
+|2  |colProds_X_S w/ expSumLog           | 2.264036| 2.3418365| 2.4482030| 2.3792815| 2.4322625| 6.966736|
+|4  |colProds(X,rows,cols) w/ expSumLog  | 2.287572| 2.3524385| 2.4449413| 2.4032420| 2.4683710| 3.747888|
+|6  |colProds(X[rows,cols]) w/ expSumLog | 2.276450| 2.3658745| 2.4965068| 2.4054105| 2.5109050| 3.877169|
 
 
 |   |expr                                |      min|       lq|     mean|   median|       uq|      max|
 |:--|:-----------------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowProds_X_S w/ direct              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |rowProds(X,cols,rows) w/ direct     | 1.025846| 1.020522| 1.018591| 1.011131| 1.029931| 1.023144|
-|5  |rowProds(X[cols,rows]) w/ direct    | 1.023389| 1.035251| 1.067716| 1.022144| 1.039349| 1.001944|
-|4  |rowProds(X,cols,rows) w/ expSumLog  | 3.780593| 3.601553| 3.542038| 3.550475| 3.543390| 1.992916|
-|2  |rowProds_X_S w/ expSumLog           | 3.783060| 3.611318| 3.604684| 3.555961| 3.588176| 2.051885|
-|6  |rowProds(X[cols,rows]) w/ expSumLog | 3.795055| 3.640800| 3.591610| 3.586392| 3.611768| 2.083535|
+|1  |colProds_X_S w/ direct              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|3  |colProds(X,rows,cols) w/ direct     | 1.015352| 1.027798| 1.032649| 1.017679| 1.010498| 1.023564|
+|5  |colProds(X[rows,cols]) w/ direct    | 1.037276| 1.030758| 1.002729| 1.025358| 1.018849| 0.440537|
+|2  |colProds_X_S w/ expSumLog           | 3.712593| 3.612716| 3.531016| 3.503449| 3.467992| 3.588341|
+|4  |colProds(X,rows,cols) w/ expSumLog  | 3.751188| 3.629071| 3.526312| 3.538730| 3.519477| 1.930416|
+|6  |colProds(X[rows,cols]) w/ expSumLog | 3.732950| 3.649799| 3.600684| 3.541923| 3.580123| 1.997005|
+_Table: Benchmarking of rowProds_X_S w/ direct(), rowProds_X_S w/ expSumLog(), rowProds(X,cols,rows) w/ direct(), rowProds(X,cols,rows) w/ expSumLog(), rowProds(X[cols,rows]) w/ direct() and rowProds(X[cols,rows]) w/ expSumLog() on 10x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
+
+
+
+|   |expr                                |      min|        lq|      mean|    median|        uq|      max|
+|:--|:-----------------------------------|--------:|---------:|---------:|---------:|---------:|--------:|
+|3  |rowProds(X,cols,rows) w/ direct     | 0.610781| 0.6589630| 0.6946218| 0.6784165| 0.6948430| 1.959907|
+|1  |rowProds_X_S w/ direct              | 0.608728| 0.6494115| 0.6886694| 0.6790745| 0.6970535| 1.968659|
+|5  |rowProds(X[cols,rows]) w/ direct    | 0.630927| 0.6719260| 0.7370576| 0.6974035| 0.7166050| 1.956886|
+|2  |rowProds_X_S w/ expSumLog           | 2.289759| 2.3526930| 2.4586049| 2.3933135| 2.4486035| 3.790490|
+|6  |rowProds(X[cols,rows]) w/ expSumLog | 2.287126| 2.3656370| 2.4481913| 2.3991765| 2.4513930| 3.664375|
+|4  |rowProds(X,cols,rows) w/ expSumLog  | 2.275328| 2.3581935| 2.4224802| 2.4042345| 2.4393830| 3.623143|
+
+
+|   |expr                                |       min|        lq|      mean|   median|       uq|       max|
+|:--|:-----------------------------------|---------:|---------:|---------:|--------:|--------:|---------:|
+|3  |rowProds(X,cols,rows) w/ direct     | 1.0000000| 1.0000000| 1.0000000| 1.000000| 1.000000| 1.0000000|
+|1  |rowProds_X_S w/ direct              | 0.9966387| 0.9855053| 0.9914307| 1.000970| 1.003181| 1.0044655|
+|5  |rowProds(X[cols,rows]) w/ direct    | 1.0329840| 1.0196718| 1.0610919| 1.027987| 1.031319| 0.9984586|
+|2  |rowProds_X_S w/ expSumLog           | 3.7489035| 3.5702961| 3.5394869| 3.527794| 3.523967| 1.9340152|
+|6  |rowProds(X[cols,rows]) w/ expSumLog | 3.7445926| 3.5899390| 3.5244952| 3.536436| 3.527981| 1.8696678|
+|4  |rowProds(X,cols,rows) w/ expSumLog  | 3.7252763| 3.5786433| 3.4874807| 3.543891| 3.510697| 1.8486301|
 _Figure: Benchmarking of colProds_X_S w/ direct(), colProds_X_S w/ expSumLog(), colProds(X,rows,cols) w/ direct(), colProds(X,rows,cols) w/ expSumLog(), colProds(X[rows,cols]) w/ direct() and colProds(X[rows,cols]) w/ expSumLog() on 10x1000 data  as well as rowProds_X_S w/ direct(), rowProds_X_S w/ expSumLog(), rowProds(X,cols,rows) w/ direct(), rowProds(X,cols,rows) w/ expSumLog(), rowProds(X[cols,rows]) w/ direct() and rowProds(X[cols,rows]) w/ expSumLog() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colProds_X_S w/ direct,10x1000,benchmark.png)
@@ -398,16 +398,16 @@ _Table: Benchmarking of colProds_X_S w/ direct() and rowProds_X_S w/ direct() on
 
 
 
-|   |expr                   |     min|       lq|     mean|   median|      uq|      max|
-|:--|:----------------------|-------:|--------:|--------:|--------:|-------:|--------:|
-|2  |rowProds_X_S w/ direct | 625.289| 665.3520| 699.3223| 684.6005| 700.180| 2071.005|
-|1  |colProds_X_S w/ direct | 620.443| 661.7015| 705.7688| 686.2345| 720.394| 2011.929|
+|   |expr                   |     min|       lq|     mean|   median|       uq|      max|
+|:--|:----------------------|-------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowProds_X_S w/ direct | 608.728| 649.4115| 688.6694| 679.0745| 697.0535| 1968.659|
+|1  |colProds_X_S w/ direct | 609.826| 648.2205| 693.3424| 679.1255| 701.3460| 1941.492|
 
 
-|   |expr                   |     min|        lq|     mean|   median|      uq|       max|
-|:--|:----------------------|-------:|---------:|--------:|--------:|-------:|---------:|
-|2  |rowProds_X_S w/ direct | 1.00000| 1.0000000| 1.000000| 1.000000| 1.00000| 1.0000000|
-|1  |colProds_X_S w/ direct | 0.99225| 0.9945134| 1.009218| 1.002387| 1.02887| 0.9714747|
+|   |expr                   |      min|       lq|     mean|   median|       uq|       max|
+|:--|:----------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|2  |rowProds_X_S w/ direct | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
+|1  |colProds_X_S w/ direct | 1.001804| 0.998166| 1.006785| 1.000075| 1.006158| 0.9862003|
 _Figure: Benchmarking of colProds_X_S w/ direct() and rowProds_X_S w/ direct() on 10x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colProds_X_S w/ direct_vs_rowProds_X_S w/ direct,10x1000,benchmark.png)
@@ -440,46 +440,46 @@ _Table: Benchmarking of colProds_X_S w/ direct(), colProds_X_S w/ expSumLog(), c
 
 
 
-|   |expr                                |      min|       lq|     mean|   median|       uq|       max|
-|:--|:-----------------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |colProds_X_S w/ direct              | 1.054275| 1.075228| 1.403585| 1.098997| 1.158165|  6.415573|
-|3  |colProds(X,rows,cols) w/ direct     | 1.238468| 1.262277| 1.466916| 1.293117| 1.377355|  4.147067|
-|5  |colProds(X[rows,cols]) w/ direct    | 1.230148| 1.270198| 2.184977| 1.303708| 1.413609| 57.377315|
-|2  |colProds_X_S w/ expSumLog           | 4.533727| 4.590300| 4.866583| 4.625851| 4.763126|  7.999778|
-|4  |colProds(X,rows,cols) w/ expSumLog  | 4.721363| 4.781580| 5.165215| 4.839456| 5.019624|  8.449634|
-|6  |colProds(X[rows,cols]) w/ expSumLog | 4.733672| 4.796195| 5.177576| 4.848400| 4.963507|  8.426446|
+|   |expr                                |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-----------------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colProds_X_S w/ direct              | 1.047225| 1.067135| 1.272258| 1.076977| 1.120418| 3.869505|
+|3  |colProds(X,rows,cols) w/ direct     | 1.218505| 1.243572| 1.514625| 1.282800| 1.344002| 4.440297|
+|5  |colProds(X[rows,cols]) w/ direct    | 1.228484| 1.255200| 1.554219| 1.286326| 1.359228| 3.990994|
+|2  |colProds_X_S w/ expSumLog           | 4.516479| 4.562648| 4.951726| 4.632307| 4.713862| 7.978352|
+|6  |colProds(X[rows,cols]) w/ expSumLog | 4.693089| 4.774676| 5.118222| 4.848291| 4.943318| 7.521834|
+|4  |colProds(X,rows,cols) w/ expSumLog  | 4.697618| 4.759486| 5.197249| 4.851177| 4.963459| 7.605316|
 
 
-|   |expr                                |      min|       lq|     mean|   median|       uq|       max|
-|:--|:-----------------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |colProds_X_S w/ direct              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|3  |colProds(X,rows,cols) w/ direct     | 1.174711| 1.173962| 1.045121| 1.176634| 1.189256| 0.6464063|
-|5  |colProds(X[rows,cols]) w/ direct    | 1.166819| 1.181328| 1.556712| 1.186271| 1.220559| 8.9434436|
-|2  |colProds_X_S w/ expSumLog           | 4.300327| 4.269139| 3.467253| 4.209157| 4.112647| 1.2469312|
-|4  |colProds(X,rows,cols) w/ expSumLog  | 4.478303| 4.447037| 3.680016| 4.403521| 4.334117| 1.3170506|
-|6  |colProds(X[rows,cols]) w/ expSumLog | 4.489978| 4.460629| 3.688823| 4.411658| 4.285663| 1.3134362|
+|   |expr                                |      min|       lq|     mean|   median|       uq|      max|
+|:--|:-----------------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|1  |colProds_X_S w/ direct              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|3  |colProds(X,rows,cols) w/ direct     | 1.163556| 1.165337| 1.190501| 1.191111| 1.199553| 1.147510|
+|5  |colProds(X[rows,cols]) w/ direct    | 1.173085| 1.176234| 1.221622| 1.194385| 1.213143| 1.031397|
+|2  |colProds_X_S w/ expSumLog           | 4.312807| 4.275605| 3.892077| 4.301210| 4.207233| 2.061853|
+|6  |colProds(X[rows,cols]) w/ expSumLog | 4.481452| 4.474295| 4.022944| 4.501757| 4.412028| 1.943875|
+|4  |colProds(X,rows,cols) w/ expSumLog  | 4.485777| 4.460059| 4.085059| 4.504437| 4.430004| 1.965449|
 _Table: Benchmarking of rowProds_X_S w/ direct(), rowProds_X_S w/ expSumLog(), rowProds(X,cols,rows) w/ direct(), rowProds(X,cols,rows) w/ expSumLog(), rowProds(X[cols,rows]) w/ direct() and rowProds(X[cols,rows]) w/ expSumLog() on 100x1000 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                                |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-----------------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowProds_X_S w/ direct              | 1.000000| 1.039502| 1.179078| 1.133914| 1.148658| 3.673928|
-|3  |rowProds(X,cols,rows) w/ direct     | 1.173677| 1.208209| 1.567966| 1.235959| 1.297885| 4.196256|
-|5  |rowProds(X[cols,rows]) w/ direct    | 1.191044| 1.225863| 1.520252| 1.254757| 1.302779| 6.033358|
-|2  |rowProds_X_S w/ expSumLog           | 4.491740| 4.581537| 4.913147| 4.633946| 4.683770| 8.025458|
-|6  |rowProds(X[cols,rows]) w/ expSumLog | 4.711524| 4.751182| 5.146015| 4.791516| 4.858183| 9.294496|
-|4  |rowProds(X,cols,rows) w/ expSumLog  | 4.711262| 4.742371| 5.226706| 4.796805| 4.989259| 7.780717|
+|   |expr                                |      min|       lq|     mean|   median|       uq|       max|
+|:--|:-----------------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |rowProds_X_S w/ direct              | 0.995347| 1.045678| 1.198402| 1.110837| 1.146690|  3.717241|
+|5  |rowProds(X[cols,rows]) w/ direct    | 1.179943| 1.232394| 1.665458| 1.277537| 1.326764|  4.273388|
+|3  |rowProds(X,cols,rows) w/ direct     | 1.173390| 1.225404| 2.082634| 1.278350| 1.316243| 55.692230|
+|2  |rowProds_X_S w/ expSumLog           | 4.475284| 4.583915| 4.798934| 4.628782| 4.713149|  8.084435|
+|4  |rowProds(X,cols,rows) w/ expSumLog  | 4.661554| 4.742453| 5.179648| 4.811912| 4.947201|  7.773987|
+|6  |rowProds(X[cols,rows]) w/ expSumLog | 4.659721| 4.771181| 5.225645| 4.830193| 4.977882|  7.640806|
 
 
-|   |expr                                |      min|       lq|     mean|   median|       uq|      max|
-|:--|:-----------------------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |rowProds_X_S w/ direct              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
-|3  |rowProds(X,cols,rows) w/ direct     | 1.173677| 1.162295| 1.329825| 1.089993| 1.129914| 1.142171|
-|5  |rowProds(X[cols,rows]) w/ direct    | 1.191044| 1.179278| 1.289357| 1.106572| 1.134175| 1.642209|
-|2  |rowProds_X_S w/ expSumLog           | 4.491740| 4.407433| 4.166942| 4.086680| 4.077604| 2.184435|
-|6  |rowProds(X[cols,rows]) w/ expSumLog | 4.711524| 4.570631| 4.364442| 4.225641| 4.229444| 2.529853|
-|4  |rowProds(X,cols,rows) w/ expSumLog  | 4.711262| 4.562155| 4.432877| 4.230305| 4.343557| 2.117820|
+|   |expr                                |      min|       lq|     mean|   median|       uq|       max|
+|:--|:-----------------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
+|1  |rowProds_X_S w/ direct              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|5  |rowProds(X[cols,rows]) w/ direct    | 1.185459| 1.178560| 1.389732| 1.150066| 1.157038|  1.149613|
+|3  |rowProds(X,cols,rows) w/ direct     | 1.178875| 1.171876| 1.737842| 1.150798| 1.147863| 14.982141|
+|2  |rowProds_X_S w/ expSumLog           | 4.496205| 4.383680| 4.004445| 4.166930| 4.110221|  2.174848|
+|4  |rowProds(X,cols,rows) w/ expSumLog  | 4.683346| 4.535292| 4.322130| 4.331787| 4.314332|  2.091333|
+|6  |rowProds(X[cols,rows]) w/ expSumLog | 4.681504| 4.562766| 4.360512| 4.348244| 4.341088|  2.055505|
 _Figure: Benchmarking of colProds_X_S w/ direct(), colProds_X_S w/ expSumLog(), colProds(X,rows,cols) w/ direct(), colProds(X,rows,cols) w/ expSumLog(), colProds(X[rows,cols]) w/ direct() and colProds(X[rows,cols]) w/ expSumLog() on 100x1000 data  as well as rowProds_X_S w/ direct(), rowProds_X_S w/ expSumLog(), rowProds(X,cols,rows) w/ direct(), rowProds(X,cols,rows) w/ expSumLog(), rowProds(X[cols,rows]) w/ direct() and rowProds(X[cols,rows]) w/ expSumLog() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colProds_X_S w/ direct,100x1000,benchmark.png)
@@ -490,14 +490,14 @@ _Table: Benchmarking of colProds_X_S w/ direct() and rowProds_X_S w/ direct() on
 
 |   |expr                   |      min|       lq|     mean|   median|       uq|      max|
 |:--|:----------------------|--------:|--------:|--------:|--------:|--------:|--------:|
-|1  |colProds_X_S w/ direct | 1.054275| 1.075228| 1.403585| 1.098997| 1.158165| 6.415573|
-|2  |rowProds_X_S w/ direct | 1.000000| 1.039502| 1.179078| 1.133914| 1.148658| 3.673928|
+|1  |colProds_X_S w/ direct | 1047.225| 1067.135| 1272.258| 1076.977| 1120.418| 3869.505|
+|2  |rowProds_X_S w/ direct |  995.347| 1045.678| 1198.402| 1110.838| 1146.690| 3717.241|
 
 
-|   |expr                   |       min|        lq|      mean|   median|        uq|       max|
-|:--|:----------------------|---------:|---------:|---------:|--------:|---------:|---------:|
-|1  |colProds_X_S w/ direct | 1.0000000| 1.0000000| 1.0000000| 1.000000| 1.0000000| 1.0000000|
-|2  |rowProds_X_S w/ direct | 0.9485191| 0.9667736| 0.8400472| 1.031772| 0.9917905| 0.5726578|
+|   |expr                   |       min|        lq|      mean|  median|       uq|       max|
+|:--|:----------------------|---------:|---------:|---------:|-------:|--------:|---------:|
+|1  |colProds_X_S w/ direct | 1.0000000| 1.0000000| 1.0000000| 1.00000| 1.000000| 1.0000000|
+|2  |rowProds_X_S w/ direct | 0.9504615| 0.9798924| 0.9419487| 1.03144| 1.023448| 0.9606503|
 _Figure: Benchmarking of colProds_X_S w/ direct() and rowProds_X_S w/ direct() on 100x1000 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colProds_X_S w/ direct_vs_rowProds_X_S w/ direct,100x1000,benchmark.png)
@@ -532,44 +532,44 @@ _Table: Benchmarking of colProds_X_S w/ direct(), colProds_X_S w/ expSumLog(), c
 
 |   |expr                                |      min|        lq|      mean|    median|        uq|       max|
 |:--|:-----------------------------------|--------:|---------:|---------:|---------:|---------:|---------:|
-|1  |colProds_X_S w/ direct              | 0.453803| 0.4608950| 0.5220522| 0.4668615| 0.4766000|  2.231582|
-|3  |colProds(X,rows,cols) w/ direct     | 0.643642| 0.6511890| 0.7819399| 0.6572215| 0.7051350|  2.364965|
-|5  |colProds(X[rows,cols]) w/ direct    | 0.642274| 0.6517865| 0.8302180| 0.6609485| 0.7011365|  2.429466|
-|2  |colProds_X_S w/ expSumLog           | 2.459704| 2.4745485| 2.6624362| 2.4875325| 2.5488220|  6.485149|
-|4  |colProds(X,rows,cols) w/ expSumLog  | 2.649262| 2.6652080| 3.4761796| 2.6849690| 2.8994070| 58.415077|
-|6  |colProds(X[rows,cols]) w/ expSumLog | 2.643417| 2.6656575| 2.8909165| 2.6910655| 2.7526340|  4.424110|
+|1  |colProds_X_S w/ direct              | 0.451681| 0.4616540| 0.5447558| 0.4666585| 0.4803495|  2.017120|
+|5  |colProds(X[rows,cols]) w/ direct    | 0.638983| 0.6491330| 1.3741836| 0.6639815| 0.6985670| 55.091004|
+|3  |colProds(X,rows,cols) w/ direct     | 0.638457| 0.6515975| 0.9057539| 0.6676870| 0.7108930|  2.355943|
+|2  |colProds_X_S w/ expSumLog           | 2.453106| 2.4721095| 2.6154506| 2.5081635| 2.5531530|  4.203988|
+|6  |colProds(X[rows,cols]) w/ expSumLog | 2.646038| 2.6649755| 2.8647797| 2.7193445| 2.7853960|  4.282472|
+|4  |colProds(X,rows,cols) w/ expSumLog  | 2.641654| 2.6669885| 2.9871628| 2.7301060| 2.8847670|  4.365268|
 
 
 |   |expr                                |      min|       lq|     mean|   median|       uq|       max|
 |:--|:-----------------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
 |1  |colProds_X_S w/ direct              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
-|3  |colProds(X,rows,cols) w/ direct     | 1.418329| 1.412879| 1.497819| 1.407744| 1.479511|  1.059771|
-|5  |colProds(X[rows,cols]) w/ direct    | 1.415315| 1.414176| 1.590297| 1.415727| 1.471121|  1.088674|
-|2  |colProds_X_S w/ expSumLog           | 5.420202| 5.369007| 5.099943| 5.328202| 5.347927|  2.906077|
-|4  |colProds(X,rows,cols) w/ expSumLog  | 5.837912| 5.782679| 6.658682| 5.751104| 6.083523| 26.176532|
-|6  |colProds(X[rows,cols]) w/ expSumLog | 5.825032| 5.783655| 5.537600| 5.764162| 5.775564|  1.982499|
+|5  |colProds(X[rows,cols]) w/ direct    | 1.414678| 1.406103| 2.522568| 1.422842| 1.454289| 27.311714|
+|3  |colProds(X,rows,cols) w/ direct     | 1.413513| 1.411441| 1.662679| 1.430783| 1.479950|  1.167974|
+|2  |colProds_X_S w/ expSumLog           | 5.431059| 5.354897| 4.801144| 5.374730| 5.315199|  2.084154|
+|6  |colProds(X[rows,cols]) w/ expSumLog | 5.858201| 5.772668| 5.258833| 5.827269| 5.798686|  2.123063|
+|4  |colProds(X,rows,cols) w/ expSumLog  | 5.848495| 5.777029| 5.483490| 5.850329| 6.005559|  2.164109|
 _Table: Benchmarking of rowProds_X_S w/ direct(), rowProds_X_S w/ expSumLog(), rowProds(X,cols,rows) w/ direct(), rowProds(X,cols,rows) w/ expSumLog(), rowProds(X[cols,rows]) w/ direct() and rowProds(X[cols,rows]) w/ expSumLog() on 1000x100 data (transposed). The top panel shows times in milliseconds and the bottom panel shows relative times._
 
 
 
-|   |expr                                |      min|       lq|      mean|    median|       uq|      max|
-|:--|:-----------------------------------|--------:|--------:|---------:|---------:|--------:|--------:|
-|1  |rowProds_X_S w/ direct              | 0.321552| 0.334401| 0.5066590| 0.3555175| 0.427066| 4.467325|
-|3  |rowProds(X,cols,rows) w/ direct     | 0.505480| 0.517739| 0.7140062| 0.5278140| 0.563927| 2.220805|
-|5  |rowProds(X[cols,rows]) w/ direct    | 0.504012| 0.515416| 0.7125466| 0.5286330| 0.549325| 2.207472|
-|2  |rowProds_X_S w/ expSumLog           | 2.351929| 2.378093| 2.5269826| 2.4433765| 2.493381| 4.236437|
-|6  |rowProds(X[cols,rows]) w/ expSumLog | 2.529609| 2.547436| 2.7945385| 2.5826500| 2.641124| 4.482052|
-|4  |rowProds(X,cols,rows) w/ expSumLog  | 2.526655| 2.549516| 2.7562088| 2.5852460| 2.629319| 4.753808|
+|   |expr                                |      min|        lq|      mean|    median|        uq|       max|
+|:--|:-----------------------------------|--------:|---------:|---------:|---------:|---------:|---------:|
+|1  |rowProds_X_S w/ direct              | 0.323240| 0.3388895| 0.4751792| 0.3591260| 0.4249805|  1.963999|
+|5  |rowProds(X[cols,rows]) w/ direct    | 0.500201| 0.5152910| 0.7054636| 0.5305455| 0.5839620|  2.272186|
+|3  |rowProds(X,cols,rows) w/ direct     | 0.501739| 0.5202515| 0.7950382| 0.5430940| 0.6043115|  2.114238|
+|2  |rowProds_X_S w/ expSumLog           | 2.348864| 2.4180455| 2.5959396| 2.4773860| 2.5500310|  4.162713|
+|6  |rowProds(X[cols,rows]) w/ expSumLog | 2.522667| 2.5629845| 2.7917003| 2.6183470| 2.6896920|  4.841375|
+|4  |rowProds(X,cols,rows) w/ expSumLog  | 2.526168| 2.5685870| 3.3997285| 2.6226825| 2.7005475| 56.164806|
 
 
 |   |expr                                |      min|       lq|     mean|   median|       uq|       max|
 |:--|:-----------------------------------|--------:|--------:|--------:|--------:|--------:|---------:|
-|1  |rowProds_X_S w/ direct              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|3  |rowProds(X,cols,rows) w/ direct     | 1.572001| 1.548258| 1.409244| 1.484636| 1.320468| 0.4971219|
-|5  |rowProds(X[cols,rows]) w/ direct    | 1.567435| 1.541311| 1.406363| 1.486940| 1.286277| 0.4941373|
-|2  |rowProds_X_S w/ expSumLog           | 7.314304| 7.111499| 4.987541| 6.872732| 5.838397| 0.9483163|
-|6  |rowProds(X[cols,rows]) w/ expSumLog | 7.866874| 7.617906| 5.515620| 7.264481| 6.184346| 1.0032966|
-|4  |rowProds(X,cols,rows) w/ expSumLog  | 7.857687| 7.624126| 5.439968| 7.271783| 6.156704| 1.0641285|
+|1  |rowProds_X_S w/ direct              | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|  1.000000|
+|5  |rowProds(X[cols,rows]) w/ direct    | 1.547460| 1.520528| 1.484626| 1.477324| 1.374091|  1.156918|
+|3  |rowProds(X,cols,rows) w/ direct     | 1.552218| 1.535166| 1.673133| 1.512266| 1.421975|  1.076496|
+|2  |rowProds_X_S w/ expSumLog           | 7.266625| 7.135203| 5.463075| 6.898376| 6.000348|  2.119509|
+|6  |rowProds(X[cols,rows]) w/ expSumLog | 7.804316| 7.562891| 5.875047| 7.290887| 6.328977|  2.465060|
+|4  |rowProds(X,cols,rows) w/ expSumLog  | 7.815147| 7.579423| 7.154623| 7.302959| 6.354521| 28.597166|
 _Figure: Benchmarking of colProds_X_S w/ direct(), colProds_X_S w/ expSumLog(), colProds(X,rows,cols) w/ direct(), colProds(X,rows,cols) w/ expSumLog(), colProds(X[rows,cols]) w/ direct() and colProds(X[rows,cols]) w/ expSumLog() on 1000x100 data  as well as rowProds_X_S w/ direct(), rowProds_X_S w/ expSumLog(), rowProds(X,cols,rows) w/ direct(), rowProds(X,cols,rows) w/ expSumLog(), rowProds(X[cols,rows]) w/ direct() and rowProds(X[cols,rows]) w/ expSumLog() on the same data transposed.  Outliers are displayed as crosses.  Times are in milliseconds._
 
 ![](figures/colProds_X_S w/ direct,1000x100,benchmark.png)
@@ -578,16 +578,16 @@ _Table: Benchmarking of colProds_X_S w/ direct() and rowProds_X_S w/ direct() on
 
 
 
-|   |expr                   |     min|      lq|     mean|   median|      uq|      max|
-|:--|:----------------------|-------:|-------:|--------:|--------:|-------:|--------:|
-|2  |rowProds_X_S w/ direct | 321.552| 334.401| 506.6590| 355.5175| 427.066| 4467.325|
-|1  |colProds_X_S w/ direct | 453.803| 460.895| 522.0522| 466.8615| 476.600| 2231.582|
+|   |expr                   |     min|       lq|     mean|   median|       uq|      max|
+|:--|:----------------------|-------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowProds_X_S w/ direct | 323.240| 338.8895| 475.1792| 359.1260| 424.9805| 1963.999|
+|1  |colProds_X_S w/ direct | 451.681| 461.6540| 544.7558| 466.6585| 480.3495| 2017.120|
 
 
-|   |expr                   |     min|      lq|     mean|   median|       uq|       max|
-|:--|:----------------------|-------:|-------:|--------:|--------:|--------:|---------:|
-|2  |rowProds_X_S w/ direct | 1.00000| 1.00000| 1.000000| 1.000000| 1.000000| 1.0000000|
-|1  |colProds_X_S w/ direct | 1.41129| 1.37827| 1.030382| 1.313189| 1.115987| 0.4995343|
+|   |expr                   |      min|       lq|     mean|   median|       uq|      max|
+|:--|:----------------------|--------:|--------:|--------:|--------:|--------:|--------:|
+|2  |rowProds_X_S w/ direct | 1.000000| 1.000000| 1.000000| 1.000000| 1.000000| 1.000000|
+|1  |colProds_X_S w/ direct | 1.397355| 1.362255| 1.146422| 1.299428| 1.130286| 1.027047|
 _Figure: Benchmarking of colProds_X_S w/ direct() and rowProds_X_S w/ direct() on 1000x100 data (original and transposed).  Outliers are displayed as crosses. Times are in milliseconds._
 
 ![](figures/colProds_X_S w/ direct_vs_rowProds_X_S w/ direct,1000x100,benchmark.png)
@@ -600,7 +600,7 @@ _Figure: Benchmarking of colProds_X_S w/ direct() and rowProds_X_S w/ direct() o
 ```r
 R version 3.2.1 RC (2015-06-10 r68509)
 Platform: x86_64-pc-linux-gnu (64-bit)
-Running under: Ubuntu 14.04.2 LTS
+Running under: Ubuntu 14.04.3 LTS
 
 locale:
  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
@@ -628,7 +628,7 @@ loaded via a namespace (and not attached):
 [19] base64enc_0.1-2     mime_0.3.1          labeling_0.3       
 [22] stringi_0.4-1       scales_0.2.4        proto_0.3-10       
 ```
-Total processing time was 13.15 secs.
+Total processing time was 13.07 secs.
 
 
 ### Reproducibility
@@ -645,7 +645,7 @@ html <- matrixStats:::benchmark('colRowProds_subset')
 [StackOverflow:rowProds?]: http://stackoverflow.com/questions/20198801/ "Stack Overflow: Row product of matrix and column sum of matrix"
 
 ---------------------------------------
-Copyright Dongcan Jiang. Last updated on 2015-07-27 23:49:13 (+0800 UTC). Powered by [RSP].
+Copyright Dongcan Jiang. Last updated on 2015-08-18 15:18:30 (+0800 UTC). Powered by [RSP].
 
 <script>
  var link = document.createElement('link');
